@@ -1,0 +1,92 @@
+/*
+ * Universal Happy Holidays
+ *
+ * Festive without belonging to any one tradition. The palette is generated
+ * from three hues, so an application can retune the whole theme with three
+ * numbers:
+ *
+ *   <div data-festive-theme="happy-holidays"
+ *        style="--festive-hue-primary: 150; --festive-hue-secondary: 20; --festive-hue-accent: 95">
+ *
+ * or pick a preset with data-festive-palette. Lightness and chroma are fixed
+ * per role in OKLCH, which keeps contrast steady whatever hue is chosen.
+ */
+@layer festive.themes {
+  [data-festive-theme="happy-holidays"] {
+    --festive-hue-primary: 268;
+    --festive-hue-secondary: 355;
+    --festive-hue-accent: 80;
+
+    --festive-primary: light-dark(oklch(0.44 0.17 var(--festive-hue-primary)), oklch(0.82 0.1 var(--festive-hue-primary)));
+    --festive-on-primary: light-dark(#ffffff, oklch(0.2 0.06 var(--festive-hue-primary)));
+    --festive-secondary: light-dark(oklch(0.46 0.16 var(--festive-hue-secondary)), oklch(0.82 0.1 var(--festive-hue-secondary)));
+    --festive-on-secondary: light-dark(#ffffff, oklch(0.2 0.06 var(--festive-hue-secondary)));
+    --festive-accent: light-dark(oklch(0.78 0.15 var(--festive-hue-accent)), oklch(0.86 0.13 var(--festive-hue-accent)));
+    --festive-on-accent: oklch(0.22 0.05 var(--festive-hue-accent));
+
+    --festive-bg: light-dark(oklch(0.985 0.006 var(--festive-hue-primary)), oklch(0.17 0.025 var(--festive-hue-primary)));
+    --festive-bg-subtle: light-dark(oklch(0.965 0.01 var(--festive-hue-primary)), oklch(0.2 0.03 var(--festive-hue-primary)));
+    --festive-surface: light-dark(#ffffff, oklch(0.23 0.035 var(--festive-hue-primary)));
+    --festive-surface-raised: light-dark(#ffffff, oklch(0.28 0.04 var(--festive-hue-primary)));
+    --festive-surface-sunken: light-dark(oklch(0.95 0.012 var(--festive-hue-primary)), oklch(0.13 0.02 var(--festive-hue-primary)));
+    --festive-text: light-dark(oklch(0.2 0.03 var(--festive-hue-primary)), oklch(0.96 0.01 var(--festive-hue-primary)));
+    --festive-text-muted: light-dark(oklch(0.45 0.03 var(--festive-hue-primary)), oklch(0.8 0.025 var(--festive-hue-primary)));
+    --festive-link: var(--festive-primary);
+    --festive-border: light-dark(oklch(0.89 0.015 var(--festive-hue-primary)), oklch(0.36 0.04 var(--festive-hue-primary)));
+    --festive-border-strong: light-dark(oklch(0.58 0.03 var(--festive-hue-primary)), oklch(0.62 0.04 var(--festive-hue-primary)));
+    --festive-focus-color: light-dark(oklch(0.44 0.17 var(--festive-hue-primary)), oklch(0.86 0.13 var(--festive-hue-accent)));
+    --festive-shadow-color: light-dark(oklch(0.3 0.05 var(--festive-hue-primary) / 0.16), rgb(0 0 0 / 0.55));
+
+    --festive-deco-1: oklch(0.62 0.19 var(--festive-hue-primary));
+    --festive-deco-2: oklch(0.64 0.2 var(--festive-hue-secondary));
+    --festive-deco-3: oklch(0.82 0.16 var(--festive-hue-accent));
+    --festive-deco-4: oklch(0.72 0.14 calc(var(--festive-hue-primary) - 90));
+    --festive-deco-5: light-dark(#ffffff, #f6f4fb);
+    --festive-glow: oklch(0.9 0.11 var(--festive-hue-accent));
+
+    /* Abstract shapes: quarter discs, a ring and a dot */
+    --festive-pattern:
+      radial-gradient(circle at 50% 50%, var(--festive-accent) 0 2.5px, transparent 3px),
+      radial-gradient(circle at 50% 50%, transparent 0 0.7rem, var(--festive-secondary) 0.7rem calc(0.7rem + 1.5px), transparent calc(0.7rem + 2px)),
+      radial-gradient(circle at 0 0, var(--festive-primary) 0 0.55rem, transparent calc(0.55rem + 1px)),
+      radial-gradient(circle at 100% 100%, var(--festive-primary) 0 0.55rem, transparent calc(0.55rem + 1px)),
+      radial-gradient(circle at 100% 0, var(--festive-accent) 0 0.3rem, transparent calc(0.3rem + 1px)),
+      radial-gradient(circle at 0 100%, var(--festive-accent) 0 0.3rem, transparent calc(0.3rem + 1px));
+    --festive-pattern-size: 4rem 4rem;
+    --festive-pattern-opacity: 0.16;
+    --festive-stripe-a: var(--festive-primary);
+    --festive-stripe-b: var(--festive-accent);
+    --festive-hero-from: var(--festive-primary);
+    --festive-hero-to: var(--festive-secondary);
+
+    --festive-font-weight-display: 750;
+    --festive-letter-spacing-display: -0.02em;
+    --festive-radius-control: var(--festive-radius-lg);
+    --festive-radius-surface: var(--festive-radius-lg);
+  }
+
+  /* Palette presets */
+  [data-festive-theme="happy-holidays"][data-festive-palette="evergreen"] {
+    --festive-hue-primary: 158;
+    --festive-hue-secondary: 25;
+    --festive-hue-accent: 90;
+  }
+
+  [data-festive-theme="happy-holidays"][data-festive-palette="frost"] {
+    --festive-hue-primary: 235;
+    --festive-hue-secondary: 200;
+    --festive-hue-accent: 300;
+  }
+
+  [data-festive-theme="happy-holidays"][data-festive-palette="ember"] {
+    --festive-hue-primary: 30;
+    --festive-hue-secondary: 5;
+    --festive-hue-accent: 95;
+  }
+
+  [data-festive-theme="happy-holidays"][data-festive-palette="plum"] {
+    --festive-hue-primary: 320;
+    --festive-hue-secondary: 280;
+    --festive-hue-accent: 75;
+  }
+}

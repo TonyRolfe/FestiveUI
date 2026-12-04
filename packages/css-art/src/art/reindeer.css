@@ -1,0 +1,148 @@
+/*
+ * Reindeer head and shoulders, front view.
+ */
+@layer festive.art {
+  .fui-art-reindeer {
+    --fui-brown: #a8642a;
+    --fui-brown-shade: #7a4520;
+    --fui-muzzle: #e3c79a;
+    --fui-nose: #e23a50;
+    --fui-antler: #6b4220;
+    --fui-collar: var(--festive-primary);
+    --fui-bell: var(--festive-metal);
+  }
+
+  .fui-art-reindeer__antler {
+    top: 0.08em;
+    width: 0.04em;
+    height: 0.28em;
+    background: var(--fui-antler);
+    border-radius: 0.02em;
+  }
+
+  .fui-art-reindeer__antler::before,
+  .fui-art-reindeer__antler::after {
+    content: "";
+    width: 0.1em;
+    height: 0.03em;
+    background: var(--fui-antler);
+    border-radius: 0.015em;
+  }
+
+  .fui-art-reindeer__antler--left {
+    left: 0.28em;
+    transform: rotate(-18deg);
+  }
+
+  .fui-art-reindeer__antler--left::before {
+    left: -0.08em;
+    top: 0.06em;
+    transform: rotate(35deg);
+  }
+
+  .fui-art-reindeer__antler--left::after {
+    left: -0.06em;
+    top: 0.14em;
+    transform: rotate(25deg);
+  }
+
+  .fui-art-reindeer__antler--right {
+    left: 0.68em;
+    transform: rotate(18deg);
+  }
+
+  .fui-art-reindeer__antler--right::before {
+    left: 0.02em;
+    top: 0.06em;
+    transform: rotate(-35deg);
+  }
+
+  .fui-art-reindeer__antler--right::after {
+    left: 0;
+    top: 0.14em;
+    transform: rotate(-25deg);
+  }
+
+  .fui-art-reindeer__ear {
+    top: 0.28em;
+    width: 0.1em;
+    height: 0.14em;
+    background: var(--fui-brown);
+    border-radius: 50% 50% 40% 40%;
+  }
+
+  .fui-art-reindeer__ear--left {
+    left: 0.22em;
+    transform: rotate(-20deg);
+  }
+
+  .fui-art-reindeer__ear--right {
+    left: 0.68em;
+    transform: rotate(20deg);
+  }
+
+  .fui-art-reindeer__head {
+    left: 0.28em;
+    top: 0.28em;
+    width: 0.44em;
+    height: 0.42em;
+    border-radius: 45% 45% 40% 40% / 40% 40% 50% 50%;
+    background: linear-gradient(var(--fui-brown), var(--fui-brown-shade));
+  }
+
+  .fui-art-reindeer__muzzle {
+    left: 0.1em;
+    top: 0.26em;
+    width: 0.24em;
+    height: 0.18em;
+    border-radius: 50%;
+    background: var(--fui-muzzle);
+  }
+
+  .fui-art-reindeer__eyes {
+    left: 0.1em;
+    top: 0.16em;
+    width: 0.05em;
+    height: 0.05em;
+    border-radius: 50%;
+    background: light-dark(#2a2a2a, #1a1a1a);
+    box-shadow: 0.19em 0 0 light-dark(#2a2a2a, #1a1a1a);
+  }
+
+  .fui-art-reindeer__nose {
+    left: 0.17em;
+    top: 0.32em;
+    width: 0.1em;
+    height: 0.1em;
+    border-radius: 50%;
+    background: var(--fui-nose);
+    box-shadow: 0 0 0.08em color-mix(in oklab, var(--fui-nose) 60%, transparent);
+    animation: calc(2.2s / var(--festive-speed)) ease-in-out infinite alternate;
+    animation-name: var(--festive-if-motion, fui-art-reindeer-glow);
+  }
+
+  .fui-art-reindeer__collar {
+    left: 0.3em;
+    top: 0.72em;
+    width: 0.4em;
+    height: 0.06em;
+    border-radius: 0.03em;
+    background: var(--fui-collar);
+  }
+
+  .fui-art-reindeer__bell {
+    left: 0.45em;
+    top: 0.76em;
+    width: 0.1em;
+    height: 0.1em;
+    border-radius: 50%;
+    background: var(--fui-bell);
+  }
+
+  @keyframes fui-art-reindeer-glow {
+    to {
+      box-shadow: 0 0 0.14em color-mix(in oklab, var(--fui-nose) 80%, transparent);
+      opacity: 0.85;
+    }
+  }
+}

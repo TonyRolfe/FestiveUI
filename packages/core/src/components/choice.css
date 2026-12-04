@@ -1,0 +1,201 @@
+@layer festive.components {
+  /*
+   * Checkbox, radio and switch all style the native <input>, so keyboard
+   * behaviour, form participation and accessibility come from the platform.
+   */
+  .fui-choice {
+    display: inline-flex;
+    align-items: flex-start;
+    gap: var(--festive-space-2);
+    min-block-size: var(--festive-target-min);
+    font-family: var(--festive-font-body);
+    font-size: var(--festive-font-size-sm);
+    line-height: var(--festive-line-height-snug);
+    color: var(--festive-text);
+    cursor: pointer;
+  }
+
+  .fui-choice:has(:disabled) {
+    opacity: var(--festive-disabled-opacity);
+    cursor: not-allowed;
+  }
+
+  .fui-choice__label {
+    padding-block-start: 0.1em;
+  }
+
+  .fui-choice__hint {
+    display: block;
+    font-size: var(--festive-font-size-xs);
+    color: var(--festive-text-muted);
+  }
+
+  .fui-choice-group {
+    display: grid;
+    gap: var(--festive-space-2);
+    margin: 0;
+    padding: 0;
+    border: 0;
+    min-inline-size: 0;
+  }
+
+  .fui-choice-group--inline {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--festive-space-2) var(--festive-space-5);
+  }
+
+  .fui-choice-group__legend {
+    margin-block-end: var(--festive-space-2);
+    padding: 0;
+    font-family: var(--festive-font-body);
+    font-size: var(--festive-font-size-sm);
+    font-weight: var(--festive-font-weight-medium);
+    color: var(--festive-text);
+  }
+
+  /* Checkbox and radio ----------------------------------------------------- */
+  .fui-checkbox,
+  .fui-radio {
+    position: relative;
+    display: inline-grid;
+    place-content: center;
+    flex: none;
+    inline-size: 1.25rem;
+    block-size: 1.25rem;
+    margin: 0;
+    border: var(--festive-border-width-strong) solid var(--festive-control-border);
+    background-color: var(--festive-control-bg);
+    color: var(--festive-on-primary);
+    cursor: inherit;
+    appearance: none;
+    transition:
+      background-color var(--festive-duration-fast) var(--festive-ease-standard),
+      border-color var(--festive-duration-fast) var(--festive-ease-standard);
+  }
+
+  .fui-checkbox {
+    border-radius: var(--festive-radius-sm);
+  }
+
+  .fui-radio {
+    border-radius: 50%;
+  }
+
+  .fui-checkbox::before,
+  .fui-radio::before {
+    content: "";
+    transform: scale(0);
+    transition: transform var(--festive-duration-fast) var(--festive-ease-bounce);
+  }
+
+  /* The tick is a clipped square so it scales crisply and follows currentColor. */
+  .fui-checkbox::before {
+    inline-size: 0.8rem;
+    block-size: 0.8rem;
+    background: currentColor;
+    clip-path: polygon(13% 52%, 27% 38%, 42% 53%, 73% 20%, 88% 33%, 43% 81%);
+  }
+
+  .fui-radio::before {
+    inline-size: 0.55rem;
+    block-size: 0.55rem;
+    border-radius: 50%;
+    background: currentColor;
+  }
+
+  .fui-checkbox:checked,
+  .fui-checkbox:indeterminate,
+  .fui-radio:checked {
+    border-color: var(--festive-primary);
+    background-color: var(--festive-primary);
+  }
+
+  .fui-checkbox:checked::before,
+  .fui-radio:checked::before {
+    transform: scale(1);
+  }
+
+  .fui-checkbox:indeterminate::before {
+    clip-path: inset(40% 12% 40% 12% round 1px);
+    transform: scale(1);
+  }
+
+  .fui-checkbox:hover:not(:disabled, :checked),
+  .fui-radio:hover:not(:disabled, :checked) {
+    border-color: var(--festive-text);
+  }
+
+  .fui-checkbox:focus-visible,
+  .fui-radio:focus-visible,
+  .fui-switch:focus-visible {
+    outline: var(--festive-focus-ring);
+    outline-offset: var(--festive-focus-offset);
+    box-shadow: var(--festive-focus-halo);
+  }
+
+  .fui-checkbox[aria-invalid="true"],
+  .fui-radio[aria-invalid="true"] {
+    border-color: var(--festive-danger);
+  }
+
+  /* Switch ----------------------------------------------------------------- */
+  .fui-switch {
+    position: relative;
+    flex: none;
+    inline-size: 2.75rem;
+    block-size: 1.5rem;
+    margin: 0;
+    border: var(--festive-border-width-strong) solid var(--festive-control-border);
+    border-radius: var(--festive-radius-full);
+    background-color: var(--festive-surface-sunken);
+    cursor: inherit;
+    appearance: none;
+    transition:
+      background-color var(--festive-duration-base) var(--festive-ease-standard),
+      border-color var(--festive-duration-base) var(--festive-ease-standard);
+  }
+
+  .fui-switch::before {
+    content: "";
+    position: absolute;
+    inset-block-start: 50%;
+    inset-inline-start: 0.125rem;
+    inline-size: 1rem;
+    block-size: 1rem;
+    border-radius: 50%;
+    background: var(--festive-control-border);
+    transform: translateY(-50%);
+    transition:
+      transform var(--festive-duration-base) var(--festive-ease-bounce),
+      background-color var(--festive-duration-base) var(--festive-ease-standard);
+  }
+
+  .fui-switch:checked {
+    border-color: var(--festive-primary);
+    background-color: var(--festive-primary);
+  }
+
+  .fui-switch:checked::before {
+    background: var(--festive-on-primary);
+    transform: translate(1.25rem, -50%);
+  }
+
+  .fui-switch:dir(rtl):checked::before {
+    transform: translate(-1.25rem, -50%);
+  }
+
+  /* A warm glow on the thumb when on: the switch as a lit bulb. */
+  .fui-switch:checked::after {
+    content: var(--festive-if-moderate, "");
+    position: absolute;
+    inset-block-start: 50%;
+    inset-inline-end: 0.125rem;
+    inline-size: 1rem;
+    block-size: 1rem;
+    border-radius: 50%;
+    box-shadow: 0 0 0.6rem 0.15rem color-mix(in oklab, var(--festive-glow) 70%, transparent);
+    transform: translateY(-50%);
+    pointer-events: none;
+  }
+}

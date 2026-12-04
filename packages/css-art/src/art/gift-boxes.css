@@ -1,0 +1,93 @@
+/*
+ * Three wrapped gifts in a small pyramid.
+ */
+@layer festive.art {
+  .fui-art-gift-boxes {
+    --fui-a: var(--festive-primary);
+    --fui-b: var(--festive-secondary);
+    --fui-c: var(--festive-accent);
+    --fui-ribbon: var(--festive-metal);
+  }
+
+  .fui-art-gift-boxes__shadow {
+    left: 0.15em;
+    top: 0.9em;
+    width: 0.7em;
+    height: 0.06em;
+    border-radius: 50%;
+    background: color-mix(in oklab, var(--festive-text) 18%, transparent);
+  }
+
+  .fui-art-gift-boxes__box {
+    border-radius: 0.03em;
+  }
+
+  .fui-art-gift-boxes__box--large {
+    left: 0.12em;
+    top: 0.58em;
+    width: 0.42em;
+    height: 0.32em;
+    background: repeating-linear-gradient(
+      -45deg,
+      var(--fui-a) 0 0.06em,
+      color-mix(in oklab, var(--fui-a) 75%, #fff) 0.06em 0.12em
+    );
+  }
+
+  .fui-art-gift-boxes__box--medium {
+    left: 0.5em;
+    top: 0.62em;
+    width: 0.34em;
+    height: 0.28em;
+    background: radial-gradient(circle, var(--fui-c) 0 0.04em, transparent 0.05em) 0 0 / 0.14em 0.14em,
+      var(--fui-b);
+  }
+
+  .fui-art-gift-boxes__box--small {
+    left: 0.34em;
+    top: 0.36em;
+    width: 0.28em;
+    height: 0.24em;
+    background: var(--fui-c);
+    animation: calc(2.2s / var(--festive-speed)) var(--festive-ease-bounce) infinite alternate;
+    animation-name: var(--festive-if-motion, fui-art-gift-bounce);
+  }
+
+  .fui-art-gift-boxes__lid {
+    left: -0.02em;
+    top: -0.05em;
+    width: calc(100% + 0.04em);
+    height: 0.06em;
+    border-radius: 0.02em;
+  }
+
+  .fui-art-gift-boxes__lid--large {
+    background: color-mix(in oklab, var(--fui-a) 85%, #000);
+  }
+
+  .fui-art-gift-boxes__lid--medium {
+    background: color-mix(in oklab, var(--fui-b) 85%, #000);
+  }
+
+  .fui-art-gift-boxes__lid--small {
+    background: color-mix(in oklab, var(--fui-c) 85%, #000);
+  }
+
+  .fui-art-gift-boxes__bow {
+    left: 50%;
+    top: -0.12em;
+    width: 0.16em;
+    height: 0.1em;
+    margin-left: -0.08em;
+    background:
+      radial-gradient(circle at 25% 50%, var(--fui-ribbon) 0 0.04em, transparent 0.045em),
+      radial-gradient(circle at 75% 50%, var(--fui-ribbon) 0 0.04em, transparent 0.045em),
+      radial-gradient(circle at 50% 50%, var(--fui-ribbon) 0 0.03em, transparent 0.035em);
+  }
+
+  @keyframes fui-art-gift-bounce {
+    to {
+      transform: translateY(-0.02em);
+    }
+  }
+}

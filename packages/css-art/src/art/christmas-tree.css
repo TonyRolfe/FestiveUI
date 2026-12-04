@@ -1,0 +1,146 @@
+/*
+ * Decorated Christmas tree: three tiers, star, ornaments, gifts.
+ */
+@layer festive.art {
+  .fui-art-christmas-tree {
+    --fui-leaf: var(--festive-evergreen);
+    --fui-leaf-shade: var(--festive-evergreen-shade);
+    --fui-trunk: #8b5a2b;
+    --fui-star: var(--festive-glow);
+    --fui-orn-a: var(--festive-deco-1);
+    --fui-orn-b: var(--festive-deco-4);
+    --fui-gift-a: var(--festive-primary);
+    --fui-gift-b: var(--festive-accent);
+    --fui-snow: var(--festive-snow);
+  }
+
+  .fui-art-christmas-tree__ground {
+    left: 0.1em;
+    top: 0.88em;
+    width: 0.8em;
+    height: 0.1em;
+    border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+    background: linear-gradient(var(--fui-snow), color-mix(in oklab, var(--fui-snow) 70%, #a9bdd2));
+  }
+
+  .fui-art-christmas-tree__trunk {
+    left: 0.44em;
+    top: 0.78em;
+    width: 0.12em;
+    height: 0.12em;
+    background: var(--fui-trunk);
+  }
+
+  .fui-art-christmas-tree__tier {
+    background: linear-gradient(105deg, var(--fui-leaf) 40%, var(--fui-leaf-shade));
+    clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  }
+
+  .fui-art-christmas-tree__tier--1 {
+    left: 0.3em;
+    top: 0.18em;
+    width: 0.4em;
+    height: 0.28em;
+  }
+
+  .fui-art-christmas-tree__tier--2 {
+    left: 0.22em;
+    top: 0.36em;
+    width: 0.56em;
+    height: 0.28em;
+  }
+
+  .fui-art-christmas-tree__tier--3 {
+    left: 0.14em;
+    top: 0.54em;
+    width: 0.72em;
+    height: 0.28em;
+  }
+
+  .fui-art-christmas-tree__star {
+    left: 0.42em;
+    top: 0.06em;
+    width: 0.16em;
+    height: 0.16em;
+    background: var(--fui-star);
+    clip-path: polygon(50% 0, 61% 35%, 100% 50%, 61% 65%, 50% 100%, 39% 65%, 0 50%, 39% 35%);
+    animation: calc(2.4s / var(--festive-speed)) ease-in-out infinite alternate;
+    animation-name: var(--festive-if-motion, fui-art-tree-glow);
+  }
+
+  .fui-art-christmas-tree__ornament {
+    width: 0.07em;
+    height: 0.07em;
+    border-radius: 50%;
+    animation: calc(2s / var(--festive-speed)) ease-in-out infinite alternate;
+    animation-name: var(--festive-if-motion, fui-art-tree-glow);
+  }
+
+  .fui-art-christmas-tree__ornament--a {
+    left: 0.36em;
+    top: 0.34em;
+    background: var(--fui-orn-a);
+  }
+
+  .fui-art-christmas-tree__ornament--b {
+    left: 0.56em;
+    top: 0.42em;
+    background: var(--fui-orn-b);
+    animation-delay: calc(-0.5s / var(--festive-speed));
+  }
+
+  .fui-art-christmas-tree__ornament--c {
+    left: 0.3em;
+    top: 0.58em;
+    background: var(--fui-orn-b);
+    animation-delay: calc(-1s / var(--festive-speed));
+  }
+
+  .fui-art-christmas-tree__ornament--d {
+    left: 0.62em;
+    top: 0.64em;
+    background: var(--fui-orn-a);
+    animation-delay: calc(-1.4s / var(--festive-speed));
+  }
+
+  .fui-art-christmas-tree__gift {
+    top: 0.78em;
+    width: 0.12em;
+    height: 0.1em;
+  }
+
+  .fui-art-christmas-tree__gift--left {
+    left: 0.22em;
+    background: var(--fui-gift-a);
+  }
+
+  .fui-art-christmas-tree__gift--right {
+    left: 0.66em;
+    background: var(--fui-gift-b);
+  }
+
+  .fui-art-christmas-tree__gift::before {
+    content: "";
+    left: 0;
+    top: -0.03em;
+    width: 100%;
+    height: 0.035em;
+    background: color-mix(in oklab, currentColor 30%, #fff);
+  }
+
+  .fui-art-christmas-tree__gift--left::before,
+  .fui-art-christmas-tree__gift--left {
+    color: var(--fui-gift-a);
+  }
+
+  .fui-art-christmas-tree__gift--right::before,
+  .fui-art-christmas-tree__gift--right {
+    color: var(--fui-gift-b);
+  }
+
+  @keyframes fui-art-tree-glow {
+    to {
+      opacity: 0.55;
+    }
+  }
+}

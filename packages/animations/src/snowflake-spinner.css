@@ -1,0 +1,58 @@
+/*
+ * Snowflake spinner.
+ *
+ * A decorative six-armed snowflake. Rotation is gated by --festive-if-motion-ui
+ * (functional motion). When that is off, --festive-if-still pulses opacity.
+ *
+ *   <span class="fui-fx-snowflake-spinner" role="status">
+ *     <span class="fui-sr-only">Loading</span>
+ *   </span>
+ */
+@layer festive.effects {
+  .fui-fx-snowflake-spinner {
+    --fui-spinner-size: 3rem;
+    --fui-spinner-color: var(--festive-primary);
+
+    position: relative;
+    display: inline-block;
+    flex: none;
+    inline-size: var(--fui-spinner-size);
+    block-size: var(--fui-spinner-size);
+    color: var(--fui-spinner-color);
+    vertical-align: middle;
+    animation:
+      var(--festive-if-motion-ui, fui-fx-snowflake-spin) calc(2.4s / var(--festive-speed)) linear infinite,
+      var(--festive-if-still, fui-fx-snowflake-pulse) calc(1.6s / var(--festive-speed)) ease-in-out infinite alternate;
+  }
+
+  .fui-fx-snowflake-spinner::before,
+  .fui-fx-snowflake-spinner::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(currentColor 0 0) 50% 50% / 9% 100% no-repeat,
+      linear-gradient(currentColor 0 0) 50% 18% / 28% 9% no-repeat,
+      linear-gradient(currentColor 0 0) 50% 73% / 28% 9% no-repeat,
+      linear-gradient(to top right, transparent 40%, currentColor 40% 60%, transparent 60%) 22% 12% / 22% 16% no-repeat,
+      linear-gradient(to top left, transparent 40%, currentColor 40% 60%, transparent 60%) 56% 12% / 22% 16% no-repeat,
+      linear-gradient(to top left, transparent 40%, currentColor 40% 60%, transparent 60%) 22% 72% / 22% 16% no-repeat,
+      linear-gradient(to top right, transparent 40%, currentColor 40% 60%, transparent 60%) 56% 72% / 22% 16% no-repeat;
+  }
+
+  .fui-fx-snowflake-spinner::after {
+    transform: rotate(60deg);
+  }
+
+  @keyframes fui-fx-snowflake-spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  @keyframes fui-fx-snowflake-pulse {
+    to {
+      opacity: 0.45;
+    }
+  }
+}

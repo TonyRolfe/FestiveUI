@@ -1,0 +1,12 @@
+/* Every built-in theme. Import a single file instead to ship only one. */
+@import "./christmas-traditional.css";
+@import "./hanukkah.css";
+@import "./diwali.css";
+@import "./christmas-classic.css";
+@import "./north-pole.css";
+@import "./winter-wonderland.css";
+@import "./new-year.css";
+@import "./kwanzaa.css";
+@import "./winter-solstice.css";
+@import "./velitas.css";
+@import "./happy-holidays.css";

@@ -1,0 +1,182 @@
+/*
+ * Icon presentation and motion.
+ *
+ * Icons render correctly without this file. It adds inline alignment and
+ * the motions used by the `animated` prop, each gated by the scope's
+ * decorative-motion toggle.
+ */
+@layer festive.components {
+  .fui-icon {
+    display: inline-block;
+    flex: none;
+    vertical-align: -0.125em;
+    overflow: visible;
+  }
+
+  .fui-icon--animated,
+  .fui-icon--animated [class^="fui-icon__"] {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+
+  .fui-icon--animated {
+    animation-duration: calc(2.4s / var(--festive-speed, 1));
+    animation-timing-function: ease-in-out;
+    animation-iteration-count: infinite;
+  }
+
+  .fui-icon--animated[data-festive-anim="pulse"] {
+    animation-name: var(--festive-if-motion, fui-icon-pulse);
+  }
+
+  .fui-icon--animated[data-festive-anim="twinkle"] {
+    animation-name: var(--festive-if-motion, fui-icon-twinkle);
+    animation-duration: calc(2.8s / var(--festive-speed, 1));
+  }
+
+  .fui-icon--animated[data-festive-anim="spin"] {
+    animation-name: var(--festive-if-motion, fui-icon-spin);
+    animation-duration: calc(9s / var(--festive-speed, 1));
+    animation-timing-function: linear;
+  }
+
+  .fui-icon--animated[data-festive-anim="sway"] {
+    transform-origin: 50% 0;
+    animation-name: var(--festive-if-motion, fui-icon-sway);
+    animation-duration: calc(3.2s / var(--festive-speed, 1));
+  }
+
+  .fui-icon--animated[data-festive-anim="ring"] {
+    transform-origin: 50% 8%;
+    animation-name: var(--festive-if-motion, fui-icon-ring);
+    animation-duration: calc(2.6s / var(--festive-speed, 1));
+  }
+
+  .fui-icon--animated[data-festive-anim="bounce"] {
+    animation-name: var(--festive-if-motion, fui-icon-bounce);
+    animation-duration: calc(1.8s / var(--festive-speed, 1));
+  }
+
+  .fui-icon--animated[data-festive-anim="float"] {
+    animation-name: var(--festive-if-motion, fui-icon-float);
+    animation-duration: calc(4s / var(--festive-speed, 1));
+  }
+
+  .fui-icon--animated[data-festive-anim="pop"] {
+    animation-name: var(--festive-if-motion, fui-icon-pop);
+    animation-duration: calc(2.2s / var(--festive-speed, 1));
+  }
+
+  /* Flicker moves only the flame (role c), anchored at its base. */
+  .fui-icon--animated[data-festive-anim="flicker"] .fui-icon__c {
+    transform-origin: 50% 100%;
+    animation-name: var(--festive-if-motion, fui-icon-flicker);
+    animation-duration: calc(1.9s / var(--festive-speed, 1));
+    animation-timing-function: ease-in-out;
+    animation-iteration-count: infinite;
+  }
+
+  @keyframes fui-icon-pulse {
+    50% {
+      transform: scale(1.1);
+    }
+  }
+
+  @keyframes fui-icon-twinkle {
+    0%,
+    100% {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    50% {
+      opacity: 0.55;
+      transform: scale(0.88) rotate(8deg);
+    }
+  }
+
+  @keyframes fui-icon-spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  @keyframes fui-icon-sway {
+    0%,
+    100% {
+      transform: rotate(-7deg);
+    }
+
+    50% {
+      transform: rotate(7deg);
+    }
+  }
+
+  @keyframes fui-icon-ring {
+    0%,
+    55%,
+    100% {
+      transform: rotate(0);
+    }
+
+    10%,
+    30% {
+      transform: rotate(-13deg);
+    }
+
+    20%,
+    40% {
+      transform: rotate(13deg);
+    }
+  }
+
+  @keyframes fui-icon-bounce {
+    0%,
+    100% {
+      transform: translateY(0);
+      animation-timing-function: cubic-bezier(0.3, 0, 0.6, 1);
+    }
+
+    45% {
+      transform: translateY(-14%);
+      animation-timing-function: cubic-bezier(0.4, 0, 0.8, 0.6);
+    }
+  }
+
+  @keyframes fui-icon-float {
+    50% {
+      transform: translateY(-8%) rotate(3deg);
+    }
+  }
+
+  @keyframes fui-icon-pop {
+    0%,
+    60%,
+    100% {
+      transform: scale(1);
+    }
+
+    30% {
+      transform: scale(1.16) rotate(-6deg);
+    }
+  }
+
+  @keyframes fui-icon-flicker {
+    0%,
+    100% {
+      transform: scale(1, 1) skewX(0);
+    }
+
+    25% {
+      transform: scale(0.94, 1.08) skewX(-3deg);
+    }
+
+    50% {
+      transform: scale(1.04, 0.95) skewX(2deg);
+    }
+
+    75% {
+      transform: scale(0.97, 1.05) skewX(-1deg);
+    }
+  }
+}

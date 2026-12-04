@@ -1,0 +1,107 @@
+/*
+ * Falling snow.
+ *
+ * Two layers of tiled radial gradients. Each layer is one tile taller than
+ * the overlay and slides down by exactly one tile, so the loop is seamless
+ * and the only thing that ever changes is a transform.
+ *
+ *   <div class="fui-fx fui-fx-snow" aria-hidden="true" data-festive-decor="moderate"></div>
+ *
+ * Modifiers: --light (fewer flakes), --heavy (a third, nearer layer).
+ * Custom properties: --fui-snow-color, --fui-snow-size (scales everything).
+ */
+@layer festive.effects {
+  .fui-fx-snow {
+    /* White flakes vanish on a light page, so light mode uses a cool grey-blue. */
+    --fui-snow-color: light-dark(color-mix(in oklab, var(--festive-snow-shade), #5f7f9f 45%), var(--festive-snow));
+    --fui-snow-size: 1rem;
+
+    font-size: var(--fui-snow-size);
+    opacity: calc(0.45 + var(--festive-decoration-intensity) * 0.55);
+  }
+
+  .fui-fx-snow::before,
+  .fui-fx-snow::after {
+    content: "";
+    position: absolute;
+    inset: calc(-1 * var(--fui-tile)) 0 0;
+    background-size: var(--fui-tile) var(--fui-tile);
+    animation: 0s linear infinite;
+    animation-name: var(--festive-if-motion, fui-fx-snow-fall);
+    will-change: transform;
+  }
+
+  /* Near layer: larger, faster flakes */
+  .fui-fx-snow::before {
+    --fui-tile: 17em;
+    --fui-drift: 1.25em;
+
+    background-image:
+      radial-gradient(circle at 9% 12%, var(--fui-snow-color) 0 0.19em, transparent 0.24em),
+      radial-gradient(circle at 34% 47%, var(--fui-snow-color) 0 0.15em, transparent 0.2em),
+      radial-gradient(circle at 58% 21%, var(--fui-snow-color) 0 0.21em, transparent 0.26em),
+      radial-gradient(circle at 81% 66%, var(--fui-snow-color) 0 0.17em, transparent 0.22em),
+      radial-gradient(circle at 22% 84%, var(--fui-snow-color) 0 0.14em, transparent 0.19em),
+      radial-gradient(circle at 67% 90%, var(--fui-snow-color) 0 0.18em, transparent 0.23em);
+    animation-duration: calc(11s / var(--festive-speed));
+  }
+
+  /* Far layer: smaller, slower, fainter, and offset so the layers never line up */
+  .fui-fx-snow::after {
+    --fui-tile: 11em;
+    --fui-drift: -0.75em;
+
+    background-image:
+      radial-gradient(circle at 15% 30%, var(--fui-snow-color) 0 0.09em, transparent 0.13em),
+      radial-gradient(circle at 44% 8%, var(--fui-snow-color) 0 0.11em, transparent 0.15em),
+      radial-gradient(circle at 72% 41%, var(--fui-snow-color) 0 0.08em, transparent 0.12em),
+      radial-gradient(circle at 90% 78%, var(--fui-snow-color) 0 0.1em, transparent 0.14em),
+      radial-gradient(circle at 30% 68%, var(--fui-snow-color) 0 0.09em, transparent 0.13em),
+      radial-gradient(circle at 56% 92%, var(--fui-snow-color) 0 0.07em, transparent 0.11em);
+    background-position: 3.5em 2em;
+    opacity: 0.7;
+    animation-duration: calc(19s / var(--festive-speed));
+    animation-delay: calc(-7s / var(--festive-speed));
+  }
+
+  .fui-fx-snow--light::before {
+    --fui-tile: 26em;
+  }
+
+  .fui-fx-snow--light::after {
+    --fui-tile: 17em;
+  }
+
+  /*
+   * Heavy snow adds a third layer by painting a second, shifted copy of the
+   * near layer's flakes into the overlay's own background. It does not move
+   * (an element cannot be translated independently of its pseudo-elements),
+   * which reads as distant flakes hanging in the air.
+   */
+  .fui-fx-snow--heavy {
+    background-image:
+      radial-gradient(circle at 20% 35%, var(--fui-snow-color) 0 0.06em, transparent 0.1em),
+      radial-gradient(circle at 63% 12%, var(--fui-snow-color) 0 0.07em, transparent 0.11em),
+      radial-gradient(circle at 85% 58%, var(--fui-snow-color) 0 0.06em, transparent 0.1em),
+      radial-gradient(circle at 41% 80%, var(--fui-snow-color) 0 0.05em, transparent 0.09em);
+    background-size: 7em 7em;
+  }
+
+  .fui-fx-snow--heavy::before {
+    --fui-tile: 12em;
+  }
+
+  .fui-fx-snow--heavy::after {
+    --fui-tile: 8em;
+  }
+
+  @keyframes fui-fx-snow-fall {
+    50% {
+      transform: translate3d(var(--fui-drift), calc(var(--fui-tile) / 2), 0);
+    }
+
+    100% {
+      transform: translate3d(0, var(--fui-tile), 0);
+    }
+  }
+}

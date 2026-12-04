@@ -1,0 +1,61 @@
+{
+  "name": "festive-ui",
+  "version": "0.1.0",
+  "private": true,
+  "description": "FestiveUI — a holiday CSS framework for React. One application. Endless celebrations. Powered by CSS.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "workspaces": [
+    "packages/*",
+    "apps/*",
+    "examples/react-vite"
+  ],
+  "scripts": {
+    "dev": "npm run dev -w @festive-ui/showcase",
+    "build": "npm run build:packages && npm run build:showcase",
+    "build:packages": "node scripts/build.mjs",
+    "build:showcase": "npm run build -w @festive-ui/showcase",
+    "build:storybook": "npm run build -w @festive-ui/storybook",
+    "build:example": "npm run build -w festive-ui-example-react-vite",
+    "preview": "npm run preview -w @festive-ui/showcase",
+    "storybook": "npm run dev -w @festive-ui/storybook",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "npm run lint:js && npm run lint:css",
+    "lint:js": "eslint .",
+    "lint:css": "node scripts/lint-css.mjs",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:build": "node scripts/verify-build.mjs",
+    "test:e2e": "playwright test",
+    "test:e2e:update": "playwright test --update-snapshots",
+    "check": "npm run typecheck && npm run lint && npm run test && npm run build && npm run test:build && npm run test:e2e"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@eslint/js": "^9.39.5",
+    "@playwright/test": "^1.65.2",
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/jest-dom": "^8.0.0",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.14",
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "eslint": "^9.39.5",
+    "eslint-plugin-jsx-a11y": "^6.10.2",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "^17.15.0",
+    "jsdom": "^31.0.1",
+    "lightningcss": "^1.33.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.74.0",
+    "vite": "^8.4.1",
+    "vitest": "^5.1.2"
+  }
+}

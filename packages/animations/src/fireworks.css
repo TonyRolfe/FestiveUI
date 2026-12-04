@@ -1,0 +1,105 @@
+/*
+ * Fireworks.
+ *
+ * Each <i> is one burst: a conic ring that expands and fades. Still frame:
+ * bursts fully open at reduced opacity.
+ *
+ *   <div class="fui-fx fui-fx-fireworks" aria-hidden="true" data-festive-decor="festive">
+ *     <i></i>… (5)
+ *   </div>
+ */
+@layer festive.effects {
+  .fui-fx-fireworks {
+    container-type: size;
+  }
+
+  .fui-fx-fireworks > i {
+    --fui-burst: var(--festive-deco-4);
+
+    position: absolute;
+    display: block;
+    inline-size: 4rem;
+    block-size: 4rem;
+    border-radius: 50%;
+    background: repeating-conic-gradient(
+      from 0deg,
+      var(--fui-burst) 0 8deg,
+      transparent 8deg 24deg
+    );
+    mask-image: radial-gradient(circle, transparent 12%, #000 14% 42%, transparent 48%);
+    opacity: 0.35;
+    transform: scale(1);
+    animation: 0s ease-out infinite;
+    animation-name: var(--festive-if-motion, fui-fx-fireworks-burst);
+  }
+
+  .fui-fx-fireworks > i:nth-child(1) {
+    --fui-burst: var(--festive-deco-1);
+    inset-inline-start: 12%;
+    inset-block-start: 18%;
+    animation-duration: calc(3.6s / var(--festive-speed));
+    animation-delay: calc(-0.2s / var(--festive-speed));
+  }
+
+  .fui-fx-fireworks > i:nth-child(2) {
+    --fui-burst: var(--festive-deco-4);
+    inset-inline-start: 55%;
+    inset-block-start: 10%;
+    inline-size: 5rem;
+    block-size: 5rem;
+    animation-duration: calc(4.2s / var(--festive-speed));
+    animation-delay: calc(-1.5s / var(--festive-speed));
+  }
+
+  .fui-fx-fireworks > i:nth-child(3) {
+    --fui-burst: var(--festive-deco-3);
+    inset-inline-start: 70%;
+    inset-block-start: 45%;
+    inline-size: 3.2rem;
+    block-size: 3.2rem;
+    animation-duration: calc(3.8s / var(--festive-speed));
+    animation-delay: calc(-2.4s / var(--festive-speed));
+  }
+
+  .fui-fx-fireworks > i:nth-child(4) {
+    --fui-burst: var(--festive-deco-2);
+    inset-inline-start: 28%;
+    inset-block-start: 48%;
+    inline-size: 3.6rem;
+    block-size: 3.6rem;
+    animation-duration: calc(4s / var(--festive-speed));
+    animation-delay: calc(-0.9s / var(--festive-speed));
+  }
+
+  .fui-fx-fireworks > i:nth-child(5) {
+    --fui-burst: var(--festive-glow);
+    inset-inline-start: 48%;
+    inset-block-start: 28%;
+    inline-size: 2.8rem;
+    block-size: 2.8rem;
+    animation-duration: calc(3.4s / var(--festive-speed));
+    animation-delay: calc(-3s / var(--festive-speed));
+  }
+
+  @keyframes fui-fx-fireworks-burst {
+    0% {
+      transform: scale(0.15);
+      opacity: 0;
+    }
+
+    12% {
+      opacity: 0.85;
+    }
+
+    45% {
+      transform: scale(1);
+      opacity: 0.55;
+    }
+
+    70%,
+    100% {
+      transform: scale(1.15);
+      opacity: 0;
+    }
+  }
+}

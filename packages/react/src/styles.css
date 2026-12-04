@@ -1,0 +1,14 @@
+/*
+ * Everything needed to use @festive-ui/react: core tokens and components,
+ * every built-in theme, icons, effects and CSS illustrations.
+ *
+ * Prefer this all-in-one import in applications. Prefer the individual
+ * package stylesheets when you want a smaller stylesheet.
+ *
+ * Relative paths so the bundler does not need package-name resolution.
+ */
+@import "../../core/src/festive.css";
+@import "../../themes/src/all.css";
+@import "../../icons/src/icons.css";
+@import "../../animations/src/animations.css";
+@import "../../css-art/src/css-art.css";

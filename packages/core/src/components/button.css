@@ -1,0 +1,211 @@
+@layer festive.components {
+  .fui-button {
+    --fui-button-bg: var(--festive-primary);
+    --fui-button-bg-hover: var(--festive-primary-hover);
+    --fui-button-bg-active: var(--festive-primary-active);
+    --fui-button-fg: var(--festive-on-primary);
+    --fui-button-border: transparent;
+    --fui-button-height: var(--festive-control-height-md);
+    --fui-button-pad: var(--festive-space-4);
+
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--festive-space-2);
+    min-block-size: var(--fui-button-height);
+    min-inline-size: var(--festive-target-min);
+    margin: 0;
+    padding: 0 var(--fui-button-pad);
+    border: var(--festive-border-width) solid var(--fui-button-border);
+    border-radius: var(--festive-radius-control);
+    background: var(--fui-button-bg);
+    color: var(--fui-button-fg);
+    font-family: var(--festive-font-body);
+    font-size: var(--festive-font-size-sm);
+    font-weight: var(--festive-font-weight-medium);
+    line-height: 1.2;
+    letter-spacing: 0.01em;
+    text-align: center;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    user-select: none;
+    appearance: none;
+    -webkit-tap-highlight-color: transparent;
+    transition:
+      background-color var(--festive-duration-fast) var(--festive-ease-standard),
+      border-color var(--festive-duration-fast) var(--festive-ease-standard),
+      color var(--festive-duration-fast) var(--festive-ease-standard),
+      box-shadow var(--festive-duration-fast) var(--festive-ease-standard),
+      transform var(--festive-duration-instant) var(--festive-ease-standard);
+  }
+
+  .fui-button:hover:not(:disabled, [aria-disabled="true"]) {
+    background: var(--fui-button-bg-hover);
+  }
+
+  .fui-button:active:not(:disabled, [aria-disabled="true"]) {
+    background: var(--fui-button-bg-active);
+    transform: translateY(1px);
+  }
+
+  .fui-button:focus-visible {
+    outline: var(--festive-focus-ring);
+    outline-offset: var(--festive-focus-offset);
+    box-shadow: var(--festive-focus-halo);
+  }
+
+  .fui-button:disabled,
+  .fui-button[aria-disabled="true"] {
+    opacity: var(--festive-disabled-opacity);
+    cursor: not-allowed;
+  }
+
+  /* Variants ---------------------------------------------------------- */
+  .fui-button--secondary {
+    --fui-button-bg: var(--festive-secondary);
+    --fui-button-bg-hover: var(--festive-secondary-hover);
+    --fui-button-bg-active: var(--festive-secondary-active);
+    --fui-button-fg: var(--festive-on-secondary);
+  }
+
+  .fui-button--accent {
+    --fui-button-bg: var(--festive-accent);
+    --fui-button-bg-hover: var(--festive-accent-hover);
+    --fui-button-bg-active: var(--festive-accent-hover);
+    --fui-button-fg: var(--festive-on-accent);
+  }
+
+  .fui-button--danger {
+    --fui-button-bg: var(--festive-danger);
+    --fui-button-bg-hover: var(--festive-danger-hover);
+    --fui-button-bg-active: var(--festive-danger-hover);
+    --fui-button-fg: var(--festive-on-danger);
+  }
+
+  .fui-button--outline {
+    --fui-button-bg: transparent;
+    --fui-button-bg-hover: var(--festive-primary-subtle);
+    --fui-button-bg-active: var(--festive-surface-selected);
+    --fui-button-fg: var(--festive-primary);
+    --fui-button-border: currentColor;
+  }
+
+  .fui-button--ghost {
+    --fui-button-bg: transparent;
+    --fui-button-bg-hover: var(--festive-surface-hover);
+    --fui-button-bg-active: var(--festive-surface-active);
+    --fui-button-fg: var(--festive-text);
+  }
+
+  /*
+   * Festive: a ribbon-wrapped button. The stripe is a decoration, so it is
+   * drawn in a pseudo-element gated by the decoration level, and its sheen
+   * only moves when decorative motion is allowed.
+   */
+  .fui-button--festive {
+    overflow: hidden;
+    isolation: isolate;
+    box-shadow: var(--festive-shadow-sm);
+  }
+
+  .fui-button--festive::before {
+    content: var(--festive-if-subtle, "");
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 0.7rem;
+    inline-size: 0.5rem;
+    z-index: -1;
+    background: var(--festive-accent);
+    box-shadow:
+      inset 1px 0 0 rgb(255 255 255 / 0.35),
+      inset -1px 0 0 rgb(0 0 0 / 0.15);
+    pointer-events: none;
+  }
+
+  .fui-button--festive::after {
+    content: var(--festive-if-moderate, "");
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(105deg, transparent 35%, rgb(255 255 255 / 0.32) 50%, transparent 65%);
+    transform: translateX(-120%);
+    pointer-events: none;
+  }
+
+  .fui-button--festive:hover:not(:disabled, [aria-disabled="true"])::after {
+    animation-name: var(--festive-if-motion, fui-button-sheen);
+    animation-duration: calc(900ms / var(--festive-speed));
+    animation-timing-function: var(--festive-ease-standard);
+    animation-fill-mode: both;
+  }
+
+  .fui-button--festive:has(.fui-button__icon:first-child)::before {
+    inset-inline-start: auto;
+    inset-inline-end: 0.7rem;
+  }
+
+  /* Sizes ------------------------------------------------------------- */
+  .fui-button--sm {
+    --fui-button-height: var(--festive-control-height-sm);
+    --fui-button-pad: var(--festive-space-3);
+    font-size: var(--festive-font-size-xs);
+  }
+
+  .fui-button--lg {
+    --fui-button-height: var(--festive-control-height-lg);
+    --fui-button-pad: var(--festive-space-5);
+    font-size: var(--festive-font-size-md);
+  }
+
+  .fui-button--block {
+    display: flex;
+    inline-size: 100%;
+  }
+
+  .fui-button__icon {
+    display: inline-flex;
+    flex: none;
+    font-size: 1.25em;
+  }
+
+  /* Loading: the label stays in the accessibility tree; a spinner is added. */
+  .fui-button[data-loading="true"] {
+    cursor: progress;
+  }
+
+  .fui-button[data-loading="true"] > .fui-button__label,
+  .fui-button[data-loading="true"] > .fui-button__icon {
+    opacity: 0.55;
+  }
+
+  /* Icon button --------------------------------------------------------- */
+  .fui-icon-button {
+    --fui-button-pad: 0;
+    inline-size: var(--fui-button-height);
+    border-radius: var(--festive-radius-control);
+    font-size: var(--festive-font-size-lg);
+  }
+
+  .fui-icon-button--round {
+    border-radius: var(--festive-radius-full);
+  }
+
+  /* Button group -------------------------------------------------------- */
+  .fui-button-group {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: var(--festive-space-2);
+  }
+
+  @keyframes fui-button-sheen {
+    from {
+      transform: translateX(-120%);
+    }
+
+    to {
+      transform: translateX(120%);
+    }
+  }
+}

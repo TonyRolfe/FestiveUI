@@ -1,0 +1,51 @@
+/*
+ * Hanukkah
+ * Blue, silver, white and gold.
+ */
+@layer festive.themes {
+  [data-festive-theme="hanukkah"] {
+    --festive-primary: light-dark(#1447a8, #8fb4ff);
+    --festive-on-primary: light-dark(#ffffff, #06173d);
+    --festive-secondary: light-dark(#54627d, #c5cede);
+    --festive-on-secondary: light-dark(#ffffff, #0d1b3d);
+    --festive-accent: light-dark(#c79a1b, #f0cf6a);
+    --festive-on-accent: light-dark(#1a1405, #1a1405);
+
+    --festive-bg: light-dark(#f5f8fd, #08112a);
+    --festive-bg-subtle: light-dark(#ecf1fa, #0b1733);
+    --festive-surface: light-dark(#ffffff, #0f1c3f);
+    --festive-surface-raised: light-dark(#ffffff, #162652);
+    --festive-surface-sunken: light-dark(#e8eef8, #050b1c);
+    --festive-text: light-dark(#0d1b3d, #eef3fc);
+    --festive-text-muted: light-dark(#46557a, #b3c0db);
+    --festive-link: light-dark(#1447a8, #8fb4ff);
+    --festive-border: light-dark(#cfd9ea, #26386a);
+    --festive-border-strong: light-dark(#6f7f9e, #6d82b5);
+    --festive-focus-color: light-dark(#1447a8, #f0cf6a);
+    --festive-shadow-color: light-dark(rgb(13 27 61 / 0.14), rgb(0 0 0 / 0.55));
+
+    --festive-deco-1: light-dark(#1f5fd0, #5d93f5);
+    --festive-deco-2: light-dark(#aeb9cc, #c0c9d8);
+    --festive-deco-3: #e2b93b;
+    --festive-deco-4: light-dark(#ffffff, #f4f8ff);
+    --festive-deco-5: light-dark(#7fb0ff, #9cc3ff);
+    --festive-glow: light-dark(#ffe9a8, #ffe08a);
+    --festive-metal: light-dark(#8e9bb3, #c5cede);
+    --festive-metal-shine: #ffffff;
+
+    /* A fine diagonal lattice with points of light at the crossings */
+    --festive-pattern:
+      radial-gradient(circle at 50% 50%, var(--festive-accent) 0 1.5px, transparent 2.5px),
+      linear-gradient(45deg, transparent calc(50% - 0.5px), var(--festive-primary) calc(50% - 0.5px) calc(50% + 0.5px), transparent calc(50% + 0.5px)),
+      linear-gradient(-45deg, transparent calc(50% - 0.5px), var(--festive-primary) calc(50% - 0.5px) calc(50% + 0.5px), transparent calc(50% + 0.5px));
+    --festive-pattern-size: 3rem 3rem;
+    --festive-pattern-opacity: 0.22;
+    --festive-stripe-a: var(--festive-primary);
+    --festive-stripe-b: light-dark(#ffffff, #dfe8f8);
+    --festive-hero-from: var(--festive-primary);
+    --festive-hero-to: var(--festive-accent);
+
+    --festive-font-weight-display: 700;
+    --festive-letter-spacing-display: -0.015em;
+  }
+}

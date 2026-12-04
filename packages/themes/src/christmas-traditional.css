@@ -1,0 +1,54 @@
+/*
+ * Traditional Christian Christmas
+ * Gold, burgundy, ivory and royal blue. Serif display type.
+ */
+@layer festive.themes {
+  [data-festive-theme="christmas-traditional"] {
+    --festive-primary: light-dark(#7b1e2b, #f29aa6);
+    --festive-on-primary: light-dark(#fff8e8, #3a0a12);
+    --festive-secondary: light-dark(#1f3f8f, #a9c0f7);
+    --festive-on-secondary: light-dark(#ffffff, #0f1c40);
+    --festive-accent: light-dark(#c9a227, #e6c15a);
+    --festive-on-accent: light-dark(#2b1a1e, #2b1a1e);
+
+    --festive-bg: light-dark(#fbf6ea, #1a1014);
+    --festive-bg-subtle: light-dark(#f5edda, #211419);
+    --festive-surface: light-dark(#fffdf7, #261920);
+    --festive-surface-raised: light-dark(#ffffff, #31212a);
+    --festive-surface-sunken: light-dark(#f3ead6, #130b0e);
+    --festive-text: light-dark(#2b1a1e, #f6ecd9);
+    --festive-text-muted: light-dark(#5e4a4d, #cdbcab);
+    --festive-link: light-dark(#7b1e2b, #f29aa6);
+    --festive-border: light-dark(#dccfb4, #45303a);
+    --festive-border-strong: light-dark(#8a7355, #a08a7c);
+    --festive-focus-color: light-dark(#1f3f8f, #e6c15a);
+    --festive-shadow-color: light-dark(rgb(74 38 30 / 0.16), rgb(0 0 0 / 0.55));
+
+    --festive-deco-1: #d4af37;
+    --festive-deco-2: light-dark(#8c2332, #c9475a);
+    --festive-deco-3: light-dark(#2c4fa8, #6f8fe0);
+    --festive-deco-4: #fff3cf;
+    --festive-deco-5: #b8860b;
+    --festive-glow: light-dark(#f3d581, #ffd870);
+    --festive-metal: light-dark(#b8860b, #e6c35c);
+
+    /* Four-pointed stars in two sizes */
+    --festive-pattern:
+      radial-gradient(ellipse 1px 7px at 25% 25%, var(--festive-accent) 98%, transparent),
+      radial-gradient(ellipse 7px 1px at 25% 25%, var(--festive-accent) 98%, transparent),
+      radial-gradient(ellipse 1px 4px at 75% 75%, var(--festive-accent) 98%, transparent),
+      radial-gradient(ellipse 4px 1px at 75% 75%, var(--festive-accent) 98%, transparent);
+    --festive-pattern-size: 3.5rem 3.5rem;
+    --festive-pattern-opacity: 0.4;
+    --festive-stripe-a: var(--festive-primary);
+    --festive-stripe-b: var(--festive-accent);
+    --festive-hero-from: var(--festive-accent);
+    --festive-hero-to: var(--festive-secondary);
+
+    --festive-font-display: var(--festive-font-serif);
+    --festive-font-weight-display: 600;
+    --festive-letter-spacing-display: 0;
+    --festive-radius-control: var(--festive-radius-sm);
+    --festive-radius-surface: var(--festive-radius-md);
+  }
+}

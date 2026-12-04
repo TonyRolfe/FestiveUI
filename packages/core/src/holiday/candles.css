@@ -1,0 +1,133 @@
+/*
+ * Candle display: theme-driven arrangements (hanukkiah, kinara, advent, diyas, row).
+ */
+@layer festive.components {
+  .fui-candles {
+    --fui-candle-width: 0.7rem;
+    --fui-candle-height: 3.5rem;
+
+    display: grid;
+    gap: var(--festive-space-3);
+    justify-items: center;
+    font-family: var(--festive-font-body);
+    color: var(--festive-text);
+  }
+
+  .fui-candles__label {
+    margin: 0;
+    color: var(--festive-text-muted);
+    font-size: var(--festive-font-size-sm);
+    text-align: center;
+  }
+
+  .fui-candles__holder {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 0.45rem;
+    padding-block-end: 1.1rem;
+    min-block-size: calc(var(--fui-candle-height) + 2.5rem);
+  }
+
+  .fui-candles__holder::after {
+    content: "";
+    position: absolute;
+    inset-inline: 8%;
+    inset-block-end: 0;
+    block-size: 0.55rem;
+    border-radius: 0.2rem;
+    background: linear-gradient(var(--festive-metal-shine), var(--festive-metal));
+  }
+
+  .fui-candles--kinara .fui-candles__holder::after {
+    background: linear-gradient(#a87440, #6b4220);
+  }
+
+  .fui-candles--diyas .fui-candles__holder::after,
+  .fui-candles--row .fui-candles__holder::after {
+    display: none;
+  }
+
+  .fui-candles__slot {
+    position: relative;
+    display: grid;
+    justify-items: center;
+    align-content: end;
+    min-block-size: var(--fui-candle-height);
+  }
+
+  .fui-candles__candle {
+    position: relative;
+    inline-size: var(--fui-candle-width);
+    block-size: var(--fui-candle-height);
+    border-radius: 0.15rem 0.15rem 0 0;
+    background: var(--fui-candle-color, var(--festive-deco-5));
+    box-shadow: inset -0.12rem 0 0 color-mix(in oklab, #000 12%, transparent);
+  }
+
+  .fui-candles__slot[data-raised="true"] .fui-candles__candle {
+    block-size: calc(var(--fui-candle-height) * 1.18);
+  }
+
+  .fui-candles__slot[data-lit="false"] .fui-candles__candle {
+    opacity: 0.45;
+  }
+
+  .fui-candles__slot[data-absent="true"] {
+    visibility: hidden;
+  }
+
+  .fui-candles__flame {
+    position: absolute;
+    inset-block-end: 100%;
+    inset-inline-start: 50%;
+    translate: -50% 0;
+    inline-size: 0.55rem;
+    block-size: 0.9rem;
+    border-radius: 50% 50% 40% 40% / 60% 60% 35% 35%;
+    background: radial-gradient(ellipse at 50% 80%, var(--festive-flame-core) 0 35%, var(--festive-flame) 70%);
+    transform-origin: 50% 100%;
+    opacity: 0;
+  }
+
+  .fui-candles__slot[data-lit="true"] .fui-candles__flame {
+    opacity: 1;
+    animation: calc(1.35s / var(--festive-speed)) var(--festive-ease-standard) infinite;
+    animation-name: var(--festive-if-motion, fui-candle-flicker);
+  }
+
+  .fui-candles__slot:nth-child(2n) .fui-candles__flame {
+    animation-delay: calc(-0.35s / var(--festive-speed));
+  }
+
+  .fui-candles__slot:nth-child(3n) .fui-candles__flame {
+    animation-delay: calc(-0.7s / var(--festive-speed));
+  }
+
+  /* Diyas: shallow bowls instead of pillars */
+  .fui-candles--diyas .fui-candles__candle {
+    inline-size: 1.35rem;
+    block-size: 0.55rem;
+    border-radius: 0.1rem 0.1rem 50% 50% / 0.1rem 0.1rem 100% 100%;
+    background: linear-gradient(#c0621f, #8a4515);
+  }
+
+  .fui-candles--diyas .fui-candles__flame {
+    inset-block-end: 0.35rem;
+  }
+
+  @keyframes fui-candle-flicker {
+    20% {
+      transform: scaleY(1.06) scaleX(0.92) rotate(-2deg);
+    }
+
+    55% {
+      transform: scaleY(0.94) scaleX(1.05) rotate(1.5deg);
+    }
+
+    80% {
+      transform: scaleY(1.04) scaleX(0.96) rotate(-1deg);
+    }
+  }
+}

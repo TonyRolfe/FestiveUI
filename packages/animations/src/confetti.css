@@ -1,0 +1,170 @@
+/*
+ * Falling confetti.
+ *
+ * Sixteen empty <i> children tumble down the host with rotation and drift.
+ * Still frame: pieces scattered at rest.
+ *
+ *   <div class="fui-fx fui-fx-confetti" aria-hidden="true" data-festive-decor="festive">
+ *     <i></i><i></i>… (16)
+ *   </div>
+ */
+@layer festive.effects {
+  .fui-fx-confetti {
+    --fui-confetti-size: 0.55rem;
+    container-type: size;
+  }
+
+  .fui-fx-confetti > i {
+    position: absolute;
+    display: block;
+    inline-size: var(--fui-confetti-size);
+    block-size: calc(var(--fui-confetti-size) * 1.4);
+    border-radius: 0.08em;
+    opacity: 0.9;
+    animation: 0s linear infinite;
+    animation-name: var(--festive-if-motion, fui-fx-confetti-fall);
+    will-change: transform;
+  }
+
+  .fui-fx-confetti > i:nth-child(4n + 1) {
+    background: var(--festive-deco-1);
+  }
+
+  .fui-fx-confetti > i:nth-child(4n + 2) {
+    background: var(--festive-deco-2);
+    border-radius: 50%;
+    block-size: var(--fui-confetti-size);
+  }
+
+  .fui-fx-confetti > i:nth-child(4n + 3) {
+    background: var(--festive-deco-4);
+  }
+
+  .fui-fx-confetti > i:nth-child(4n + 4) {
+    background: var(--festive-deco-3);
+    inline-size: calc(var(--fui-confetti-size) * 0.35);
+    block-size: calc(var(--fui-confetti-size) * 1.8);
+  }
+
+  .fui-fx-confetti > i:nth-child(1) {
+    inset-inline-start: 6%;
+    inset-block-start: 8%;
+    animation-duration: calc(7.5s / var(--festive-speed));
+    animation-delay: calc(-1.2s / var(--festive-speed));
+  }
+
+  .fui-fx-confetti > i:nth-child(2) {
+    inset-inline-start: 18%;
+    inset-block-start: 42%;
+    animation-duration: calc(9s / var(--festive-speed));
+    animation-delay: calc(-3.5s / var(--festive-speed));
+  }
+
+  .fui-fx-confetti > i:nth-child(3) {
+    inset-inline-start: 28%;
+    inset-block-start: 18%;
+    animation-duration: calc(8.2s / var(--festive-speed));
+    animation-delay: calc(-0.8s / var(--festive-speed));
+  }
+
+  .fui-fx-confetti > i:nth-child(4) {
+    inset-inline-start: 38%;
+    inset-block-start: 65%;
+    animation-duration: calc(10s / var(--festive-speed));
+    animation-delay: calc(-5s / var(--festive-speed));
+  }
+
+  .fui-fx-confetti > i:nth-child(5) {
+    inset-inline-start: 48%;
+    inset-block-start: 12%;
+    animation-duration: calc(7.8s / var(--festive-speed));
+    animation-delay: calc(-2.1s / var(--festive-speed));
+  }
+
+  .fui-fx-confetti > i:nth-child(6) {
+    inset-inline-start: 58%;
+    inset-block-start: 48%;
+    animation-duration: calc(9.4s / var(--festive-speed));
+    animation-delay: calc(-4.2s / var(--festive-speed));
+  }
+
+  .fui-fx-confetti > i:nth-child(7) {
+    inset-inline-start: 68%;
+    inset-block-start: 22%;
+    animation-duration: calc(8.6s / var(--festive-speed));
+    animation-delay: calc(-1.5s / var(--festive-speed));
+  }
+
+  .fui-fx-confetti > i:nth-child(8) {
+    inset-inline-start: 78%;
+    inset-block-start: 70%;
+    animation-duration: calc(10.5s / var(--festive-speed));
+    animation-delay: calc(-6s / var(--festive-speed));
+  }
+
+  .fui-fx-confetti > i:nth-child(9) {
+    inset-inline-start: 88%;
+    inset-block-start: 35%;
+    animation-duration: calc(8s / var(--festive-speed));
+    animation-delay: calc(-2.8s / var(--festive-speed));
+  }
+
+  .fui-fx-confetti > i:nth-child(10) {
+    inset-inline-start: 12%;
+    inset-block-start: 78%;
+    animation-duration: calc(9.8s / var(--festive-speed));
+    animation-delay: calc(-4.8s / var(--festive-speed));
+  }
+
+  .fui-fx-confetti > i:nth-child(11) {
+    inset-inline-start: 32%;
+    inset-block-start: 55%;
+    animation-duration: calc(7.2s / var(--festive-speed));
+    animation-delay: calc(-0.4s / var(--festive-speed));
+  }
+
+  .fui-fx-confetti > i:nth-child(12) {
+    inset-inline-start: 52%;
+    inset-block-start: 82%;
+    animation-duration: calc(11s / var(--festive-speed));
+    animation-delay: calc(-7s / var(--festive-speed));
+  }
+
+  .fui-fx-confetti > i:nth-child(13) {
+    inset-inline-start: 72%;
+    inset-block-start: 5%;
+    animation-duration: calc(8.8s / var(--festive-speed));
+    animation-delay: calc(-3.2s / var(--festive-speed));
+  }
+
+  .fui-fx-confetti > i:nth-child(14) {
+    inset-inline-start: 22%;
+    inset-block-start: 28%;
+    animation-duration: calc(9.2s / var(--festive-speed));
+    animation-delay: calc(-5.5s / var(--festive-speed));
+  }
+
+  .fui-fx-confetti > i:nth-child(15) {
+    inset-inline-start: 42%;
+    inset-block-start: 38%;
+    animation-duration: calc(7.6s / var(--festive-speed));
+    animation-delay: calc(-1.8s / var(--festive-speed));
+  }
+
+  .fui-fx-confetti > i:nth-child(16) {
+    inset-inline-start: 82%;
+    inset-block-start: 58%;
+    animation-duration: calc(10.2s / var(--festive-speed));
+    animation-delay: calc(-6.5s / var(--festive-speed));
+  }
+
+  @keyframes fui-fx-confetti-fall {
+    0% {
+      transform: translate3d(0, -10cqb, 0) rotate(0deg);
+    }
+
+    100% {
+      transform: translate3d(8cqi, 110cqb, 0) rotate(540deg);
+    }
+  }
+}

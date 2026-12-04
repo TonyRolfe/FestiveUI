@@ -1,0 +1,22 @@
+/* Every FestiveUI effect. Import a single file instead to ship only what you use. */
+@import "./base.css";
+@import "./snow.css";
+@import "./snowcap.css";
+@import "./frost.css";
+@import "./ice-border.css";
+@import "./lights.css";
+@import "./flame.css";
+@import "./shimmer.css";
+@import "./ribbon.css";
+@import "./candy-border.css";
+@import "./embers.css";
+@import "./fireworks.css";
+@import "./confetti.css";
+@import "./aurora.css";
+@import "./stars.css";
+@import "./glitter.css";
+@import "./snowflake-spinner.css";
+@import "./wrap.css";
+@import "./gingerbread-border.css";
+@import "./knit.css";
+@import "./garland.css";

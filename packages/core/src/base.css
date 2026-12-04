@@ -1,0 +1,264 @@
+/*
+ * Scope modifiers.
+ *
+ * Each data attribute changes scope state or theme tokens for its subtree.
+ * This layer sits after `festive.themes`, so a modifier always beats a theme
+ * without needing extra specificity. Every selector is wrapped in :where()
+ * to stay at zero specificity; later rules win by source order.
+ */
+@layer festive.base {
+  /* ------------------------------------------------------------------
+   * Box model for FestiveUI elements only. Not a global reset.
+   * ---------------------------------------------------------------- */
+  :where([class^="fui-"], [class*=" fui-"]),
+  :where([class^="fui-"], [class*=" fui-"])::before,
+  :where([class^="fui-"], [class*=" fui-"])::after {
+    box-sizing: border-box;
+  }
+
+  /* ------------------------------------------------------------------
+   * Colour mode. `system` needs no JavaScript.
+   * ---------------------------------------------------------------- */
+  :where([data-festive-mode="light"]) {
+    color-scheme: light;
+  }
+
+  :where([data-festive-mode="dark"]) {
+    color-scheme: dark;
+  }
+
+  :where([data-festive-mode="system"]) {
+    color-scheme: light dark;
+  }
+
+  /* ------------------------------------------------------------------
+   * Decoration intensity
+   * ---------------------------------------------------------------- */
+  :where([data-festive-decorations="none"]) {
+    --festive-decoration-intensity: 0;
+    --festive-if-subtle: none;
+    --festive-if-moderate: none;
+    --festive-if-festive: none;
+    --festive-if-extravagant: none;
+  }
+
+  :where([data-festive-decorations="subtle"]) {
+    --festive-decoration-intensity: 0.25;
+    --festive-if-subtle: initial;
+    --festive-if-moderate: none;
+    --festive-if-festive: none;
+    --festive-if-extravagant: none;
+  }
+
+  :where([data-festive-decorations="moderate"]) {
+    --festive-decoration-intensity: 0.5;
+    --festive-if-subtle: initial;
+    --festive-if-moderate: initial;
+    --festive-if-festive: none;
+    --festive-if-extravagant: none;
+  }
+
+  :where([data-festive-decorations="festive"]) {
+    --festive-decoration-intensity: 0.75;
+    --festive-if-subtle: initial;
+    --festive-if-moderate: initial;
+    --festive-if-festive: initial;
+    --festive-if-extravagant: none;
+  }
+
+  :where([data-festive-decorations="extravagant"]) {
+    --festive-decoration-intensity: 1;
+    --festive-if-subtle: initial;
+    --festive-if-moderate: initial;
+    --festive-if-festive: initial;
+    --festive-if-extravagant: initial;
+  }
+
+  /* ------------------------------------------------------------------
+   * Animation intensity
+   *   disabled  nothing moves, transitions are instant
+   *   reduced   decorative motion off, functional motion kept
+   *   enabled   default
+   *   lively    faster, and effects may add extra movement
+   * ---------------------------------------------------------------- */
+  :where([data-festive-animations="disabled"]) {
+    --festive-animation-intensity: 0;
+    --festive-speed: 1;
+    --festive-motion-ui: 0;
+    --festive-if-motion: none;
+    --festive-if-still: initial;
+    --festive-if-motion-ui: none;
+  }
+
+  :where([data-festive-animations="reduced"]) {
+    --festive-animation-intensity: 0.5;
+    --festive-speed: 1;
+    --festive-motion-ui: 1;
+    --festive-if-motion: none;
+    --festive-if-still: initial;
+    --festive-if-motion-ui: initial;
+  }
+
+  :where([data-festive-animations="enabled"]) {
+    --festive-animation-intensity: 1;
+    --festive-speed: 1;
+    --festive-motion-ui: 1;
+    --festive-if-motion: initial;
+    --festive-if-still: none;
+    --festive-if-motion-ui: initial;
+  }
+
+  :where([data-festive-animations="lively"]) {
+    --festive-animation-intensity: 1.5;
+    --festive-speed: 1.4;
+    --festive-motion-ui: 1;
+    --festive-if-motion: initial;
+    --festive-if-still: none;
+    --festive-if-motion-ui: initial;
+  }
+
+  /* ------------------------------------------------------------------
+   * Symbol categories. The attribute is a space-separated allow list:
+   *   data-festive-symbols="seasonal commercial"
+   * An empty value disables every category.
+   * ---------------------------------------------------------------- */
+  :where([data-festive-symbols]) {
+    --festive-if-religious: none;
+    --festive-if-cultural: none;
+    --festive-if-commercial: none;
+    --festive-if-seasonal: none;
+  }
+
+  :where([data-festive-symbols~="religious"]) {
+    --festive-if-religious: initial;
+  }
+
+  :where([data-festive-symbols~="cultural"]) {
+    --festive-if-cultural: initial;
+  }
+
+  :where([data-festive-symbols~="commercial"]) {
+    --festive-if-commercial: initial;
+  }
+
+  :where([data-festive-symbols~="seasonal"]) {
+    --festive-if-seasonal: initial;
+  }
+
+  /* ------------------------------------------------------------------
+   * Performance tier. Set by the React layer on low-powered devices, or
+   * by hand. Turns off blur, large filters and other expensive effects.
+   * ---------------------------------------------------------------- */
+  :where([data-festive-perf="low"]) {
+    --festive-if-heavy-fx: none;
+  }
+
+  :where([data-festive-perf="high"]) {
+    --festive-if-heavy-fx: initial;
+  }
+
+  /* ------------------------------------------------------------------
+   * Enterprise mode: the theme's accent colours on neutral surfaces, in
+   * the host application's own typeface, with decoration held to subtle
+   * and decorative motion off.
+   *
+   * Setting a font token to `initial` makes `font-family: var(--token)`
+   * invalid at computed-value time, which for an inherited property means
+   * "inherit" -- so components pick up the host font.
+   * ---------------------------------------------------------------- */
+  :where([data-festive-enterprise], [data-festive-enterprise] [data-festive-theme]) {
+    --festive-bg: var(--festive-neutral-bg);
+    --festive-bg-subtle: var(--festive-neutral-bg-subtle);
+    --festive-surface: var(--festive-neutral-surface);
+    --festive-surface-raised: var(--festive-neutral-surface-raised);
+    --festive-surface-sunken: var(--festive-neutral-surface-sunken);
+    --festive-text: var(--festive-neutral-text);
+    --festive-text-muted: var(--festive-neutral-text-muted);
+    --festive-border: var(--festive-neutral-border);
+    --festive-border-strong: var(--festive-neutral-border-strong);
+    --festive-font-body: initial;
+    --festive-font-display: initial;
+    --festive-letter-spacing-display: normal;
+    --festive-radius-control: var(--festive-radius-sm);
+    --festive-radius-surface: var(--festive-radius-sm);
+    --festive-pattern: none;
+    --festive-shadow-color: light-dark(rgb(22 22 22 / 0.1), rgb(0 0 0 / 0.45));
+    --festive-if-moderate: none;
+    --festive-if-festive: none;
+    --festive-if-extravagant: none;
+    --festive-if-motion: none;
+    --festive-if-still: initial;
+    --festive-if-heavy-fx: none;
+  }
+
+  :where([data-festive-enterprise]:not([data-festive-decorations="none"])) {
+    --festive-decoration-intensity: 0.25;
+  }
+
+  /* ------------------------------------------------------------------
+   * Increased contrast, by attribute or by user preference
+   * ---------------------------------------------------------------- */
+  :where([data-festive-contrast="more"]) {
+    --festive-text: light-dark(#000000, #ffffff);
+    --festive-text-muted: light-dark(#1c1c1c, #f0f0f0);
+    --festive-border: light-dark(#161616, #f4f4f4);
+    --festive-border-strong: light-dark(#000000, #ffffff);
+    --festive-border-width: 2px;
+    --festive-focus-width: 3px;
+    --festive-pattern: none;
+    --festive-disabled-opacity: 0.6;
+  }
+
+  @media (prefers-contrast: more) {
+    :where(:root, [data-festive-theme]):not([data-festive-contrast="normal"]) {
+      --festive-text: light-dark(#000000, #ffffff);
+      --festive-text-muted: light-dark(#1c1c1c, #f0f0f0);
+      --festive-border: light-dark(#161616, #f4f4f4);
+      --festive-border-strong: light-dark(#000000, #ffffff);
+      --festive-border-width: 2px;
+      --festive-focus-width: 3px;
+      --festive-pattern: none;
+      --festive-disabled-opacity: 0.6;
+    }
+  }
+
+  /* ------------------------------------------------------------------
+   * Touch: larger minimum targets on coarse pointers
+   * ---------------------------------------------------------------- */
+  @media (pointer: coarse) {
+    :where(:root, [data-festive-theme]) {
+      --festive-target-min: 2.75rem;
+      --festive-control-height-sm: 2.5rem;
+      --festive-control-height-md: 2.75rem;
+    }
+  }
+
+  /* ------------------------------------------------------------------
+   * Canvas: opt-in painting of a themed region. A theme scope on its own
+   * only defines tokens and never repaints existing content.
+   * ---------------------------------------------------------------- */
+  .fui-canvas {
+    position: relative;
+    isolation: isolate;
+    background-color: var(--festive-bg);
+    color: var(--festive-text);
+    font-family: var(--festive-font-body);
+    line-height: var(--festive-line-height-normal);
+    accent-color: var(--festive-primary);
+    transition:
+      background-color var(--festive-duration-base) var(--festive-ease-standard),
+      color var(--festive-duration-base) var(--festive-ease-standard);
+  }
+
+  /* The theme's decorative pattern, painted behind content. */
+  .fui-canvas--pattern::before {
+    content: var(--festive-if-subtle, "");
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-image: var(--festive-pattern);
+    background-size: var(--festive-pattern-size);
+    opacity: calc(var(--festive-pattern-opacity) * (0.5 + var(--festive-decoration-intensity)));
+    pointer-events: none;
+  }
+}

@@ -1,0 +1,50 @@
+/*
+ * Accumulating snow.
+ *
+ * A drift along the top edge that grows on first paint (from-only keyframe).
+ *
+ *   <div class="fui-card fui-fx-snowcap">…</div>
+ */
+@layer festive.effects {
+  .fui-fx-snowcap {
+    --fui-snowcap-color: var(--festive-snow);
+    --fui-snowcap-shade: var(--festive-snow-shade);
+
+    position: relative;
+    isolation: isolate;
+  }
+
+  .fui-fx-snowcap::before {
+    content: "";
+    position: absolute;
+    inset-inline: -0.15em;
+    inset-block-start: -0.55em;
+    block-size: 0.9em;
+    z-index: var(--festive-z-decoration);
+    pointer-events: none;
+    transform-origin: 50% 100%;
+    background:
+      radial-gradient(ellipse 18% 90% at 12% 100%, var(--fui-snowcap-color) 0 70%, transparent 72%),
+      radial-gradient(ellipse 28% 100% at 38% 100%, var(--fui-snowcap-shade) 0 68%, transparent 70%),
+      radial-gradient(ellipse 32% 110% at 62% 100%, var(--fui-snowcap-color) 0 70%, transparent 72%),
+      radial-gradient(ellipse 22% 95% at 88% 100%, var(--fui-snowcap-shade) 0 68%, transparent 70%),
+      linear-gradient(var(--fui-snowcap-color), var(--fui-snowcap-shade));
+    border-radius: 0.2em 0.2em 45% 45% / 0.2em 0.2em 100% 100%;
+    box-shadow: 0 0.05em 0.1em color-mix(in oklab, var(--fui-snowcap-shade) 50%, transparent);
+    animation: 0s var(--festive-ease-entrance) 1 both;
+    animation-name: var(--festive-if-motion, fui-fx-snowcap-grow);
+    animation-duration: calc(2.8s / var(--festive-speed));
+  }
+
+  .fui-fx-snowcap--deep::before {
+    block-size: 1.25em;
+    inset-block-start: -0.85em;
+  }
+
+  @keyframes fui-fx-snowcap-grow {
+    from {
+      transform: scaleY(0.15);
+      opacity: 0.4;
+    }
+  }
+}

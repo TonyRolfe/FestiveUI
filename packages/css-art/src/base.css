@@ -1,0 +1,41 @@
+/*
+ * Shared rules for CSS illustrations.
+ *
+ * An illustration is a 1em square. Its font-size is its size, and every part
+ * is positioned and sized in em, so one property scales the whole drawing:
+ *
+ *   <span class="fui-art fui-art-snowman" style="--fui-art-size: 8rem">…</span>
+ *
+ * Coordinates are physical (left/top), not logical: a drawing must not
+ * mirror in right-to-left pages.
+ */
+@layer festive.art {
+  .fui-art {
+    --fui-art-size: 12rem;
+
+    position: relative;
+    display: inline-block;
+    flex: none;
+    inline-size: 1em;
+    block-size: 1em;
+    font-size: var(--fui-art-size);
+    line-height: 1;
+    vertical-align: middle;
+    direction: ltr;
+    isolation: isolate;
+    contain: layout style;
+    user-select: none;
+  }
+
+  .fui-art span {
+    position: absolute;
+    display: block;
+    box-sizing: border-box;
+  }
+
+  .fui-art span::before,
+  .fui-art span::after {
+    position: absolute;
+    box-sizing: border-box;
+  }
+}

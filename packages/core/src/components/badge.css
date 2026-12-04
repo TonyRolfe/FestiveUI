@@ -1,0 +1,179 @@
+@layer festive.components {
+  /* Badge ------------------------------------------------------------------ */
+  .fui-badge {
+    --fui-badge-bg: var(--festive-primary-subtle);
+    --fui-badge-fg: var(--festive-text);
+    --fui-badge-dot: var(--festive-primary);
+
+    display: inline-flex;
+    align-items: center;
+    gap: var(--festive-space-1);
+    min-block-size: 1.375rem;
+    padding: 0 var(--festive-space-2);
+    border-radius: var(--festive-radius-full);
+    background: var(--fui-badge-bg);
+    color: var(--fui-badge-fg);
+    font-family: var(--festive-font-body);
+    font-size: var(--festive-font-size-xs);
+    font-weight: var(--festive-font-weight-medium);
+    line-height: 1;
+    white-space: nowrap;
+    vertical-align: middle;
+  }
+
+  .fui-badge--solid {
+    --fui-badge-bg: var(--festive-primary);
+    --fui-badge-fg: var(--festive-on-primary);
+  }
+
+  .fui-badge--secondary {
+    --fui-badge-bg: var(--festive-secondary-subtle);
+    --fui-badge-dot: var(--festive-secondary);
+  }
+
+  .fui-badge--accent {
+    --fui-badge-bg: var(--festive-accent-subtle);
+    --fui-badge-dot: var(--festive-accent);
+  }
+
+  .fui-badge--success {
+    --fui-badge-bg: var(--festive-success-surface);
+    --fui-badge-dot: var(--festive-success);
+  }
+
+  .fui-badge--warning {
+    --fui-badge-bg: var(--festive-warning-surface);
+    --fui-badge-dot: var(--festive-warning);
+  }
+
+  .fui-badge--danger {
+    --fui-badge-bg: var(--festive-danger-surface);
+    --fui-badge-dot: var(--festive-danger);
+  }
+
+  .fui-badge--info {
+    --fui-badge-bg: var(--festive-info-surface);
+    --fui-badge-dot: var(--festive-info);
+  }
+
+  .fui-badge--neutral {
+    --fui-badge-bg: var(--festive-surface-sunken);
+    --fui-badge-dot: var(--festive-text-muted);
+  }
+
+  .fui-badge__dot {
+    inline-size: 0.5rem;
+    block-size: 0.5rem;
+    border-radius: 50%;
+    background: var(--fui-badge-dot);
+  }
+
+  /* A numeric count pinned to the corner of another element */
+  .fui-badge--count {
+    min-inline-size: 1.375rem;
+    justify-content: center;
+    padding-inline: var(--festive-space-1);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Chip ------------------------------------------------------------------- */
+  .fui-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--festive-space-1);
+    min-block-size: 2rem;
+    margin: 0;
+    padding: 0 var(--festive-space-3);
+    border: var(--festive-border-width) solid var(--festive-border-strong);
+    border-radius: var(--festive-radius-full);
+    background: var(--festive-surface);
+    color: var(--festive-text);
+    font-family: var(--festive-font-body);
+    font-size: var(--festive-font-size-sm);
+    line-height: 1;
+    white-space: nowrap;
+    appearance: none;
+    transition:
+      background-color var(--festive-duration-fast) var(--festive-ease-standard),
+      border-color var(--festive-duration-fast) var(--festive-ease-standard);
+  }
+
+  button.fui-chip {
+    cursor: pointer;
+  }
+
+  button.fui-chip:hover:not(:disabled) {
+    background: var(--festive-surface-hover);
+  }
+
+  .fui-chip[aria-pressed="true"],
+  .fui-chip--selected {
+    border-color: var(--festive-primary);
+    background: var(--festive-primary);
+    color: var(--festive-on-primary);
+  }
+
+  button.fui-chip[aria-pressed="true"]:hover:not(:disabled) {
+    background: var(--festive-primary-hover);
+  }
+
+  .fui-chip:focus-visible,
+  .fui-chip__remove:focus-visible {
+    outline: var(--festive-focus-ring);
+    outline-offset: var(--festive-focus-offset);
+    box-shadow: var(--festive-focus-halo);
+  }
+
+  .fui-chip:disabled {
+    opacity: var(--festive-disabled-opacity);
+    cursor: not-allowed;
+  }
+
+  .fui-chip__icon {
+    display: inline-flex;
+    font-size: 1.1em;
+  }
+
+  .fui-chip--removable {
+    padding-inline-end: var(--festive-space-1);
+  }
+
+  .fui-chip__remove {
+    display: inline-grid;
+    place-items: center;
+    inline-size: var(--festive-target-min);
+    block-size: var(--festive-target-min);
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+    appearance: none;
+  }
+
+  .fui-chip__remove:hover {
+    background: var(--festive-surface-active);
+  }
+
+  /* A cross drawn from two gradients, so no icon dependency is needed. */
+  .fui-chip__remove::before {
+    content: "";
+    inline-size: 0.7rem;
+    block-size: 0.7rem;
+    background:
+      linear-gradient(45deg, transparent 44%, currentColor 44% 56%, transparent 56%),
+      linear-gradient(-45deg, transparent 44%, currentColor 44% 56%, transparent 56%);
+  }
+
+  .fui-chip-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--festive-space-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+}

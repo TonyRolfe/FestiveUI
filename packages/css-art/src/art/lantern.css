@@ -1,0 +1,120 @@
+/*
+ * Three candle lanterns. Universal — no holiday-specific motifs.
+ */
+@layer festive.art {
+  .fui-art-lantern {
+    --fui-frame: light-dark(#34495e, #8fa3b8);
+    --fui-glass: color-mix(in oklab, var(--festive-glow) 35%, transparent);
+    --fui-glow: var(--festive-glow);
+    --fui-flame: var(--festive-flame);
+    --fui-core: var(--festive-flame-core);
+  }
+
+  .fui-art-lantern__glow {
+    left: 0.1em;
+    top: 0.72em;
+    width: 0.8em;
+    height: 0.22em;
+    border-radius: 50%;
+    background: radial-gradient(ellipse, var(--fui-glow), transparent 70%);
+    opacity: 0.55;
+    animation: calc(3.5s / var(--festive-speed)) ease-in-out infinite alternate;
+    animation-name: var(--festive-if-motion, fui-art-lantern-breathe);
+  }
+
+  .fui-art-lantern__lantern {
+    background: var(--fui-frame);
+    border-radius: 0.04em;
+  }
+
+  .fui-art-lantern__lantern--left {
+    left: 0.12em;
+    top: 0.42em;
+    width: 0.22em;
+    height: 0.4em;
+  }
+
+  .fui-art-lantern__lantern--right {
+    left: 0.66em;
+    top: 0.48em;
+    width: 0.2em;
+    height: 0.34em;
+  }
+
+  .fui-art-lantern__lantern--center {
+    left: 0.36em;
+    top: 0.28em;
+    width: 0.28em;
+    height: 0.54em;
+  }
+
+  .fui-art-lantern__cap {
+    left: -0.02em;
+    top: -0.08em;
+    width: calc(100% + 0.04em);
+    height: 0.1em;
+    background: var(--fui-frame);
+    clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  }
+
+  .fui-art-lantern__cap::before {
+    content: "";
+    left: 50%;
+    top: -0.08em;
+    width: 0.06em;
+    height: 0.08em;
+    margin-left: -0.03em;
+    border: 0.018em solid var(--fui-frame);
+    border-radius: 50%;
+    background: transparent;
+  }
+
+  .fui-art-lantern__glass {
+    left: 0.03em;
+    top: 0.08em;
+    width: calc(100% - 0.06em);
+    height: calc(100% - 0.16em);
+    background: var(--fui-glass);
+    border-radius: 0.02em;
+    box-shadow: inset 0 0 0.08em var(--fui-glow);
+  }
+
+  .fui-art-lantern__flame {
+    left: 50%;
+    top: 0.35em;
+    width: 0.05em;
+    height: 0.1em;
+    margin-left: -0.025em;
+    border-radius: 50% 50% 40% 40% / 60% 60% 35% 35%;
+    background: radial-gradient(ellipse at 50% 80%, var(--fui-core) 0 35%, var(--fui-flame) 70%);
+    transform-origin: 50% 100%;
+    animation: calc(1.3s / var(--festive-speed)) var(--festive-ease-standard) infinite;
+    animation-name: var(--festive-if-motion, fui-art-lantern-flicker);
+  }
+
+  .fui-art-lantern__flame--left {
+    top: 0.28em;
+    animation-delay: calc(-0.3s / var(--festive-speed));
+  }
+
+  .fui-art-lantern__flame--right {
+    top: 0.22em;
+    animation-delay: calc(-0.7s / var(--festive-speed));
+  }
+
+  @keyframes fui-art-lantern-flicker {
+    30% {
+      transform: scaleY(1.06) scaleX(0.92) rotate(-2deg);
+    }
+
+    65% {
+      transform: scaleY(0.94) scaleX(1.05) rotate(1.5deg);
+    }
+  }
+
+  @keyframes fui-art-lantern-breathe {
+    to {
+      opacity: 0.3;
+    }
+  }
+}

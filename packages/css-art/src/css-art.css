@@ -1,0 +1,13 @@
+/* Every FestiveUI illustration. Import a single file instead to ship only what you use. */
+@import "./base.css";
+@import "./art/santa.css";
+@import "./art/snowman.css";
+@import "./art/christmas-tree.css";
+@import "./art/reindeer.css";
+@import "./art/gingerbread-house.css";
+@import "./art/nativity.css";
+@import "./art/hanukkiah.css";
+@import "./art/kinara.css";
+@import "./art/gift-boxes.css";
+@import "./art/snow-globe.css";
+@import "./art/lantern.css";

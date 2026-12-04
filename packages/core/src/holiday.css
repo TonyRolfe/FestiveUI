@@ -1,0 +1,10 @@
+/*
+ * Holiday-specific components. Each file can also be imported on its own.
+ */
+@import "./holiday/atmosphere.css";
+@import "./holiday/theme-scene.css";
+@import "./holiday/greeting.css";
+@import "./holiday/countdown.css";
+@import "./holiday/calendar.css";
+@import "./holiday/candles.css";
+@import "./holiday/decor.css";

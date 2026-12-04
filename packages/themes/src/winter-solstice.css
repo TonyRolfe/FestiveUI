@@ -1,0 +1,53 @@
+/*
+ * Winter Solstice
+ * Deep forest green and midnight blue, with candle amber.
+ */
+@layer festive.themes {
+  [data-festive-theme="winter-solstice"] {
+    --festive-primary: light-dark(#1f5135, #7ccf9f);
+    --festive-on-primary: light-dark(#ffffff, #05200f);
+    --festive-secondary: light-dark(#1e2f5c, #a9bcf0);
+    --festive-on-secondary: light-dark(#ffffff, #0e1a3a);
+    --festive-accent: light-dark(#c9962b, #f2c462);
+    --festive-on-accent: light-dark(#1a1405, #1a1405);
+
+    --festive-bg: light-dark(#f3f6f1, #081320);
+    --festive-bg-subtle: light-dark(#e9efe7, #0b1929);
+    --festive-surface: light-dark(#fcfdfb, #0f2230);
+    --festive-surface-raised: light-dark(#ffffff, #153040);
+    --festive-surface-sunken: light-dark(#e4ebe2, #050c15);
+    --festive-text: light-dark(#0f1f1a, #eef3ea);
+    --festive-text-muted: light-dark(#4a5c54, #a9bdb4);
+    --festive-link: light-dark(#1f5135, #7ccf9f);
+    --festive-border: light-dark(#d3ddd2, #213a44);
+    --festive-border-strong: light-dark(#6f8377, #5f8478);
+    --festive-focus-color: light-dark(#1e2f5c, #f2c462);
+    --festive-shadow-color: light-dark(rgb(15 31 26 / 0.16), rgb(0 0 0 / 0.6));
+
+    --festive-deco-1: light-dark(#2e7d4f, #49a56e);
+    --festive-deco-2: light-dark(#2b4a8c, #5f7fcf);
+    --festive-deco-3: #f2c462;
+    --festive-deco-4: light-dark(#f3ead2, #fff6dc);
+    --festive-deco-5: light-dark(#7a5cc4, #9a80e0);
+    --festive-glow: light-dark(#ffe1a0, #ffd27a);
+
+    /* A night sky: small stars, with one that glints */
+    --festive-pattern:
+      radial-gradient(ellipse 1px 6px at 62% 30%, var(--festive-accent) 98%, transparent),
+      radial-gradient(ellipse 6px 1px at 62% 30%, var(--festive-accent) 98%, transparent),
+      radial-gradient(circle at 14% 18%, var(--festive-text) 0 1px, transparent 1.5px),
+      radial-gradient(circle at 36% 70%, var(--festive-text) 0 1.5px, transparent 2px),
+      radial-gradient(circle at 84% 78%, var(--festive-text) 0 1px, transparent 1.5px),
+      radial-gradient(circle at 90% 12%, var(--festive-text) 0 1px, transparent 1.5px);
+    --festive-pattern-size: 5.5rem 5.5rem;
+    --festive-pattern-opacity: 0.4;
+    --festive-stripe-a: var(--festive-primary);
+    --festive-stripe-b: var(--festive-secondary);
+    --festive-hero-from: var(--festive-secondary);
+    --festive-hero-to: var(--festive-primary);
+
+    --festive-font-display: var(--festive-font-serif);
+    --festive-font-weight-display: 500;
+    --festive-letter-spacing-display: 0.005em;
+  }
+}

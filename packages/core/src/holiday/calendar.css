@@ -1,0 +1,83 @@
+/*
+ * Advent-style calendar: a grid of doors that open.
+ */
+@layer festive.components {
+  .fui-calendar {
+    display: grid;
+    gap: var(--festive-space-3);
+    font-family: var(--festive-font-body);
+    color: var(--festive-text);
+  }
+
+  .fui-calendar__title {
+    margin: 0;
+    font-family: var(--festive-font-display);
+    font-size: var(--festive-font-size-xl);
+    font-weight: var(--festive-font-weight-display);
+    text-align: center;
+  }
+
+  .fui-calendar__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(4.5rem, 1fr));
+    gap: var(--festive-space-2);
+  }
+
+  .fui-calendar__door {
+    position: relative;
+    aspect-ratio: 1;
+    display: grid;
+    place-items: center;
+    padding: 0;
+    border: var(--festive-border-width) solid var(--festive-border);
+    border-radius: var(--festive-radius-control);
+    background: var(--festive-surface);
+    color: var(--festive-text);
+    font: inherit;
+    font-family: var(--festive-font-display);
+    font-size: var(--festive-font-size-lg);
+    font-weight: var(--festive-font-weight-bold);
+    cursor: pointer;
+    transition:
+      background-color var(--festive-duration-fast) var(--festive-ease-standard),
+      transform var(--festive-duration-fast) var(--festive-ease-standard);
+  }
+
+  .fui-calendar__door:hover:not(:disabled) {
+    background: var(--festive-surface-hover);
+  }
+
+  .fui-calendar__door:focus-visible {
+    outline: var(--festive-focus-ring);
+    outline-offset: var(--festive-focus-offset);
+    box-shadow: var(--festive-focus-halo);
+  }
+
+  .fui-calendar__door[data-open="true"] {
+    background: var(--festive-primary-subtle);
+    color: var(--festive-primary);
+    border-color: color-mix(in oklab, var(--festive-primary) 40%, var(--festive-border));
+  }
+
+  .fui-calendar__door[data-today="true"]:not([data-open="true"]) {
+    box-shadow: inset 0 0 0 2px var(--festive-accent);
+  }
+
+  .fui-calendar__door:disabled {
+    opacity: var(--festive-disabled-opacity);
+    cursor: not-allowed;
+  }
+
+  .fui-calendar__door-number {
+    position: absolute;
+    inset-block-start: var(--festive-space-1);
+    inset-inline-end: var(--festive-space-1);
+    font-size: var(--festive-font-size-xs);
+    color: var(--festive-text-muted);
+  }
+
+  .fui-calendar__reveal {
+    font-size: var(--festive-font-size-xl);
+    line-height: 1;
+  }
+}

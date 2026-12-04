@@ -1,0 +1,64 @@
+/*
+ * Countdown timer to a holiday moment.
+ */
+@layer festive.components {
+  .fui-countdown {
+    display: grid;
+    gap: var(--festive-space-3);
+    font-family: var(--festive-font-body);
+    color: var(--festive-text);
+  }
+
+  .fui-countdown__label {
+    margin: 0;
+    color: var(--festive-text-muted);
+    font-size: var(--festive-font-size-sm);
+    font-weight: var(--festive-font-weight-medium);
+    letter-spacing: 0.04em;
+    text-align: center;
+    text-transform: uppercase;
+  }
+
+  .fui-countdown__units {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--festive-space-2);
+    justify-content: center;
+  }
+
+  .fui-countdown__unit {
+    display: grid;
+    gap: var(--festive-space-1);
+    justify-items: center;
+    min-inline-size: 4.5rem;
+    padding: var(--festive-space-3) var(--festive-space-2);
+    border: var(--festive-border-width) solid var(--festive-border);
+    border-radius: var(--festive-radius-control);
+    background: var(--festive-surface);
+  }
+
+  .fui-countdown__value {
+    font-family: var(--festive-font-display);
+    font-size: var(--festive-font-size-2xl);
+    font-weight: var(--festive-font-weight-display);
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+    color: var(--festive-primary);
+  }
+
+  .fui-countdown__name {
+    color: var(--festive-text-muted);
+    font-size: var(--festive-font-size-xs);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .fui-countdown--compact .fui-countdown__unit {
+    min-inline-size: 3.25rem;
+    padding: var(--festive-space-2);
+  }
+
+  .fui-countdown--compact .fui-countdown__value {
+    font-size: var(--festive-font-size-xl);
+  }
+}

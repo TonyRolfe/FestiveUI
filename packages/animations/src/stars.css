@@ -1,0 +1,70 @@
+/*
+ * Twinkling stars.
+ *
+ * Two layers of tiled radial-gradient dots that twinkle out of phase.
+ * In light mode the stars use the metal colour so they stay visible.
+ *
+ *   <div class="fui-fx fui-fx-stars" aria-hidden="true" data-festive-decor="subtle"></div>
+ *
+ * Modifier: --sparse.
+ */
+@layer festive.effects {
+  .fui-fx-stars {
+    --fui-stars-color: light-dark(var(--festive-metal), var(--festive-snow));
+    --fui-stars-size: 1rem;
+
+    font-size: var(--fui-stars-size);
+    opacity: calc(0.55 + var(--festive-decoration-intensity) * 0.45);
+  }
+
+  .fui-fx-stars::before,
+  .fui-fx-stars::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-repeat: repeat;
+    animation: 0s ease-in-out infinite alternate;
+  }
+
+  .fui-fx-stars::before {
+    background-image:
+      radial-gradient(circle at 12% 18%, var(--fui-stars-color) 0 0.08em, transparent 0.12em),
+      radial-gradient(circle at 48% 8%, var(--fui-stars-color) 0 0.05em, transparent 0.09em),
+      radial-gradient(circle at 78% 28%, var(--fui-stars-color) 0 0.1em, transparent 0.14em),
+      radial-gradient(circle at 28% 52%, var(--fui-stars-color) 0 0.06em, transparent 0.1em),
+      radial-gradient(circle at 62% 68%, var(--fui-stars-color) 0 0.09em, transparent 0.13em),
+      radial-gradient(circle at 88% 82%, var(--fui-stars-color) 0 0.05em, transparent 0.09em);
+    background-size: 14em 14em;
+    animation-name: var(--festive-if-motion, fui-fx-stars-twinkle);
+    animation-duration: calc(2.4s / var(--festive-speed));
+  }
+
+  .fui-fx-stars::after {
+    background-image:
+      radial-gradient(circle at 22% 34%, var(--fui-stars-color) 0 0.05em, transparent 0.09em),
+      radial-gradient(circle at 58% 44%, var(--fui-stars-color) 0 0.08em, transparent 0.12em),
+      radial-gradient(circle at 8% 76%, var(--fui-stars-color) 0 0.06em, transparent 0.1em),
+      radial-gradient(circle at 72% 14%, var(--fui-stars-color) 0 0.04em, transparent 0.08em),
+      radial-gradient(circle at 40% 90%, var(--fui-stars-color) 0 0.07em, transparent 0.11em);
+    background-size: 11em 11em;
+    background-position: 2em 3em;
+    opacity: 0.75;
+    animation-name: var(--festive-if-motion, fui-fx-stars-twinkle);
+    animation-duration: calc(3.1s / var(--festive-speed));
+    animation-delay: calc(-1.2s / var(--festive-speed));
+  }
+
+  .fui-fx-stars--sparse::before {
+    background-size: 22em 22em;
+  }
+
+  .fui-fx-stars--sparse::after {
+    background-size: 18em 18em;
+  }
+
+  @keyframes fui-fx-stars-twinkle {
+    to {
+      opacity: 0.4;
+    }
+  }
+}

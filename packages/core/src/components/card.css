@@ -1,0 +1,249 @@
+@layer festive.components {
+  /* Container ---------------------------------------------------------------- */
+  .fui-container {
+    --fui-container-max: 72rem;
+
+    inline-size: 100%;
+    max-inline-size: var(--fui-container-max);
+    margin-inline: auto;
+    padding-inline: clamp(var(--festive-space-4), 4vw, var(--festive-space-6));
+    container-type: inline-size;
+    container-name: fui-container;
+  }
+
+  .fui-container--sm {
+    --fui-container-max: 40rem;
+  }
+
+  .fui-container--md {
+    --fui-container-max: 56rem;
+  }
+
+  .fui-container--lg {
+    --fui-container-max: 88rem;
+  }
+
+  .fui-container--fluid {
+    --fui-container-max: none;
+  }
+
+  /* Card --------------------------------------------------------------------- */
+  .fui-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-inline-size: 0;
+    border: var(--festive-border-width) solid var(--festive-border);
+    border-radius: var(--festive-radius-surface);
+    background: var(--festive-surface);
+    color: var(--festive-text);
+    font-family: var(--festive-font-body);
+    box-shadow: var(--festive-shadow-sm);
+    container-type: inline-size;
+    container-name: fui-card;
+    transition:
+      box-shadow var(--festive-duration-base) var(--festive-ease-standard),
+      transform var(--festive-duration-base) var(--festive-ease-standard),
+      border-color var(--festive-duration-base) var(--festive-ease-standard);
+  }
+
+  .fui-card--raised {
+    background: var(--festive-surface-raised);
+    box-shadow: var(--festive-shadow-md);
+  }
+
+  .fui-card--flat {
+    box-shadow: none;
+  }
+
+  .fui-card--interactive:hover,
+  .fui-card--interactive:focus-within {
+    border-color: var(--festive-primary);
+    box-shadow: var(--festive-shadow-lg);
+    transform: translateY(-2px);
+  }
+
+  /* A coloured band along the top edge, like the fold of a wrapped present. */
+  .fui-card--accent::before {
+    content: "";
+    position: absolute;
+    inset-block-start: -1px;
+    inset-inline: -1px;
+    block-size: 0.25rem;
+    border-radius: var(--festive-radius-surface) var(--festive-radius-surface) 0 0;
+    background: var(--festive-primary);
+  }
+
+  .fui-card--accent.fui-card--striped::before {
+    background: var(--festive-border-pattern);
+  }
+
+  .fui-card__media {
+    display: grid;
+    place-items: center;
+    min-block-size: 8rem;
+    overflow: hidden;
+    border-radius: calc(var(--festive-radius-surface) - 1px) calc(var(--festive-radius-surface) - 1px) 0 0;
+    background: var(--festive-hero-gradient);
+    color: var(--festive-primary);
+  }
+
+  .fui-card__header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--festive-space-3);
+    padding: var(--festive-space-4) var(--festive-space-4) 0;
+  }
+
+  .fui-card__title {
+    margin: 0;
+    font-family: var(--festive-font-display);
+    font-size: var(--festive-font-size-lg);
+    font-weight: var(--festive-font-weight-bold);
+    line-height: var(--festive-line-height-tight);
+    letter-spacing: var(--festive-letter-spacing-display);
+    color: var(--festive-text);
+  }
+
+  .fui-card__subtitle {
+    margin: var(--festive-space-1) 0 0;
+    font-size: var(--festive-font-size-sm);
+    color: var(--festive-text-muted);
+  }
+
+  .fui-card__body {
+    flex: 1;
+    padding: var(--festive-space-4);
+    font-size: var(--festive-font-size-sm);
+    line-height: var(--festive-line-height-normal);
+  }
+
+  .fui-card__body > :first-child {
+    margin-block-start: 0;
+  }
+
+  .fui-card__body > :last-child {
+    margin-block-end: 0;
+  }
+
+  .fui-card__footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--festive-space-2);
+    padding: 0 var(--festive-space-4) var(--festive-space-4);
+  }
+
+  /* When the card itself is wide enough, media sits beside the content. */
+  @container fui-card (min-width: 30rem) {
+    .fui-card__layout--responsive {
+      display: grid;
+      grid-template-columns: minmax(9rem, 35%) 1fr;
+    }
+
+    .fui-card__layout--responsive > .fui-card__media {
+      border-radius: calc(var(--festive-radius-surface) - 1px) 0 0 calc(var(--festive-radius-surface) - 1px);
+    }
+  }
+
+  /* Stat: a figure with a label, for dashboards */
+  .fui-stat {
+    display: grid;
+    gap: var(--festive-space-1);
+    font-family: var(--festive-font-body);
+  }
+
+  .fui-stat__label {
+    font-size: var(--festive-font-size-xs);
+    font-weight: var(--festive-font-weight-medium);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--festive-text-muted);
+  }
+
+  .fui-stat__value {
+    font-family: var(--festive-font-display);
+    font-size: var(--festive-font-size-2xl);
+    font-weight: var(--festive-font-weight-display);
+    line-height: var(--festive-line-height-tight);
+    font-variant-numeric: tabular-nums;
+    color: var(--festive-text);
+  }
+
+  .fui-stat__delta {
+    font-size: var(--festive-font-size-xs);
+    font-weight: var(--festive-font-weight-medium);
+    color: var(--festive-text-muted);
+  }
+
+  .fui-stat__delta--up {
+    color: var(--festive-success);
+  }
+
+  .fui-stat__delta--down {
+    color: var(--festive-danger);
+  }
+
+  /* Divider ------------------------------------------------------------------ */
+  .fui-divider {
+    display: flex;
+    align-items: center;
+    gap: var(--festive-space-3);
+    inline-size: 100%;
+    block-size: auto;
+    margin: var(--festive-space-4) 0;
+    border: 0;
+    color: var(--festive-text-muted);
+    font-family: var(--festive-font-body);
+    font-size: var(--festive-font-size-xs);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .fui-divider::before,
+  .fui-divider::after {
+    content: "";
+    flex: 1;
+    block-size: var(--festive-border-width);
+    background: var(--festive-border);
+  }
+
+  .fui-divider--dashed::before,
+  .fui-divider--dashed::after {
+    block-size: 2px;
+    background: repeating-linear-gradient(to right, var(--festive-border-strong) 0 0.4rem, transparent 0.4rem 0.8rem);
+  }
+
+  /* A striped ribbon rule */
+  .fui-divider--ribbon::before,
+  .fui-divider--ribbon::after {
+    block-size: 0.25rem;
+    border-radius: var(--festive-radius-full);
+    background: var(--festive-border-pattern);
+  }
+
+  /* A small four-pointed sparkle at the centre of the rule */
+  .fui-divider__ornament {
+    flex: none;
+    inline-size: 0.9rem;
+    block-size: 0.9rem;
+    background: var(--festive-accent);
+    clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+  }
+
+  .fui-divider--vertical {
+    display: inline-block;
+    inline-size: var(--festive-border-width);
+    block-size: auto;
+    min-block-size: 1.25rem;
+    margin: 0 var(--festive-space-2);
+    align-self: stretch;
+    background: var(--festive-border);
+  }
+
+  .fui-divider--vertical::before,
+  .fui-divider--vertical::after {
+    content: none;
+  }
+}

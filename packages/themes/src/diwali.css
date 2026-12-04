@@ -1,0 +1,57 @@
+/*
+ * Diwali
+ * Gold, saffron, purple and magenta.
+ */
+@layer festive.themes {
+  [data-festive-theme="diwali"] {
+    --festive-primary: light-dark(#6a1b9a, #dba6f7);
+    --festive-on-primary: light-dark(#ffffff, #2d0b3f);
+    --festive-secondary: light-dark(#b0125f, #ff9ccb);
+    --festive-on-secondary: light-dark(#ffffff, #3d0520);
+    --festive-accent: light-dark(#f39c12, #ffb84d);
+    --festive-on-accent: light-dark(#2d1238, #2d1238);
+
+    --festive-bg: light-dark(#fff8ec, #1a0a24);
+    --festive-bg-subtle: light-dark(#fdf0d9, #210d2e);
+    --festive-surface: light-dark(#fffdf8, #27123a);
+    --festive-surface-raised: light-dark(#ffffff, #331949);
+    --festive-surface-sunken: light-dark(#fbeed6, #12061a);
+    --festive-text: light-dark(#2d1238, #fdf1dc);
+    --festive-text-muted: light-dark(#644a6c, #d6c1d3);
+    --festive-link: light-dark(#6a1b9a, #dba6f7);
+    --festive-border: light-dark(#ecd9b8, #4a2b63);
+    --festive-border-strong: light-dark(#9a7a4f, #a585b8);
+    --festive-focus-color: light-dark(#6a1b9a, #ffb84d);
+    --festive-shadow-color: light-dark(rgb(74 28 80 / 0.16), rgb(0 0 0 / 0.55));
+
+    --festive-deco-1: #f5b301;
+    --festive-deco-2: #ff7a00;
+    --festive-deco-3: light-dark(#8e24aa, #b65fd6);
+    --festive-deco-4: light-dark(#d81b60, #f0509a);
+    --festive-deco-5: #fff1c9;
+    --festive-glow: light-dark(#ffcf70, #ffc04d);
+    --festive-flame: #ff9d1e;
+    --festive-metal: light-dark(#c98a00, #f5c542);
+
+    /* Concentric rings with a dot at each corner, after rangoli geometry */
+    --festive-pattern:
+      radial-gradient(circle at 50% 50%, var(--festive-accent) 0 2px, transparent 2.5px),
+      radial-gradient(circle at 50% 50%, transparent 0 0.5rem, var(--festive-secondary) 0.5rem calc(0.5rem + 1.5px), transparent calc(0.5rem + 2px)),
+      radial-gradient(circle at 50% 50%, transparent 0 0.95rem, var(--festive-primary) 0.95rem calc(0.95rem + 1px), transparent calc(0.95rem + 1.5px)),
+      radial-gradient(circle at 0 0, var(--festive-accent) 0 3px, transparent 3.5px),
+      radial-gradient(circle at 100% 0, var(--festive-accent) 0 3px, transparent 3.5px),
+      radial-gradient(circle at 0 100%, var(--festive-accent) 0 3px, transparent 3.5px),
+      radial-gradient(circle at 100% 100%, var(--festive-accent) 0 3px, transparent 3.5px);
+    --festive-pattern-size: 3.25rem 3.25rem;
+    --festive-pattern-opacity: 0.26;
+    --festive-stripe-a: var(--festive-secondary);
+    --festive-stripe-b: var(--festive-accent);
+    --festive-hero-from: var(--festive-accent);
+    --festive-hero-to: var(--festive-secondary);
+
+    --festive-font-display: var(--festive-font-serif);
+    --festive-font-weight-display: 700;
+    --festive-radius-control: var(--festive-radius-lg);
+    --festive-radius-surface: var(--festive-radius-xl);
+  }
+}

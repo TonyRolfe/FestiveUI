@@ -1,0 +1,104 @@
+/*
+ * Twinkling lights.
+ *
+ * A wire along the top edge with two interleaved sets of bulbs that twinkle
+ * out of phase. Both sets are lit in the still frame.
+ *
+ *   <div class="fui-fx fui-fx-lights" aria-hidden="true" data-festive-decor="subtle"></div>
+ *
+ * Modifiers: --dense, --bottom.
+ */
+@layer festive.effects {
+  .fui-fx-lights {
+    --fui-lights-size: 1rem;
+    --fui-lights-wire: color-mix(in oklab, var(--festive-text) 45%, transparent);
+    --fui-lights-1: var(--festive-deco-1);
+    --fui-lights-2: var(--festive-deco-4);
+    --fui-lights-3: var(--festive-deco-3);
+    --fui-lights-4: var(--festive-deco-2);
+
+    font-size: var(--fui-lights-size);
+    opacity: calc(0.7 + var(--festive-decoration-intensity) * 0.3);
+  }
+
+  .fui-fx-lights::before,
+  .fui-fx-lights::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    inset-block-start: 0;
+    block-size: 2.4em;
+    background-repeat: repeat-x;
+    transform-origin: 50% 0;
+  }
+
+  /* Wire + odd bulbs */
+  .fui-fx-lights::before {
+    background-image:
+      linear-gradient(var(--fui-lights-wire), var(--fui-lights-wire)),
+      radial-gradient(ellipse at 50% 70%, var(--fui-lights-1) 0 0.28em, transparent 0.32em),
+      radial-gradient(ellipse at 50% 70%, var(--fui-lights-3) 0 0.28em, transparent 0.32em);
+    background-size:
+      100% 0.08em,
+      4.8em 1.6em,
+      4.8em 1.6em;
+    background-position:
+      0 0.35em,
+      0 0.45em,
+      2.4em 0.45em;
+    animation: 0s ease-in-out infinite alternate;
+    animation-name: var(--festive-if-motion, fui-fx-lights-twinkle-a);
+    animation-duration: calc(1.8s / var(--festive-speed));
+  }
+
+  /* Even bulbs, out of phase */
+  .fui-fx-lights::after {
+    background-image:
+      radial-gradient(ellipse at 50% 70%, var(--fui-lights-2) 0 0.28em, transparent 0.32em),
+      radial-gradient(ellipse at 50% 70%, var(--fui-lights-4) 0 0.28em, transparent 0.32em);
+    background-size: 4.8em 1.6em;
+    background-position:
+      1.2em 0.45em,
+      3.6em 0.45em;
+    animation: 0s ease-in-out infinite alternate;
+    animation-name: var(--festive-if-motion, fui-fx-lights-twinkle-b);
+    animation-duration: calc(2.2s / var(--festive-speed));
+    animation-delay: calc(-0.9s / var(--festive-speed));
+  }
+
+  .fui-fx-lights--dense::before {
+    background-size:
+      100% 0.08em,
+      3.2em 1.5em,
+      3.2em 1.5em;
+    background-position:
+      0 0.35em,
+      0 0.45em,
+      1.6em 0.45em;
+  }
+
+  .fui-fx-lights--dense::after {
+    background-size: 3.2em 1.5em;
+    background-position:
+      0.8em 0.45em,
+      2.4em 0.45em;
+  }
+
+  .fui-fx-lights--bottom::before,
+  .fui-fx-lights--bottom::after {
+    inset-block: auto 0;
+    transform: scaleY(-1);
+  }
+
+  @keyframes fui-fx-lights-twinkle-a {
+    to {
+      opacity: 0.45;
+    }
+  }
+
+  @keyframes fui-fx-lights-twinkle-b {
+    to {
+      opacity: 0.4;
+    }
+  }
+}

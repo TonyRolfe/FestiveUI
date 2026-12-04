@@ -1,0 +1,117 @@
+/*
+ * Snow globe with an interior winter scene and looping snowfall.
+ */
+@layer festive.art {
+  .fui-art-snow-globe {
+    --fui-glass: color-mix(in oklab, #dff3fb 55%, transparent);
+    --fui-glass-edge: color-mix(in oklab, #9fd8ef 50%, var(--festive-border));
+    --fui-base: #8b5a2b;
+    --fui-base-shade: #6b4220;
+    --fui-tree: var(--festive-evergreen);
+    --fui-snow: var(--festive-snow);
+    --fui-cabin: #a8642a;
+  }
+
+  .fui-art-snow-globe__base {
+    left: 0.22em;
+    top: 0.78em;
+    width: 0.56em;
+    height: 0.16em;
+    border-radius: 0.04em 0.04em 0.08em 0.08em;
+    background: linear-gradient(var(--fui-base), var(--fui-base-shade));
+  }
+
+  .fui-art-snow-globe__base::before {
+    content: "";
+    left: 0.1em;
+    top: 0.05em;
+    width: 0.36em;
+    height: 0.05em;
+    border-radius: 0.02em;
+    background: color-mix(in oklab, var(--fui-base-shade) 70%, #000);
+  }
+
+  .fui-art-snow-globe__globe {
+    left: 0.14em;
+    top: 0.1em;
+    width: 0.72em;
+    height: 0.72em;
+    border-radius: 50%;
+    border: 0.02em solid var(--fui-glass-edge);
+    background: radial-gradient(circle at 35% 30%, color-mix(in oklab, #fff 40%, transparent), var(--fui-glass));
+    overflow: hidden;
+  }
+
+  .fui-art-snow-globe__scene {
+    left: 0.08em;
+    top: 0.48em;
+    width: 0.56em;
+    height: 0.2em;
+    border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+    background: var(--fui-snow);
+  }
+
+  .fui-art-snow-globe__tree {
+    left: 0.16em;
+    top: 0.28em;
+    width: 0.18em;
+    height: 0.24em;
+    background: var(--fui-tree);
+    clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  }
+
+  .fui-art-snow-globe__cabin {
+    left: 0.38em;
+    top: 0.38em;
+    width: 0.16em;
+    height: 0.12em;
+    background: var(--fui-cabin);
+  }
+
+  .fui-art-snow-globe__cabin::before {
+    content: "";
+    left: -0.02em;
+    top: -0.06em;
+    width: 0.2em;
+    height: 0.08em;
+    background: var(--fui-snow);
+    clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  }
+
+  .fui-art-snow-globe__snow {
+    left: 0;
+    top: -0.72em;
+    width: 100%;
+    height: 1.44em;
+    background-image:
+      radial-gradient(circle at 15% 20%, var(--fui-snow) 0 0.025em, transparent 0.04em),
+      radial-gradient(circle at 45% 40%, var(--fui-snow) 0 0.02em, transparent 0.035em),
+      radial-gradient(circle at 75% 15%, var(--fui-snow) 0 0.03em, transparent 0.045em),
+      radial-gradient(circle at 30% 70%, var(--fui-snow) 0 0.02em, transparent 0.035em),
+      radial-gradient(circle at 65% 60%, var(--fui-snow) 0 0.025em, transparent 0.04em),
+      radial-gradient(circle at 85% 85%, var(--fui-snow) 0 0.02em, transparent 0.035em);
+    background-size: 0.72em 0.72em;
+    animation: 0s linear infinite;
+    animation-name: var(--festive-if-motion, fui-art-globe-snow);
+    animation-duration: calc(8s / var(--festive-speed));
+  }
+
+  .fui-art-snow-globe__highlight {
+    left: 0.28em;
+    top: 0.2em;
+    width: 0.14em;
+    height: 0.22em;
+    border-radius: 50%;
+    border: 0.025em solid color-mix(in oklab, #fff 55%, transparent);
+    border-bottom-color: transparent;
+    border-right-color: transparent;
+    transform: rotate(-30deg);
+    pointer-events: none;
+  }
+
+  @keyframes fui-art-globe-snow {
+    to {
+      transform: translateY(0.72em);
+    }
+  }
+}

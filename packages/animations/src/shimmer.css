@@ -1,0 +1,68 @@
+/*
+ * Shimmering ornament.
+ *
+ * A soft band of light that sweeps diagonally across the element, then rests.
+ *
+ *   <div class="fui-card fui-fx-shimmer">…</div>
+ *   <div class="fui-fx-shimmer fui-fx-shimmer--metal">…</div>
+ */
+@layer festive.effects {
+  .fui-fx-shimmer {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+  }
+
+  .fui-fx-shimmer::after {
+    content: "";
+    position: absolute;
+    inset-block: -20%;
+    inset-inline-start: -40%;
+    inline-size: 40%;
+    background: linear-gradient(
+      105deg,
+      transparent 20%,
+      color-mix(in oklab, var(--festive-glow) 55%, transparent) 45%,
+      color-mix(in oklab, #ffffff 70%, transparent) 50%,
+      color-mix(in oklab, var(--festive-glow) 55%, transparent) 55%,
+      transparent 80%
+    );
+    pointer-events: none;
+    opacity: 0;
+    transform: translate3d(0, 0, 0) skewX(-18deg);
+    animation: 0s var(--festive-ease-standard) infinite;
+    animation-name: var(--festive-if-motion, fui-fx-shimmer-sweep);
+    animation-duration: calc(5.5s / var(--festive-speed));
+  }
+
+  .fui-fx-shimmer--metal {
+    background:
+      radial-gradient(circle at 30% 25%, var(--festive-metal-shine), transparent 45%),
+      radial-gradient(circle at 70% 80%, color-mix(in oklab, var(--festive-metal) 70%, #000), var(--festive-metal));
+    color: light-dark(#3a2a08, #1a1405);
+    border-color: color-mix(in oklab, var(--festive-metal) 60%, var(--festive-border));
+  }
+
+  @keyframes fui-fx-shimmer-sweep {
+    0%,
+    12% {
+      opacity: 0;
+      transform: translate3d(0, 0, 0) skewX(-18deg);
+    }
+
+    18% {
+      opacity: 0.85;
+    }
+
+    45% {
+      opacity: 0.85;
+      transform: translate3d(280%, 0, 0) skewX(-18deg);
+    }
+
+    55%,
+    100% {
+      opacity: 0;
+      transform: translate3d(280%, 0, 0) skewX(-18deg);
+    }
+  }
+}

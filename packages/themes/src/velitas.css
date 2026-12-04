@@ -1,0 +1,54 @@
+/*
+ * Día de las Velitas
+ * Warm amber candlelight against deep blue night.
+ */
+@layer festive.themes {
+  [data-festive-theme="velitas"] {
+    --festive-primary: light-dark(#143a7b, #a3bdff);
+    --festive-on-primary: light-dark(#ffffff, #0a1a40);
+    --festive-secondary: light-dark(#a14e00, #ffb070);
+    --festive-on-secondary: light-dark(#ffffff, #331600);
+    --festive-accent: light-dark(#ffb627, #ffc14d);
+    --festive-on-accent: light-dark(#14213d, #1f1400);
+
+    --festive-bg: light-dark(#fff7e8, #0b1430);
+    --festive-bg-subtle: light-dark(#fdefd6, #0e1838);
+    --festive-surface: light-dark(#fffdf7, #131f47);
+    --festive-surface-raised: light-dark(#ffffff, #1b2b5e);
+    --festive-surface-sunken: light-dark(#fbeccd, #070d20);
+    --festive-text: light-dark(#14213d, #fff3da);
+    --festive-text-muted: light-dark(#4a5573, #cfc6b0);
+    --festive-link: light-dark(#143a7b, #a3bdff);
+    --festive-border: light-dark(#f0dcb4, #2a3a70);
+    --festive-border-strong: light-dark(#94794a, #7186c2);
+    --festive-focus-color: light-dark(#143a7b, #ffc14d);
+    --festive-shadow-color: light-dark(rgb(90 55 10 / 0.16), rgb(0 0 0 / 0.55));
+
+    --festive-deco-1: #ffb627;
+    --festive-deco-2: light-dark(#e63946, #f0606b);
+    --festive-deco-3: light-dark(#2a9d8f, #45bfb0);
+    --festive-deco-4: light-dark(#3a86ff, #6aa3ff);
+    --festive-deco-5: light-dark(#ff7b00, #ff9838);
+    --festive-glow: light-dark(#ffd27a, #ffc04d);
+    --festive-flame: #ffa826;
+
+    /* Candles seen from a distance: soft points of warm light */
+    --festive-pattern:
+      radial-gradient(circle at 22% 30%, var(--festive-accent) 0 1.5px, transparent 0.55rem),
+      radial-gradient(circle at 70% 64%, var(--festive-accent) 0 2px, transparent 0.7rem),
+      radial-gradient(circle at 48% 8%, var(--festive-accent) 0 1px, transparent 0.4rem),
+      radial-gradient(circle at 90% 20%, var(--festive-accent) 0 1px, transparent 0.45rem),
+      radial-gradient(circle at 10% 82%, var(--festive-accent) 0 1.5px, transparent 0.5rem);
+    --festive-pattern-size: 6rem 6rem;
+    --festive-pattern-opacity: 0.38;
+    --festive-stripe-a: var(--festive-primary);
+    --festive-stripe-b: var(--festive-accent);
+    --festive-hero-from: var(--festive-accent);
+    --festive-hero-to: var(--festive-primary);
+
+    --festive-font-display: var(--festive-font-serif);
+    --festive-font-weight-display: 700;
+    --festive-radius-control: var(--festive-radius-md);
+    --festive-radius-surface: var(--festive-radius-lg);
+  }
+}

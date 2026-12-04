@@ -1,0 +1,55 @@
+/*
+ * Winter Wonderland
+ * Ice blue, silver and white.
+ */
+@layer festive.themes {
+  [data-festive-theme="winter-wonderland"] {
+    --festive-primary: light-dark(#0b6e99, #7fd3f5);
+    --festive-on-primary: light-dark(#ffffff, #04222f);
+    --festive-secondary: light-dark(#5b6b7a, #c3d0da);
+    --festive-on-secondary: light-dark(#ffffff, #12303f);
+    --festive-accent: light-dark(#9fd8ef, #b8ecff);
+    --festive-on-accent: light-dark(#0c2a38, #0c2a38);
+
+    --festive-bg: light-dark(#f2f8fc, #0a1a24);
+    --festive-bg-subtle: light-dark(#e8f2f8, #0e212d);
+    --festive-surface: light-dark(#ffffff, #112734);
+    --festive-surface-raised: light-dark(#ffffff, #183444);
+    --festive-surface-sunken: light-dark(#e3eef6, #06121a);
+    --festive-text: light-dark(#12303f, #eaf6fc);
+    --festive-text-muted: light-dark(#456272, #a9c4d2);
+    --festive-link: light-dark(#0b6e99, #7fd3f5);
+    --festive-border: light-dark(#cfe0ea, #234354);
+    --festive-border-strong: light-dark(#6d8797, #5f8598);
+    --festive-focus-color: light-dark(#0b6e99, #b8ecff);
+    --festive-shadow-color: light-dark(rgb(18 60 85 / 0.14), rgb(0 0 0 / 0.5));
+
+    --festive-deco-1: light-dark(#7cc8e8, #8fd8f5);
+    --festive-deco-2: light-dark(#c2ccd6, #d5dde5);
+    --festive-deco-3: light-dark(#ffffff, #f4fbff);
+    --festive-deco-4: light-dark(#4aa3cf, #5fb8e0);
+    --festive-deco-5: light-dark(#b9a7f0, #c9bbf7);
+    --festive-glow: light-dark(#d9f3ff, #b8ecff);
+    --festive-metal: light-dark(#8fa3b3, #c3d0da);
+    --festive-metal-shine: #ffffff;
+
+    /* Snow: flakes of three sizes scattered over each tile */
+    --festive-pattern:
+      radial-gradient(circle at 18% 22%, var(--festive-primary) 0 2.5px, transparent 3px),
+      radial-gradient(circle at 68% 12%, var(--festive-primary) 0 1.5px, transparent 2px),
+      radial-gradient(circle at 44% 58%, var(--festive-primary) 0 2px, transparent 2.5px),
+      radial-gradient(circle at 86% 66%, var(--festive-primary) 0 3px, transparent 3.5px),
+      radial-gradient(circle at 12% 84%, var(--festive-primary) 0 1.5px, transparent 2px);
+    --festive-pattern-size: 5rem 5rem;
+    --festive-pattern-opacity: 0.22;
+    --festive-stripe-a: var(--festive-primary);
+    --festive-stripe-b: light-dark(#ffffff, #dff3fb);
+    --festive-hero-from: var(--festive-accent);
+    --festive-hero-to: var(--festive-primary);
+
+    --festive-font-weight-display: 300;
+    --festive-letter-spacing-display: -0.02em;
+    --festive-radius-control: var(--festive-radius-lg);
+    --festive-radius-surface: var(--festive-radius-xl);
+  }
+}

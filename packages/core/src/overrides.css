@@ -1,0 +1,197 @@
+/*
+ * Guarantees.
+ *
+ * This is the last layer, so nothing else in FestiveUI can defeat it. It
+ * holds the rules that make decoration safe: decorations never take input,
+ * can be filtered by level and by symbol category, stop moving when the
+ * user asks, and disappear in forced-colours mode and in print.
+ */
+@layer festive.overrides {
+  /* ------------------------------------------------------------------
+   * Decorations never intercept interaction or selection.
+   * ---------------------------------------------------------------- */
+  [data-festive-decor] {
+    pointer-events: none;
+    user-select: none;
+  }
+
+  /* ------------------------------------------------------------------
+   * Decoration level. `data-festive-decor="festive"` means "show me when
+   * the decoration level is festive or higher".
+   *
+   * `revert-layer` hands `display` back to whatever the component layer
+   * chose, so these rules hide without needing to know how to show.
+   * ---------------------------------------------------------------- */
+  [data-festive-decor="subtle"] {
+    display: var(--festive-if-subtle, revert-layer);
+  }
+
+  [data-festive-decor="moderate"] {
+    display: var(--festive-if-moderate, revert-layer);
+  }
+
+  [data-festive-decor="festive"] {
+    display: var(--festive-if-festive, revert-layer);
+  }
+
+  [data-festive-decor="extravagant"] {
+    display: var(--festive-if-extravagant, revert-layer);
+  }
+
+  /* ------------------------------------------------------------------
+   * Symbol categories. Anything tagged with a category is removed when
+   * that category is filtered out of its scope.
+   * ---------------------------------------------------------------- */
+  [data-festive-symbol="religious"] {
+    display: var(--festive-if-religious, revert-layer);
+  }
+
+  [data-festive-symbol="cultural"] {
+    display: var(--festive-if-cultural, revert-layer);
+  }
+
+  [data-festive-symbol="commercial"] {
+    display: var(--festive-if-commercial, revert-layer);
+  }
+
+  [data-festive-symbol="seasonal"] {
+    display: var(--festive-if-seasonal, revert-layer);
+  }
+
+  /* Both conditions at once: nested fallbacks act as a logical AND. */
+  [data-festive-decor="subtle"][data-festive-symbol="religious"] {
+    display: var(--festive-if-subtle, var(--festive-if-religious, revert-layer));
+  }
+
+  [data-festive-decor="subtle"][data-festive-symbol="cultural"] {
+    display: var(--festive-if-subtle, var(--festive-if-cultural, revert-layer));
+  }
+
+  [data-festive-decor="subtle"][data-festive-symbol="commercial"] {
+    display: var(--festive-if-subtle, var(--festive-if-commercial, revert-layer));
+  }
+
+  [data-festive-decor="subtle"][data-festive-symbol="seasonal"] {
+    display: var(--festive-if-subtle, var(--festive-if-seasonal, revert-layer));
+  }
+
+  [data-festive-decor="moderate"][data-festive-symbol="religious"] {
+    display: var(--festive-if-moderate, var(--festive-if-religious, revert-layer));
+  }
+
+  [data-festive-decor="moderate"][data-festive-symbol="cultural"] {
+    display: var(--festive-if-moderate, var(--festive-if-cultural, revert-layer));
+  }
+
+  [data-festive-decor="moderate"][data-festive-symbol="commercial"] {
+    display: var(--festive-if-moderate, var(--festive-if-commercial, revert-layer));
+  }
+
+  [data-festive-decor="moderate"][data-festive-symbol="seasonal"] {
+    display: var(--festive-if-moderate, var(--festive-if-seasonal, revert-layer));
+  }
+
+  [data-festive-decor="festive"][data-festive-symbol="religious"] {
+    display: var(--festive-if-festive, var(--festive-if-religious, revert-layer));
+  }
+
+  [data-festive-decor="festive"][data-festive-symbol="cultural"] {
+    display: var(--festive-if-festive, var(--festive-if-cultural, revert-layer));
+  }
+
+  [data-festive-decor="festive"][data-festive-symbol="commercial"] {
+    display: var(--festive-if-festive, var(--festive-if-commercial, revert-layer));
+  }
+
+  [data-festive-decor="festive"][data-festive-symbol="seasonal"] {
+    display: var(--festive-if-festive, var(--festive-if-seasonal, revert-layer));
+  }
+
+  [data-festive-decor="extravagant"][data-festive-symbol="religious"] {
+    display: var(--festive-if-extravagant, var(--festive-if-religious, revert-layer));
+  }
+
+  [data-festive-decor="extravagant"][data-festive-symbol="cultural"] {
+    display: var(--festive-if-extravagant, var(--festive-if-cultural, revert-layer));
+  }
+
+  [data-festive-decor="extravagant"][data-festive-symbol="commercial"] {
+    display: var(--festive-if-extravagant, var(--festive-if-commercial, revert-layer));
+  }
+
+  [data-festive-decor="extravagant"][data-festive-symbol="seasonal"] {
+    display: var(--festive-if-extravagant, var(--festive-if-seasonal, revert-layer));
+  }
+
+  /* ------------------------------------------------------------------
+   * Reduced motion. Decorative motion and expensive effects stop;
+   * functional motion (spinners, short transitions) is kept.
+   *
+   * An application that offers its own motion switch can opt a scope back
+   * in with data-festive-reduced-motion="allow" once the user has asked.
+   * ---------------------------------------------------------------- */
+  @media (prefers-reduced-motion: reduce) {
+    :where(:root, [data-festive-theme], [data-festive-animations]):not(
+        :where([data-festive-reduced-motion="allow"], [data-festive-reduced-motion="allow"] *)
+      ) {
+      --festive-if-motion: none;
+      --festive-if-still: initial;
+      --festive-if-heavy-fx: none;
+      --festive-speed: 1;
+    }
+  }
+
+  :where([data-festive-reduced-motion="reduce"]) {
+    --festive-if-motion: none;
+    --festive-if-still: initial;
+    --festive-if-heavy-fx: none;
+    --festive-speed: 1;
+  }
+
+  /* ------------------------------------------------------------------
+   * Slow displays (e-ink, some remote sessions) and data saving
+   * ---------------------------------------------------------------- */
+  @media (update: slow), (prefers-reduced-data: reduce) {
+    :where(:root, [data-festive-theme], [data-festive-animations], [data-festive-perf]) {
+      --festive-if-motion: none;
+      --festive-if-still: initial;
+      --festive-if-heavy-fx: none;
+    }
+  }
+
+  /* ------------------------------------------------------------------
+   * Forced colours (Windows High Contrast). The system palette replaces
+   * the theme; decoration and pattern are removed so nothing competes
+   * with content.
+   * ---------------------------------------------------------------- */
+  @media (forced-colors: active) {
+    :where(:root, [data-festive-theme], [data-festive-decorations]) {
+      --festive-pattern: none;
+      --festive-if-subtle: none;
+      --festive-if-moderate: none;
+      --festive-if-festive: none;
+      --festive-if-extravagant: none;
+      --festive-focus-color: Highlight;
+    }
+
+    [data-festive-decor] {
+      display: none;
+    }
+  }
+
+  /* ------------------------------------------------------------------
+   * Print: content only
+   * ---------------------------------------------------------------- */
+  @media print {
+    [data-festive-decor] {
+      display: none;
+    }
+
+    :where(:root, [data-festive-theme], [data-festive-animations]) {
+      --festive-pattern: none;
+      --festive-if-motion: none;
+      --festive-if-still: initial;
+      --festive-if-motion-ui: none;
+    }
+  }
+}

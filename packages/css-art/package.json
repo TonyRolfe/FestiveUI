@@ -1,0 +1,56 @@
+{
+  "name": "@festive-ui/css-art",
+  "description": "FestiveUI illustrations built entirely from CSS, with React and HTML markup helpers.",
+  "version": "0.1.0",
+  "license": "MIT",
+  "type": "module",
+  "keywords": [
+    "css",
+    "react",
+    "holiday",
+    "christmas",
+    "hanukkah",
+    "diwali",
+    "kwanzaa",
+    "design-system",
+    "theme",
+    "festive-ui"
+  ],
+  "files": [
+    "dist"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "main": "./dist/cjs/index.cjs",
+  "module": "./dist/es/index.js",
+  "types": "./dist/types/index.d.ts",
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/types/index.d.ts",
+      "import": "./dist/es/index.js",
+      "require": "./dist/cjs/index.cjs"
+    },
+    "./*.css": "./dist/*.css",
+    "./*": {
+      "types": "./dist/types/*.d.ts",
+      "import": "./dist/es/*.js",
+      "require": "./dist/cjs/*.cjs"
+    },
+    "./package.json": "./package.json"
+  },
+  "dependencies": {
+    "@festive-ui/core": "0.1.0"
+  },
+  "peerDependencies": {
+    "react": ">=18.0.0"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    }
+  }
+}

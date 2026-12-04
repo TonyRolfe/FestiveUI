@@ -1,0 +1,81 @@
+/*
+ * Knitted sweater.
+ *
+ * Columns of V-shaped stitches. Optional Fair Isle band across the top.
+ *
+ *   <div class="fui-fx-knit">…</div>
+ *   <div class="fui-fx-knit fui-fx-knit--fair-isle">…</div>
+ */
+@layer festive.effects {
+  .fui-fx-knit {
+    --fui-knit-color: var(--festive-primary);
+    --fui-knit-accent: var(--festive-accent);
+    --fui-knit-size: 0.7rem;
+
+    position: relative;
+    isolation: isolate;
+    background-color: var(--fui-knit-color);
+    background-image: repeating-linear-gradient(
+      90deg,
+      color-mix(in oklab, var(--fui-knit-color) 82%, #000) 0,
+      color-mix(in oklab, var(--fui-knit-color) 82%, #000) 1px,
+      transparent 1px,
+      transparent var(--fui-knit-size)
+    ),
+      repeating-linear-gradient(
+        -60deg,
+        transparent 0 0.22rem,
+        color-mix(in oklab, #fff 18%, transparent) 0.22rem 0.28rem,
+        transparent 0.28rem calc(var(--fui-knit-size) * 0.85)
+      ),
+      repeating-linear-gradient(
+        60deg,
+        transparent 0 0.22rem,
+        color-mix(in oklab, #000 14%, transparent) 0.22rem 0.28rem,
+        transparent 0.28rem calc(var(--fui-knit-size) * 0.85)
+      );
+    color: var(--festive-on-primary);
+  }
+
+  .fui-fx-knit--fair-isle::before {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    inset-block-start: 0;
+    block-size: 2.4rem;
+    z-index: 0;
+    pointer-events: none;
+    background:
+      repeating-linear-gradient(
+        90deg,
+        var(--fui-knit-accent) 0 0.55rem,
+        transparent 0.55rem 1.1rem
+      )
+      0 0.35rem / auto 0.35rem no-repeat,
+      repeating-linear-gradient(
+        -45deg,
+        transparent 0 0.35rem,
+        var(--fui-knit-accent) 0.35rem 0.5rem,
+        transparent 0.5rem 1rem
+      )
+      0 0.9rem / auto 1rem no-repeat,
+      repeating-linear-gradient(
+        45deg,
+        transparent 0 0.35rem,
+        var(--fui-knit-accent) 0.35rem 0.5rem,
+        transparent 0.5rem 1rem
+      )
+      0 0.9rem / auto 1rem no-repeat,
+      repeating-linear-gradient(
+        90deg,
+        var(--fui-knit-accent) 0 0.55rem,
+        transparent 0.55rem 1.1rem
+      )
+      0 2rem / auto 0.35rem no-repeat;
+  }
+
+  .fui-fx-knit--fair-isle > * {
+    position: relative;
+    z-index: 1;
+  }
+}

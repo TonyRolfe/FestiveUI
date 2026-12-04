@@ -1,0 +1,100 @@
+/*
+ * ThemeScene: ambient effects, floating emblem icons, optional CSS art.
+ */
+@layer festive.components {
+  .fui-theme-scene {
+    position: absolute;
+    inset: 0;
+    z-index: var(--festive-z-decoration);
+    overflow: hidden;
+    pointer-events: none;
+    border-radius: inherit;
+  }
+
+  .fui-theme-scene--viewport {
+    position: fixed;
+  }
+
+  .fui-theme-scene__effects {
+    position: absolute;
+    inset: 0;
+  }
+
+  .fui-theme-scene__icons {
+    position: absolute;
+    inset: 0;
+  }
+
+  .fui-theme-scene__icon {
+    --fui-scene-i: 0;
+
+    position: absolute;
+    color: color-mix(in oklab, var(--festive-text) 55%, var(--festive-accent));
+    font-size: clamp(1.6rem, 3vw, 2.6rem);
+    opacity: calc(0.28 + var(--festive-decoration-intensity) * 0.45);
+    animation: calc((7s + var(--fui-scene-i) * 1.1s) / var(--festive-speed)) var(--festive-ease-standard) infinite alternate;
+    animation-name: var(--festive-if-motion, fui-theme-scene-float);
+    animation-delay: calc(var(--fui-scene-i) * -1.4s);
+  }
+
+  .fui-theme-scene__icon:nth-child(1) {
+    inset-block-start: 12%;
+    inset-inline-end: 8%;
+  }
+
+  .fui-theme-scene__icon:nth-child(2) {
+    inset-block-start: 38%;
+    inset-inline-end: 18%;
+    font-size: clamp(1.3rem, 2.4vw, 2rem);
+  }
+
+  .fui-theme-scene__icon:nth-child(3) {
+    inset-block-end: 18%;
+    inset-inline-end: 10%;
+  }
+
+  .fui-theme-scene__icon:nth-child(4) {
+    inset-block-start: 22%;
+    inset-inline-end: 28%;
+    font-size: clamp(1.2rem, 2vw, 1.7rem);
+  }
+
+  .fui-theme-scene__icon:nth-child(5) {
+    inset-block-end: 28%;
+    inset-inline-end: 24%;
+  }
+
+  .fui-theme-scene__icon:nth-child(6) {
+    inset-block-start: 55%;
+    inset-inline-end: 6%;
+    font-size: clamp(1.1rem, 1.8vw, 1.5rem);
+  }
+
+  .fui-theme-scene__art {
+    position: absolute;
+    inset-block-end: 4%;
+    inset-inline-end: clamp(0.5rem, 4vw, 2.5rem);
+    opacity: calc(0.55 + var(--festive-decoration-intensity) * 0.35);
+  }
+
+  @keyframes fui-theme-scene-float {
+    from {
+      transform: translateY(0) rotate(-4deg);
+    }
+    to {
+      transform: translateY(-0.7rem) rotate(4deg);
+    }
+  }
+
+  @media (max-width: 720px) {
+    .fui-theme-scene__art {
+      inset-inline-end: 0.25rem;
+      scale: 0.75;
+      transform-origin: bottom right;
+    }
+
+    .fui-theme-scene__icon:nth-child(n + 4) {
+      display: none;
+    }
+  }
+}

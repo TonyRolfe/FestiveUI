@@ -1,0 +1,205 @@
+/*
+ * Snowman. Pure CSS: three gradient spheres, a clip-path carrot and
+ * box-shadow copies for the eyes and buttons. The scarf follows the theme.
+ */
+@layer festive.art {
+  .fui-art-snowman {
+    --fui-snow: var(--festive-snow);
+    --fui-shade: var(--festive-snow-shade);
+    --fui-coal: light-dark(#23262b, #0d0f12);
+    --fui-carrot: #f08a24;
+    --fui-twig: light-dark(#6b4a2b, #8a6442);
+    --fui-scarf: var(--festive-primary);
+    --fui-scarf-stripe: var(--festive-accent);
+    --fui-ball: radial-gradient(circle at 36% 30%, var(--fui-snow) 0 52%, var(--fui-shade) 100%);
+  }
+
+  .fui-art-snowman__ground {
+    left: 0.04em;
+    top: 0.88em;
+    width: 0.92em;
+    height: 0.12em;
+    border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+    background: linear-gradient(var(--fui-snow), var(--fui-shade));
+  }
+
+  /* Arms: a twig with one forked branch */
+  .fui-art-snowman__arm {
+    top: 0.45em;
+    width: 0.25em;
+    height: 0.022em;
+    border-radius: 0.011em;
+    background: var(--fui-twig);
+  }
+
+  .fui-art-snowman__arm::before {
+    content: "";
+    top: -0.03em;
+    width: 0.09em;
+    height: 0.018em;
+    border-radius: 0.009em;
+    background: var(--fui-twig);
+  }
+
+  .fui-art-snowman__arm--left {
+    left: 0.1em;
+    transform: rotate(24deg);
+    transform-origin: 100% 50%;
+  }
+
+  .fui-art-snowman__arm--left::before {
+    left: 0.02em;
+    transform: rotate(48deg);
+  }
+
+  .fui-art-snowman__arm--right {
+    left: 0.65em;
+    transform: rotate(-24deg);
+    transform-origin: 0 50%;
+    animation: calc(2.6s / var(--festive-speed)) var(--festive-ease-standard) infinite alternate;
+    animation-name: var(--festive-if-motion, fui-art-snowman-wave);
+  }
+
+  .fui-art-snowman__arm--right::before {
+    left: 0.14em;
+    transform: rotate(-48deg);
+  }
+
+  .fui-art-snowman__base,
+  .fui-art-snowman__torso,
+  .fui-art-snowman__head {
+    border-radius: 50%;
+    background: var(--fui-ball);
+    /* A hairline keeps the snow visible against a white page. */
+    box-shadow: inset 0 0 0 0.004em var(--fui-shade);
+  }
+
+  .fui-art-snowman__base {
+    left: 0.25em;
+    top: 0.5em;
+    width: 0.5em;
+    height: 0.43em;
+  }
+
+  .fui-art-snowman__torso {
+    left: 0.325em;
+    top: 0.32em;
+    width: 0.35em;
+    height: 0.3em;
+  }
+
+  .fui-art-snowman__buttons {
+    left: 0.157em;
+    top: 0.115em;
+    width: 0.036em;
+    height: 0.036em;
+    border-radius: 50%;
+    background: var(--fui-coal);
+    box-shadow:
+      0 0.07em 0 var(--fui-coal),
+      0 0.14em 0 var(--fui-coal);
+  }
+
+  .fui-art-snowman__scarf,
+  .fui-art-snowman__scarf-tail {
+    background: repeating-linear-gradient(
+      90deg,
+      var(--fui-scarf) 0 0.045em,
+      var(--fui-scarf-stripe) 0.045em 0.07em
+    );
+  }
+
+  .fui-art-snowman__scarf {
+    left: 0.345em;
+    top: 0.335em;
+    width: 0.31em;
+    height: 0.062em;
+    border-radius: 0.031em;
+  }
+
+  .fui-art-snowman__scarf-tail {
+    left: 0.565em;
+    top: 0.365em;
+    width: 0.07em;
+    height: 0.17em;
+    border-radius: 0 0 0.012em 0.012em;
+    background: repeating-linear-gradient(
+      180deg,
+      var(--fui-scarf) 0 0.045em,
+      var(--fui-scarf-stripe) 0.045em 0.07em
+    );
+    transform: rotate(-9deg);
+    transform-origin: 50% 0;
+  }
+
+  .fui-art-snowman__head {
+    left: 0.375em;
+    top: 0.15em;
+    width: 0.25em;
+    height: 0.23em;
+  }
+
+  .fui-art-snowman__eyes {
+    left: 0.068em;
+    top: 0.085em;
+    width: 0.03em;
+    height: 0.03em;
+    border-radius: 50%;
+    background: var(--fui-coal);
+    box-shadow: 0.084em 0 0 var(--fui-coal);
+  }
+
+  .fui-art-snowman__nose {
+    left: 0.118em;
+    top: 0.118em;
+    width: 0.13em;
+    height: 0.036em;
+    background: linear-gradient(var(--fui-carrot), color-mix(in oklab, var(--fui-carrot), #000 18%));
+    clip-path: polygon(0 0, 100% 55%, 0 100%);
+  }
+
+  .fui-art-snowman__mouth {
+    left: 0.07em;
+    top: 0.118em;
+    width: 0.11em;
+    height: 0.075em;
+    border: 0.012em solid transparent;
+    border-bottom-color: var(--fui-coal);
+    border-radius: 50%;
+  }
+
+  /* Hat: the brim is the positioned part; the crown rises from it */
+  .fui-art-snowman__hat {
+    left: 0.34em;
+    top: 0.155em;
+    width: 0.32em;
+    height: 0.034em;
+    border-radius: 0.017em;
+    background: var(--fui-coal);
+    transform: rotate(-7deg);
+    transform-origin: 50% 100%;
+  }
+
+  .fui-art-snowman__hat-crown {
+    left: 0.06em;
+    top: -0.13em;
+    width: 0.2em;
+    height: 0.135em;
+    border-radius: 0.014em 0.014em 0 0;
+    background: var(--fui-coal);
+  }
+
+  .fui-art-snowman__hat-band {
+    left: 0;
+    top: 0.09em;
+    width: 0.2em;
+    height: 0.032em;
+    background: var(--fui-scarf);
+  }
+
+  @keyframes fui-art-snowman-wave {
+    to {
+      transform: rotate(-40deg);
+    }
+  }
+}

@@ -1,0 +1,148 @@
+/*
+ * Kinara. Seven candles (Mishumaa Saba): three red left, black centre,
+ * three green right. All lit. Stands on a mkeka.
+ */
+@layer festive.art {
+  .fui-art-kinara {
+    --fui-wood: #8b5a2b;
+    --fui-wood-shade: #6b4220;
+    --fui-red: #c8102e;
+    --fui-black: light-dark(#1a1a1a, #2a2a2a);
+    --fui-black-edge: light-dark(#3a3a3a, #6a6a6a);
+    --fui-green: #1b8a3f;
+    --fui-mat: #d9b26a;
+    --fui-mat-stripe: #c8102e;
+    --fui-flame: var(--festive-flame);
+    --fui-core: var(--festive-flame-core);
+  }
+
+  .fui-art-kinara__mat {
+    left: 0.06em;
+    top: 0.86em;
+    width: 0.88em;
+    height: 0.1em;
+    border-radius: 0.02em;
+    background: repeating-linear-gradient(
+      90deg,
+      var(--fui-mat) 0 0.06em,
+      var(--fui-mat-stripe) 0.06em 0.08em,
+      var(--fui-mat) 0.08em 0.14em,
+      var(--fui-green) 0.14em 0.16em
+    );
+  }
+
+  .fui-art-kinara__holder {
+    left: 0.12em;
+    top: 0.72em;
+    width: 0.76em;
+    height: 0.12em;
+    border-radius: 0.03em;
+    background: linear-gradient(var(--fui-wood), var(--fui-wood-shade));
+  }
+
+  .fui-art-kinara__holder::before {
+    content: "";
+    left: 0.08em;
+    top: 0.04em;
+    width: 0.6em;
+    height: 0.04em;
+    background: repeating-linear-gradient(
+      90deg,
+      var(--fui-wood-shade) 0 0.05em,
+      transparent 0.05em 0.1em
+    );
+  }
+
+  .fui-art-kinara__candle {
+    top: 0.42em;
+    width: 0.07em;
+    height: 0.32em;
+    border-radius: 0.02em 0.02em 0 0;
+  }
+
+  .fui-art-kinara__candle--red-1 {
+    left: 0.14em;
+    background: var(--fui-red);
+  }
+
+  .fui-art-kinara__candle--red-2 {
+    left: 0.25em;
+    background: var(--fui-red);
+  }
+
+  .fui-art-kinara__candle--red-3 {
+    left: 0.36em;
+    background: var(--fui-red);
+  }
+
+  .fui-art-kinara__candle--black {
+    left: 0.465em;
+    top: 0.36em;
+    height: 0.38em;
+    background: var(--fui-black);
+    box-shadow: inset 0 0 0 0.012em var(--fui-black-edge);
+  }
+
+  .fui-art-kinara__candle--green-1 {
+    left: 0.57em;
+    background: var(--fui-green);
+  }
+
+  .fui-art-kinara__candle--green-2 {
+    left: 0.68em;
+    background: var(--fui-green);
+  }
+
+  .fui-art-kinara__candle--green-3 {
+    left: 0.79em;
+    background: var(--fui-green);
+  }
+
+  .fui-art-kinara__flame {
+    left: 50%;
+    top: -0.1em;
+    width: 0.055em;
+    height: 0.1em;
+    margin-left: -0.027em;
+    border-radius: 50% 50% 40% 40% / 60% 60% 35% 35%;
+    background: radial-gradient(ellipse at 50% 80%, var(--fui-core) 0 35%, var(--fui-flame) 70%);
+    transform-origin: 50% 100%;
+    animation: calc(1.35s / var(--festive-speed)) var(--festive-ease-standard) infinite;
+    animation-name: var(--festive-if-motion, fui-art-kinara-flicker);
+  }
+
+  .fui-art-kinara__flame--1 {
+    animation-delay: calc(-0.2s / var(--festive-speed));
+  }
+
+  .fui-art-kinara__flame--2 {
+    animation-delay: calc(-0.45s / var(--festive-speed));
+  }
+
+  .fui-art-kinara__flame--3 {
+    animation-delay: calc(-0.1s / var(--festive-speed));
+    animation-duration: calc(1.15s / var(--festive-speed));
+  }
+
+  .fui-art-kinara__flame--4 {
+    animation-delay: calc(-0.35s / var(--festive-speed));
+  }
+
+  .fui-art-kinara__flame--5 {
+    animation-delay: calc(-0.6s / var(--festive-speed));
+  }
+
+  .fui-art-kinara__flame--6 {
+    animation-delay: calc(-0.8s / var(--festive-speed));
+  }
+
+  @keyframes fui-art-kinara-flicker {
+    25% {
+      transform: scaleY(1.05) scaleX(0.93) rotate(-2deg);
+    }
+
+    60% {
+      transform: scaleY(0.95) scaleX(1.05) rotate(1.5deg);
+    }
+  }
+}

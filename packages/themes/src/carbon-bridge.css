@@ -1,0 +1,61 @@
+/*
+ * IBM Carbon bridge (optional).
+ *
+ * Maps FestiveUI's accent colours onto Carbon's interactive tokens, so
+ * existing Carbon components pick up the holiday accent with no changes.
+ * Carbon is not a dependency: these are plain custom properties that simply
+ * have no effect if Carbon is absent.
+ *
+ * Activate per scope:
+ *
+ *   <div data-festive-theme="hanukkah" data-festive-enterprise data-festive-bridge="carbon">
+ *
+ * Only interactive and brand tokens are mapped. Carbon's layers, text and
+ * layout are left alone, so the application still reads as a Carbon
+ * application. Add data-festive-bridge="carbon carbon-surfaces" to map
+ * background, layer, text and border tokens too.
+ */
+@layer festive.base {
+  [data-festive-bridge~="carbon"] {
+    --cds-interactive: var(--festive-primary);
+    --cds-background-brand: var(--festive-primary);
+    --cds-button-primary: var(--festive-primary);
+    --cds-button-primary-hover: var(--festive-primary-hover);
+    --cds-button-primary-active: var(--festive-primary-active);
+    --cds-button-tertiary: var(--festive-primary);
+    --cds-button-tertiary-hover: var(--festive-primary-hover);
+    --cds-button-tertiary-active: var(--festive-primary-active);
+    --cds-text-on-color: var(--festive-on-primary);
+    --cds-link-primary: var(--festive-link);
+    --cds-link-primary-hover: var(--festive-primary-hover);
+    --cds-link-secondary: var(--festive-link);
+    --cds-border-interactive: var(--festive-primary);
+    --cds-focus: var(--festive-focus-color);
+    --cds-highlight: var(--festive-primary-subtle);
+    --cds-support-info: var(--festive-info);
+    --cds-icon-interactive: var(--festive-primary);
+    --cds-toggle-off: var(--festive-border-strong);
+    --cds-tag-background-blue: var(--festive-primary-subtle);
+    --cds-tag-color-blue: var(--festive-text);
+  }
+
+  [data-festive-bridge~="carbon-surfaces"] {
+    --cds-background: var(--festive-bg);
+    --cds-background-hover: var(--festive-surface-hover);
+    --cds-layer-01: var(--festive-surface);
+    --cds-layer-02: var(--festive-surface-raised);
+    --cds-layer-hover-01: var(--festive-surface-hover);
+    --cds-layer-selected-01: var(--festive-surface-selected);
+    --cds-field-01: var(--festive-surface);
+    --cds-text-primary: var(--festive-text);
+    --cds-text-secondary: var(--festive-text-muted);
+    --cds-text-helper: var(--festive-text-muted);
+    --cds-icon-primary: var(--festive-text);
+    --cds-icon-secondary: var(--festive-text-muted);
+    --cds-border-subtle-01: var(--festive-border);
+    --cds-border-strong-01: var(--festive-border-strong);
+    --cds-support-success: var(--festive-success);
+    --cds-support-warning: var(--festive-warning);
+    --cds-support-error: var(--festive-danger);
+  }
+}

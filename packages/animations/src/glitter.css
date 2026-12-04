@@ -1,0 +1,59 @@
+/*
+ * Glitter.
+ *
+ * Fine metallic specks in two layers that shimmer alternately.
+ *
+ *   <div class="fui-fx fui-fx-glitter" aria-hidden="true" data-festive-decor="festive"></div>
+ */
+@layer festive.effects {
+  .fui-fx-glitter {
+    --fui-glitter-a: var(--festive-metal);
+    --fui-glitter-b: var(--festive-metal-shine);
+    --fui-glitter-size: 1rem;
+
+    font-size: var(--fui-glitter-size);
+    opacity: calc(0.35 + var(--festive-decoration-intensity) * 0.4);
+  }
+
+  .fui-fx-glitter::before,
+  .fui-fx-glitter::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-repeat: repeat;
+    animation: 0s ease-in-out infinite alternate;
+  }
+
+  .fui-fx-glitter::before {
+    background-image:
+      radial-gradient(circle at 10% 20%, var(--fui-glitter-a) 0 0.04em, transparent 0.07em),
+      radial-gradient(circle at 35% 55%, var(--fui-glitter-b) 0 0.03em, transparent 0.06em),
+      radial-gradient(circle at 62% 18%, var(--fui-glitter-a) 0 0.05em, transparent 0.08em),
+      radial-gradient(circle at 88% 42%, var(--fui-glitter-b) 0 0.03em, transparent 0.06em),
+      radial-gradient(circle at 48% 78%, var(--fui-glitter-a) 0 0.04em, transparent 0.07em),
+      radial-gradient(circle at 22% 88%, var(--fui-glitter-b) 0 0.03em, transparent 0.06em);
+    background-size: 8em 8em;
+    animation-name: var(--festive-if-motion, fui-fx-glitter-shimmer);
+    animation-duration: calc(1.6s / var(--festive-speed));
+  }
+
+  .fui-fx-glitter::after {
+    background-image:
+      radial-gradient(circle at 18% 40%, var(--fui-glitter-b) 0 0.03em, transparent 0.06em),
+      radial-gradient(circle at 55% 12%, var(--fui-glitter-a) 0 0.04em, transparent 0.07em),
+      radial-gradient(circle at 75% 65%, var(--fui-glitter-b) 0 0.03em, transparent 0.06em),
+      radial-gradient(circle at 40% 92%, var(--fui-glitter-a) 0 0.04em, transparent 0.07em),
+      radial-gradient(circle at 92% 28%, var(--fui-glitter-b) 0 0.03em, transparent 0.06em);
+    background-size: 7em 7em;
+    background-position: 1.5em 2em;
+    animation-name: var(--festive-if-motion, fui-fx-glitter-shimmer);
+    animation-duration: calc(2s / var(--festive-speed));
+    animation-delay: calc(-0.8s / var(--festive-speed));
+  }
+
+  @keyframes fui-fx-glitter-shimmer {
+    to {
+      opacity: 0.45;
+    }
+  }
+}

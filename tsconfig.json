@@ -1,0 +1,30 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "types": ["node", "vite/client", "@testing-library/jest-dom/vitest"],
+    "paths": {
+      "@festive-ui/core": ["./packages/core/src/index.ts"],
+      "@festive-ui/themes": ["./packages/themes/src/index.ts"],
+      "@festive-ui/themes/*": ["./packages/themes/src/*"],
+      "@festive-ui/icons": ["./packages/icons/src/index.ts"],
+      "@festive-ui/icons/*": ["./packages/icons/src/*"],
+      "@festive-ui/animations": ["./packages/animations/src/index.ts"],
+      "@festive-ui/css-art": ["./packages/css-art/src/index.ts"],
+      "@festive-ui/css-art/*": ["./packages/css-art/src/*"],
+      "@festive-ui/react": ["./packages/react/src/index.ts"]
+    }
+  },
+  "include": [
+    "packages/*/src",
+    "apps/showcase/src",
+    "apps/showcase/vite.config.ts",
+    "apps/storybook/.storybook",
+    "apps/storybook/stories",
+    "examples/react-vite/src",
+    "tests",
+    "scripts",
+    "*.config.ts"
+  ],
+  "exclude": ["**/dist", "**/node_modules"]
+}

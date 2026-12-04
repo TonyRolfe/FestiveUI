@@ -1,0 +1,56 @@
+/*
+ * Northern lights.
+ *
+ * Soft translucent curtains that sway and breathe. Blur is optional.
+ *
+ *   <div class="fui-fx fui-fx-aurora" aria-hidden="true" data-festive-decor="festive"></div>
+ */
+@layer festive.effects {
+  .fui-fx-aurora {
+    --fui-aurora-1: light-dark(color-mix(in oklab, #2ecc71 35%, transparent), color-mix(in oklab, #2ecc71 55%, transparent));
+    --fui-aurora-2: light-dark(color-mix(in oklab, #9b59b6 30%, transparent), color-mix(in oklab, #9b59b6 50%, transparent));
+    --fui-aurora-3: light-dark(color-mix(in oklab, #1abc9c 28%, transparent), color-mix(in oklab, #1abc9c 48%, transparent));
+  }
+
+  .fui-fx-aurora::before,
+  .fui-fx-aurora::after {
+    content: "";
+    position: absolute;
+    inset-inline: -10%;
+    inset-block-start: -5%;
+    block-size: 70%;
+    pointer-events: none;
+    filter: var(--festive-if-heavy-fx, blur(1.2em));
+    animation: 0s var(--festive-ease-standard) infinite alternate;
+  }
+
+  .fui-fx-aurora::before {
+    background:
+      radial-gradient(ellipse 40% 80% at 25% 40%, var(--fui-aurora-1), transparent 70%),
+      radial-gradient(ellipse 35% 70% at 70% 30%, var(--fui-aurora-2), transparent 70%);
+    animation-name: var(--festive-if-motion, fui-fx-aurora-sway-a);
+    animation-duration: calc(14s / var(--festive-speed));
+  }
+
+  .fui-fx-aurora::after {
+    background: radial-gradient(ellipse 45% 75% at 50% 55%, var(--fui-aurora-3), transparent 70%);
+    opacity: 0.85;
+    animation-name: var(--festive-if-motion, fui-fx-aurora-sway-b);
+    animation-duration: calc(18s / var(--festive-speed));
+    animation-delay: calc(-5s / var(--festive-speed));
+  }
+
+  @keyframes fui-fx-aurora-sway-a {
+    to {
+      transform: translate3d(4%, 3%, 0) scaleX(1.05);
+      opacity: 0.7;
+    }
+  }
+
+  @keyframes fui-fx-aurora-sway-b {
+    to {
+      transform: translate3d(-5%, -2%, 0) scaleX(0.95);
+      opacity: 0.55;
+    }
+  }
+}

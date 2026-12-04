@@ -1,0 +1,455 @@
+@layer festive.components {
+  /* Alert -------------------------------------------------------------------- */
+  .fui-alert {
+    --fui-alert-color: var(--festive-info);
+    --fui-alert-bg: var(--festive-info-surface);
+
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    gap: var(--festive-space-3);
+    padding: var(--festive-space-3) var(--festive-space-4);
+    border: var(--festive-border-width) solid color-mix(in oklab, var(--fui-alert-color) 45%, var(--festive-border));
+    border-inline-start: 0.25rem solid var(--fui-alert-color);
+    border-radius: var(--festive-radius-control);
+    background: var(--fui-alert-bg);
+    color: var(--festive-text);
+    font-family: var(--festive-font-body);
+    font-size: var(--festive-font-size-sm);
+    line-height: var(--festive-line-height-snug);
+  }
+
+  .fui-alert--success {
+    --fui-alert-color: var(--festive-success);
+    --fui-alert-bg: var(--festive-success-surface);
+  }
+
+  .fui-alert--warning {
+    --fui-alert-color: var(--festive-warning);
+    --fui-alert-bg: var(--festive-warning-surface);
+  }
+
+  .fui-alert--danger {
+    --fui-alert-color: var(--festive-danger);
+    --fui-alert-bg: var(--festive-danger-surface);
+  }
+
+  .fui-alert--festive {
+    --fui-alert-color: var(--festive-primary);
+    --fui-alert-bg: var(--festive-primary-subtle);
+  }
+
+  /*
+   * Status glyph, drawn in CSS so the meaning never depends on colour alone:
+   * info "i", success tick, warning "!", danger cross.
+   */
+  .fui-alert__icon {
+    position: relative;
+    display: inline-grid;
+    place-items: center;
+    flex: none;
+    inline-size: 1.25rem;
+    block-size: 1.25rem;
+    margin-block-start: 0.05em;
+    border-radius: 50%;
+    background: var(--fui-alert-color);
+    color: var(--festive-surface);
+  }
+
+  .fui-alert__icon::before {
+    content: "";
+    inline-size: 0.75rem;
+    block-size: 0.75rem;
+    background: currentColor;
+    clip-path: polygon(40% 5%, 60% 5%, 60% 25%, 40% 25%, 40% 5%, 40% 38%, 60% 38%, 60% 95%, 40% 95%, 40% 38%);
+  }
+
+  .fui-alert--success .fui-alert__icon::before {
+    clip-path: polygon(8% 52%, 22% 38%, 40% 55%, 76% 16%, 92% 30%, 41% 86%);
+  }
+
+  .fui-alert--warning .fui-alert__icon::before {
+    clip-path: polygon(40% 5%, 60% 5%, 60% 62%, 40% 62%, 40% 5%, 40% 75%, 60% 75%, 60% 95%, 40% 95%, 40% 75%);
+  }
+
+  .fui-alert--danger .fui-alert__icon::before {
+    clip-path: polygon(
+      15% 28%,
+      28% 15%,
+      50% 37%,
+      72% 15%,
+      85% 28%,
+      63% 50%,
+      85% 72%,
+      72% 85%,
+      50% 63%,
+      28% 85%,
+      15% 72%,
+      37% 50%
+    );
+  }
+
+  .fui-alert--festive .fui-alert__icon::before {
+    clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+  }
+
+  .fui-alert__content {
+    flex: 1;
+    min-inline-size: 0;
+  }
+
+  .fui-alert__title {
+    margin: 0;
+    font-size: var(--festive-font-size-sm);
+    font-weight: var(--festive-font-weight-bold);
+  }
+
+  .fui-alert__body {
+    margin: 0;
+  }
+
+  .fui-alert__title + .fui-alert__body {
+    margin-block-start: var(--festive-space-1);
+  }
+
+  .fui-alert__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--festive-space-2);
+    margin-block-start: var(--festive-space-2);
+  }
+
+  /* Close button, shared by alerts, toasts and dialogs ------------------------- */
+  .fui-close {
+    display: inline-grid;
+    place-items: center;
+    flex: none;
+    inline-size: max(1.75rem, var(--festive-target-min));
+    block-size: max(1.75rem, var(--festive-target-min));
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: var(--festive-radius-control);
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+    appearance: none;
+    transition: background-color var(--festive-duration-fast) var(--festive-ease-standard);
+  }
+
+  .fui-close:hover {
+    background: color-mix(in oklab, currentColor 12%, transparent);
+  }
+
+  .fui-close:focus-visible {
+    outline: var(--festive-focus-ring);
+    outline-offset: var(--festive-focus-offset);
+    box-shadow: var(--festive-focus-halo);
+  }
+
+  .fui-close::before {
+    content: "";
+    inline-size: 0.8rem;
+    block-size: 0.8rem;
+    background:
+      linear-gradient(45deg, transparent 45%, currentColor 45% 55%, transparent 55%),
+      linear-gradient(-45deg, transparent 45%, currentColor 45% 55%, transparent 55%);
+  }
+
+  /* Toast -------------------------------------------------------------------- */
+  .fui-toast-region {
+    position: fixed;
+    inset-block-end: var(--festive-space-4);
+    inset-inline-end: var(--festive-space-4);
+    z-index: var(--festive-z-toast);
+    display: flex;
+    flex-direction: column-reverse;
+    gap: var(--festive-space-2);
+    inline-size: min(24rem, calc(100vw - 2 * var(--festive-space-4)));
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    pointer-events: none;
+  }
+
+  .fui-toast-region--top {
+    inset-block: var(--festive-space-4) auto;
+    flex-direction: column;
+  }
+
+  .fui-toast-region--start {
+    inset-inline: var(--festive-space-4) auto;
+  }
+
+  .fui-toast-region--center {
+    inset-inline: 50% auto;
+    transform: translateX(-50%);
+  }
+
+  /* Inline region: used inside previews and anywhere a fixed overlay is unwanted. */
+  .fui-toast-region--inline {
+    position: static;
+    inline-size: 100%;
+  }
+
+  .fui-toast {
+    --fui-alert-color: var(--festive-primary);
+
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    gap: var(--festive-space-3);
+    overflow: hidden;
+    padding: var(--festive-space-3) var(--festive-space-3) var(--festive-space-3) var(--festive-space-4);
+    border: var(--festive-border-width) solid var(--festive-border);
+    border-radius: var(--festive-radius-control);
+    background: var(--festive-surface-raised);
+    color: var(--festive-text);
+    font-family: var(--festive-font-body);
+    font-size: var(--festive-font-size-sm);
+    line-height: var(--festive-line-height-snug);
+    box-shadow: var(--festive-shadow-lg);
+    pointer-events: auto;
+    animation-name: var(--festive-if-motion-ui, fui-toast-in);
+    animation-duration: var(--festive-duration-base);
+    animation-timing-function: var(--festive-ease-entrance);
+    animation-fill-mode: both;
+  }
+
+  .fui-toast::before {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 0;
+    inline-size: 0.25rem;
+    background: var(--fui-alert-color);
+  }
+
+  .fui-toast--success {
+    --fui-alert-color: var(--festive-success);
+  }
+
+  .fui-toast--warning {
+    --fui-alert-color: var(--festive-warning);
+  }
+
+  .fui-toast--danger {
+    --fui-alert-color: var(--festive-danger);
+  }
+
+  .fui-toast--info {
+    --fui-alert-color: var(--festive-info);
+  }
+
+  .fui-toast__content {
+    flex: 1;
+    min-inline-size: 0;
+  }
+
+  .fui-toast__title {
+    margin: 0;
+    font-weight: var(--festive-font-weight-bold);
+  }
+
+  .fui-toast__body {
+    margin: 0;
+    color: var(--festive-text-muted);
+  }
+
+  @keyframes fui-toast-in {
+    from {
+      opacity: 0;
+      transform: translateY(0.75rem);
+    }
+  }
+
+  /* Dialog: built on the native <dialog>, which supplies the focus trap,
+     Escape handling, inertness of the page behind and the top layer. --------- */
+  .fui-dialog {
+    inline-size: min(32rem, calc(100vw - 2rem));
+    max-block-size: min(40rem, calc(100dvh - 2rem));
+    margin: auto;
+    padding: 0;
+    overflow: hidden;
+    border: var(--festive-border-width) solid var(--festive-border);
+    border-radius: var(--festive-radius-surface);
+    background: var(--festive-surface-raised);
+    color: var(--festive-text);
+    font-family: var(--festive-font-body);
+    box-shadow: var(--festive-shadow-lg);
+  }
+
+  .fui-dialog[open] {
+    display: flex;
+    flex-direction: column;
+    animation-name: var(--festive-if-motion-ui, fui-dialog-in);
+    animation-duration: var(--festive-duration-base);
+    animation-timing-function: var(--festive-ease-entrance);
+  }
+
+  .fui-dialog::backdrop {
+    background: var(--festive-scrim, rgb(0 0 0 / 0.55));
+    backdrop-filter: blur(2px);
+  }
+
+  .fui-dialog--sm {
+    inline-size: min(24rem, calc(100vw - 2rem));
+  }
+
+  .fui-dialog--lg {
+    inline-size: min(48rem, calc(100vw - 2rem));
+  }
+
+  /* A striped band across the top edge */
+  .fui-dialog--festive::before {
+    content: var(--festive-if-subtle, "");
+    flex: none;
+    block-size: 0.375rem;
+    background: var(--festive-border-pattern);
+  }
+
+  .fui-dialog__header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--festive-space-3);
+    padding: var(--festive-space-4) var(--festive-space-4) var(--festive-space-2) var(--festive-space-5);
+  }
+
+  .fui-dialog__title {
+    margin: 0;
+    padding-block-start: var(--festive-space-1);
+    font-family: var(--festive-font-display);
+    font-size: var(--festive-font-size-xl);
+    font-weight: var(--festive-font-weight-display);
+    line-height: var(--festive-line-height-tight);
+    letter-spacing: var(--festive-letter-spacing-display);
+  }
+
+  .fui-dialog__body {
+    flex: 1;
+    overflow-y: auto;
+    padding: var(--festive-space-2) var(--festive-space-5) var(--festive-space-4);
+    font-size: var(--festive-font-size-sm);
+    line-height: var(--festive-line-height-normal);
+    color: var(--festive-text-muted);
+  }
+
+  .fui-dialog__body > :first-child {
+    margin-block-start: 0;
+  }
+
+  .fui-dialog__body > :last-child {
+    margin-block-end: 0;
+  }
+
+  .fui-dialog__footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: var(--festive-space-2);
+    padding: var(--festive-space-3) var(--festive-space-5) var(--festive-space-4);
+    border-block-start: var(--festive-border-width) solid var(--festive-border);
+  }
+
+  @keyframes fui-dialog-in {
+    from {
+      opacity: 0;
+      transform: translateY(0.75rem) scale(0.98);
+    }
+  }
+
+  /* Empty state, error page, success message ----------------------------------- */
+  .fui-empty {
+    display: grid;
+    justify-items: center;
+    gap: var(--festive-space-3);
+    padding: var(--festive-space-7) var(--festive-space-4);
+    color: var(--festive-text);
+    font-family: var(--festive-font-body);
+    text-align: center;
+  }
+
+  .fui-empty__art {
+    display: grid;
+    place-items: center;
+    inline-size: 6rem;
+    block-size: 6rem;
+    border-radius: 50%;
+    background: var(--festive-primary-subtle);
+    color: var(--festive-primary);
+    font-size: 3rem;
+  }
+
+  .fui-empty__title {
+    margin: 0;
+    font-family: var(--festive-font-display);
+    font-size: var(--festive-font-size-xl);
+    font-weight: var(--festive-font-weight-display);
+    line-height: var(--festive-line-height-tight);
+    letter-spacing: var(--festive-letter-spacing-display);
+    text-wrap: balance;
+  }
+
+  .fui-empty__body {
+    max-inline-size: 46ch;
+    margin: 0;
+    font-size: var(--festive-font-size-sm);
+    line-height: var(--festive-line-height-normal);
+    color: var(--festive-text-muted);
+    text-wrap: pretty;
+  }
+
+  .fui-empty__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--festive-space-2);
+    margin-block-start: var(--festive-space-2);
+  }
+
+  .fui-empty--success .fui-empty__art {
+    background: var(--festive-success-surface);
+    color: var(--festive-success);
+  }
+
+  .fui-empty--danger .fui-empty__art {
+    background: var(--festive-danger-surface);
+    color: var(--festive-danger);
+  }
+
+  .fui-error-page {
+    display: grid;
+    place-content: center;
+    min-block-size: min(32rem, 80dvh);
+    padding: var(--festive-space-6) var(--festive-space-4);
+  }
+
+  /* The status code, set large with the theme stripe showing through the glyphs. */
+  .fui-error-page__code {
+    margin: 0;
+    font-family: var(--festive-font-display);
+    font-size: clamp(4rem, 3rem + 8vw, 8rem);
+    font-weight: var(--festive-font-weight-display);
+    line-height: 1;
+    letter-spacing: -0.03em;
+    color: var(--festive-primary);
+  }
+
+  @supports (background-clip: text) or (-webkit-background-clip: text) {
+    .fui-error-page__code {
+      background: var(--festive-border-pattern);
+      background-size: 200% 200%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .fui-error-page__code {
+      background: none;
+      -webkit-text-fill-color: currentColor;
+    }
+  }
+}

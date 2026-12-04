@@ -1,0 +1,56 @@
+/*
+ * North Pole
+ * Peppermint red, mint and gingerbread. Rounded, playful display type.
+ */
+@layer festive.themes {
+  [data-festive-theme="north-pole"] {
+    --festive-primary: light-dark(#c81e3a, #ff97a6);
+    --festive-on-primary: light-dark(#ffffff, #3d0612);
+    --festive-secondary: light-dark(#0f766e, #6fe0d2);
+    --festive-on-secondary: light-dark(#ffffff, #04302b);
+    --festive-accent: light-dark(#9a5a24, #f0b375);
+    --festive-on-accent: light-dark(#ffffff, #2e1705);
+
+    --festive-bg: light-dark(#fff5f6, #1d0f14);
+    --festive-bg-subtle: light-dark(#fdeaec, #24131a);
+    --festive-surface: light-dark(#ffffff, #2a161d);
+    --festive-surface-raised: light-dark(#ffffff, #371d26);
+    --festive-surface-sunken: light-dark(#fde8ea, #150a0e);
+    --festive-text: light-dark(#2b1b1b, #fff1f1);
+    --festive-text-muted: light-dark(#6a4c4c, #e0bfc3);
+    --festive-link: light-dark(#c81e3a, #ff97a6);
+    --festive-border: light-dark(#f3cdd2, #4a2a33);
+    --festive-border-strong: light-dark(#a0787c, #a07a82);
+    --festive-focus-color: light-dark(#0f766e, #6fe0d2);
+    --festive-shadow-color: light-dark(rgb(120 30 45 / 0.16), rgb(0 0 0 / 0.55));
+
+    --festive-deco-1: light-dark(#e11d48, #f4506f);
+    --festive-deco-2: light-dark(#14b8a6, #2dd4bf);
+    --festive-deco-3: #fbbf24;
+    --festive-deco-4: light-dark(#ffffff, #fff5f6);
+    --festive-deco-5: light-dark(#b45f1f, #d98a45);
+    --festive-glow: light-dark(#ffe19a, #ffd166);
+
+    /* Peppermints: a striped disc on every tile, with a small sweet between */
+    --festive-pattern:
+      radial-gradient(circle at 50% 50%, var(--festive-bg) 0 0.14rem, transparent 0.16rem 0.6rem, var(--festive-bg) 0.62rem),
+      repeating-conic-gradient(from 10deg at 50% 50%, var(--festive-primary) 0 30deg, transparent 30deg 60deg);
+    --festive-pattern-size: 3rem 3rem;
+    --festive-pattern-opacity: 0.2;
+    --festive-stripe-a: var(--festive-primary);
+    --festive-stripe-b: light-dark(#ffffff, #fff1f1);
+    --festive-hero-from: var(--festive-primary);
+    --festive-hero-to: var(--festive-secondary);
+
+    --festive-font-body: var(--festive-font-rounded);
+    --festive-font-display: var(--festive-font-rounded);
+    --festive-font-weight-display: 800;
+    --festive-letter-spacing-display: 0.005em;
+    --festive-radius-sm: 0.5rem;
+    --festive-radius-md: 0.875rem;
+    --festive-radius-lg: 1.25rem;
+    --festive-radius-control: var(--festive-radius-full);
+    --festive-radius-surface: var(--festive-radius-lg);
+    --festive-border-width: 2px;
+  }
+}

@@ -1,0 +1,111 @@
+@layer festive.components {
+  /*
+   * Slider: a native range input. The filled part of the track is painted
+   * with a gradient sized by --fui-slider-fill (0% to 100%), which the React
+   * component keeps in sync with the value. Firefox fills natively.
+   */
+  .fui-slider {
+    --fui-slider-fill: 50%;
+    --fui-slider-track: 0.375rem;
+    --fui-slider-thumb: 1.25rem;
+
+    display: block;
+    inline-size: 100%;
+    min-inline-size: 0;
+    block-size: max(var(--fui-slider-thumb), var(--festive-target-min));
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    cursor: pointer;
+    appearance: none;
+  }
+
+  .fui-slider::-webkit-slider-runnable-track {
+    block-size: var(--fui-slider-track);
+    border-radius: var(--festive-radius-full);
+    background: linear-gradient(
+      to right,
+      var(--festive-primary) var(--fui-slider-fill),
+      var(--festive-border) var(--fui-slider-fill)
+    );
+  }
+
+  .fui-slider:dir(rtl)::-webkit-slider-runnable-track {
+    background: linear-gradient(
+      to left,
+      var(--festive-primary) var(--fui-slider-fill),
+      var(--festive-border) var(--fui-slider-fill)
+    );
+  }
+
+  .fui-slider::-moz-range-track {
+    block-size: var(--fui-slider-track);
+    border-radius: var(--festive-radius-full);
+    background: var(--festive-border);
+  }
+
+  .fui-slider::-moz-range-progress {
+    block-size: var(--fui-slider-track);
+    border-radius: var(--festive-radius-full);
+    background: var(--festive-primary);
+  }
+
+  /* The thumb is a small ornament: a highlight on a round bauble. */
+  .fui-slider::-webkit-slider-thumb {
+    inline-size: var(--fui-slider-thumb);
+    block-size: var(--fui-slider-thumb);
+    margin-block-start: calc((var(--fui-slider-track) - var(--fui-slider-thumb)) / 2);
+    border: 2px solid var(--festive-surface);
+    border-radius: 50%;
+    background:
+      radial-gradient(circle at 32% 30%, rgb(255 255 255 / 0.7) 0 12%, transparent 13%),
+      var(--festive-primary);
+    box-shadow: var(--festive-shadow-sm);
+    appearance: none;
+    transition: transform var(--festive-duration-fast) var(--festive-ease-bounce);
+  }
+
+  .fui-slider::-moz-range-thumb {
+    inline-size: var(--fui-slider-thumb);
+    block-size: var(--fui-slider-thumb);
+    border: 2px solid var(--festive-surface);
+    border-radius: 50%;
+    background:
+      radial-gradient(circle at 32% 30%, rgb(255 255 255 / 0.7) 0 12%, transparent 13%),
+      var(--festive-primary);
+    box-shadow: var(--festive-shadow-sm);
+    transition: transform var(--festive-duration-fast) var(--festive-ease-bounce);
+  }
+
+  .fui-slider:hover:not(:disabled)::-webkit-slider-thumb,
+  .fui-slider:active:not(:disabled)::-webkit-slider-thumb {
+    transform: scale(1.15);
+  }
+
+  .fui-slider:hover:not(:disabled)::-moz-range-thumb,
+  .fui-slider:active:not(:disabled)::-moz-range-thumb {
+    transform: scale(1.15);
+  }
+
+  .fui-slider:focus-visible {
+    outline: var(--festive-focus-ring);
+    outline-offset: var(--festive-focus-offset);
+    border-radius: var(--festive-radius-sm);
+    box-shadow: var(--festive-focus-halo);
+  }
+
+  .fui-slider:disabled {
+    opacity: var(--festive-disabled-opacity);
+    cursor: not-allowed;
+  }
+
+  /* Tick labels under the track */
+  .fui-slider-scale {
+    display: flex;
+    justify-content: space-between;
+    margin-block-start: var(--festive-space-1);
+    font-family: var(--festive-font-body);
+    font-size: var(--festive-font-size-xs);
+    color: var(--festive-text-muted);
+  }
+}

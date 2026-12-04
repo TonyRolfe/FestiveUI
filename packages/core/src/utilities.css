@@ -1,0 +1,245 @@
+/*
+ * Utilities: small single-purpose classes. They read tokens, so they follow
+ * the active theme. Kept deliberately few -- FestiveUI is not a utility
+ * framework and is designed to sit beside one.
+ */
+@layer festive.utilities {
+  /* Accessibility ------------------------------------------------------------ */
+  .fui-sr-only {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    border: 0;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .fui-skip-link {
+    position: absolute;
+    inset-block-start: var(--festive-space-2);
+    inset-inline-start: var(--festive-space-2);
+    z-index: var(--festive-z-tooltip);
+    padding: var(--festive-space-2) var(--festive-space-4);
+    border-radius: var(--festive-radius-control);
+    background: var(--festive-primary);
+    color: var(--festive-on-primary);
+    font-family: var(--festive-font-body);
+    font-weight: var(--festive-font-weight-medium);
+    text-decoration: none;
+    transform: translateY(-200%);
+  }
+
+  .fui-skip-link:focus {
+    transform: none;
+    outline: var(--festive-focus-ring);
+    outline-offset: var(--festive-focus-offset);
+  }
+
+  .fui-focus-ring:focus-visible {
+    outline: var(--festive-focus-ring);
+    outline-offset: var(--festive-focus-offset);
+    box-shadow: var(--festive-focus-halo);
+  }
+
+  /* Layout primitives -------------------------------------------------------- */
+  .fui-stack {
+    display: flex;
+    flex-direction: column;
+    gap: var(--fui-gap, var(--festive-space-4));
+    min-inline-size: 0;
+  }
+
+  .fui-cluster {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--fui-gap, var(--festive-space-3));
+  }
+
+  .fui-cluster--between {
+    justify-content: space-between;
+  }
+
+  .fui-cluster--center {
+    justify-content: center;
+  }
+
+  /* Columns that wrap by themselves; no breakpoints needed. */
+  .fui-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(var(--fui-min, 16rem), 100%), 1fr));
+    gap: var(--fui-gap, var(--festive-space-4));
+  }
+
+  .fui-grid--fill {
+    grid-template-columns: repeat(auto-fill, minmax(min(var(--fui-min, 16rem), 100%), 1fr));
+  }
+
+  .fui-center {
+    display: grid;
+    place-items: center;
+  }
+
+  .fui-gap-1 {
+    --fui-gap: var(--festive-space-1);
+  }
+
+  .fui-gap-2 {
+    --fui-gap: var(--festive-space-2);
+  }
+
+  .fui-gap-3 {
+    --fui-gap: var(--festive-space-3);
+  }
+
+  .fui-gap-5 {
+    --fui-gap: var(--festive-space-5);
+  }
+
+  .fui-gap-6 {
+    --fui-gap: var(--festive-space-6);
+  }
+
+  /* Surfaces ----------------------------------------------------------------- */
+  .fui-surface {
+    background: var(--festive-surface);
+    color: var(--festive-text);
+  }
+
+  .fui-surface--raised {
+    background: var(--festive-surface-raised);
+    box-shadow: var(--festive-shadow-md);
+  }
+
+  .fui-surface--sunken {
+    background: var(--festive-surface-sunken);
+  }
+
+  .fui-bordered {
+    border: var(--festive-border-width) solid var(--festive-border);
+  }
+
+  .fui-rounded {
+    border-radius: var(--festive-radius-surface);
+  }
+
+  .fui-pad {
+    padding: var(--festive-space-4);
+  }
+
+  .fui-pad--lg {
+    padding: var(--festive-space-6);
+  }
+
+  /* Typography --------------------------------------------------------------- */
+  .fui-display {
+    margin: 0;
+    font-family: var(--festive-font-display);
+    font-size: var(--festive-font-size-4xl);
+    font-weight: var(--festive-font-weight-display);
+    line-height: var(--festive-line-height-tight);
+    letter-spacing: var(--festive-letter-spacing-display);
+    text-wrap: balance;
+  }
+
+  .fui-heading {
+    margin: 0;
+    font-family: var(--festive-font-display);
+    font-size: var(--festive-font-size-2xl);
+    font-weight: var(--festive-font-weight-display);
+    line-height: var(--festive-line-height-tight);
+    letter-spacing: var(--festive-letter-spacing-display);
+    text-wrap: balance;
+  }
+
+  .fui-heading--sm {
+    font-size: var(--festive-font-size-lg);
+  }
+
+  .fui-heading--lg {
+    font-size: var(--festive-font-size-3xl);
+  }
+
+  .fui-text {
+    margin: 0;
+    font-family: var(--festive-font-body);
+    font-size: var(--festive-font-size-md);
+    line-height: var(--festive-line-height-normal);
+  }
+
+  .fui-text--sm {
+    font-size: var(--festive-font-size-sm);
+  }
+
+  .fui-text--lg {
+    font-size: var(--festive-font-size-lg);
+  }
+
+  .fui-text--muted {
+    color: var(--festive-text-muted);
+  }
+
+  .fui-text--primary {
+    color: var(--festive-primary);
+  }
+
+  .fui-text--center {
+    text-align: center;
+  }
+
+  .fui-eyebrow {
+    margin: 0;
+    font-family: var(--festive-font-body);
+    font-size: var(--festive-font-size-xs);
+    font-weight: var(--festive-font-weight-medium);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--festive-primary);
+  }
+
+  .fui-code {
+    padding: 0.1em 0.35em;
+    border-radius: var(--festive-radius-sm);
+    background: var(--festive-surface-sunken);
+    font-family: var(--festive-font-mono);
+    font-size: 0.9em;
+  }
+
+  /* Theme-driven decoration helpers ------------------------------------------ */
+  .fui-pattern-bg {
+    position: relative;
+    isolation: isolate;
+  }
+
+  .fui-pattern-bg::before {
+    content: var(--festive-if-subtle, "");
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background-image: var(--festive-pattern);
+    background-size: var(--festive-pattern-size);
+    opacity: calc(var(--festive-pattern-opacity) * (0.5 + var(--festive-decoration-intensity) * 1.5));
+    pointer-events: none;
+  }
+
+  .fui-hero-bg {
+    background: var(--festive-hero-gradient);
+  }
+
+  .fui-glow {
+    box-shadow: var(--festive-shadow-glow);
+  }
+
+  /* Visibility by scope state: hide content when decorations are off, etc. */
+  .fui-if-decorated {
+    display: var(--festive-if-subtle, revert-layer);
+  }
+
+  .fui-if-motion {
+    display: var(--festive-if-motion, revert-layer);
+  }
+}

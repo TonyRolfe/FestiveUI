@@ -1,0 +1,102 @@
+/*
+ * Greeting banner and greeting card.
+ */
+@layer festive.components {
+  .fui-greeting-banner {
+    position: relative;
+    display: grid;
+    gap: var(--festive-space-3);
+    justify-items: center;
+    padding: var(--festive-space-6) var(--festive-space-4);
+    overflow: hidden;
+    text-align: center;
+    background: var(--festive-hero-gradient);
+    color: var(--festive-text);
+    font-family: var(--festive-font-display);
+  }
+
+  .fui-greeting-banner__eyebrow {
+    margin: 0;
+    font-family: var(--festive-font-body);
+    font-size: var(--festive-font-size-sm);
+    font-weight: var(--festive-font-weight-medium);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    opacity: 0.85;
+  }
+
+  .fui-greeting-banner__title {
+    margin: 0;
+    font-size: var(--festive-font-size-3xl);
+    font-weight: var(--festive-font-weight-display);
+    line-height: var(--festive-line-height-tight);
+    letter-spacing: var(--festive-letter-spacing-display);
+  }
+
+  .fui-greeting-banner__body {
+    margin: 0;
+    max-inline-size: 36rem;
+    font-family: var(--festive-font-body);
+    font-size: var(--festive-font-size-lg);
+    line-height: var(--festive-line-height-snug);
+    opacity: 0.92;
+  }
+
+  .fui-greeting-banner__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--festive-space-2);
+    justify-content: center;
+    margin-block-start: var(--festive-space-2);
+  }
+
+  .fui-greeting-card {
+    position: relative;
+    display: grid;
+    gap: var(--festive-space-4);
+    padding: var(--festive-space-5);
+    overflow: hidden;
+    border: var(--festive-border-width) solid var(--festive-border);
+    border-radius: var(--festive-radius-surface);
+    background: var(--festive-surface-raised);
+    color: var(--festive-text);
+    box-shadow: var(--festive-shadow-md);
+  }
+
+  .fui-greeting-card--striped::before {
+    content: var(--festive-if-subtle, "");
+    display: block;
+    margin: calc(-1 * var(--festive-space-5)) calc(-1 * var(--festive-space-5)) 0;
+    block-size: 0.4rem;
+    background: var(--festive-border-pattern);
+  }
+
+  .fui-greeting-card__art {
+    display: grid;
+    place-items: center;
+    justify-self: center;
+  }
+
+  .fui-greeting-card__title {
+    margin: 0;
+    font-family: var(--festive-font-display);
+    font-size: var(--festive-font-size-2xl);
+    font-weight: var(--festive-font-weight-display);
+    text-align: center;
+  }
+
+  .fui-greeting-card__body {
+    margin: 0;
+    color: var(--festive-text-muted);
+    font-size: var(--festive-font-size-md);
+    line-height: var(--festive-line-height-normal);
+    text-align: center;
+  }
+
+  .fui-greeting-card__footer {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--festive-space-2);
+    justify-content: center;
+  }
+}

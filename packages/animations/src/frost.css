@@ -1,0 +1,41 @@
+/*
+ * Frosted glass.
+ *
+ * A translucent panel with an icy edge. Backdrop blur is gated behind
+ * --festive-if-heavy-fx; without it the panel stays readable on its own.
+ *
+ *   <div class="fui-card fui-fx-frost">…</div>
+ */
+@layer festive.effects {
+  .fui-fx-frost {
+    --fui-frost-tint: color-mix(in oklab, var(--festive-surface) 78%, transparent);
+    --fui-frost-edge: color-mix(in oklab, var(--festive-snow) 55%, var(--festive-border));
+
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    border-color: var(--fui-frost-edge);
+    background-color: var(--fui-frost-tint);
+    color: var(--festive-text);
+    backdrop-filter: var(--festive-if-heavy-fx, blur(0.75rem) saturate(1.25));
+  }
+
+  .fui-fx-frost::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image:
+      radial-gradient(circle at 18% 22%, color-mix(in oklab, var(--festive-snow) 35%, transparent) 0 0.08rem, transparent 0.12rem),
+      radial-gradient(circle at 72% 38%, color-mix(in oklab, var(--festive-snow) 30%, transparent) 0 0.06rem, transparent 0.1rem),
+      radial-gradient(circle at 42% 78%, color-mix(in oklab, var(--festive-snow) 28%, transparent) 0 0.07rem, transparent 0.11rem),
+      linear-gradient(
+        135deg,
+        color-mix(in oklab, var(--festive-snow) 40%, transparent),
+        transparent 42%,
+        color-mix(in oklab, var(--festive-snow) 18%, transparent)
+      );
+    opacity: 0.7;
+  }
+}

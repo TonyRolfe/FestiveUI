@@ -1,0 +1,21 @@
+{
+  "name": "@festive-ui/showcase",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview --port 4173 --strictPort"
+  },
+  "dependencies": {
+    "@festive-ui/core": "0.1.0",
+    "@festive-ui/themes": "0.1.0",
+    "@festive-ui/icons": "0.1.0",
+    "@festive-ui/animations": "0.1.0",
+    "@festive-ui/css-art": "0.1.0",
+    "@festive-ui/react": "0.1.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  }
+}

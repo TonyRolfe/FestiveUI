@@ -1,0 +1,51 @@
+/*
+ * Shared plumbing for effects.
+ *
+ *   .fui-fx-host   put on the element an overlay should cover
+ *   .fui-fx        the overlay itself: fills its host, never takes input
+ *
+ *   <section class="fui-fx-host">
+ *     <div class="fui-fx fui-fx-snow" aria-hidden="true" data-festive-decor="moderate"></div>
+ *     …content…
+ *   </section>
+ */
+@layer festive.effects {
+  .fui-fx-host {
+    position: relative;
+    isolation: isolate;
+  }
+
+  .fui-fx {
+    position: absolute;
+    inset: 0;
+    z-index: var(--festive-z-decoration);
+    display: block;
+    overflow: hidden;
+    border-radius: inherit;
+    pointer-events: none;
+    user-select: none;
+    /* The overlay's contents can never affect the layout or size of the page. */
+    contain: strict;
+  }
+
+  /* Paint behind the host's content instead of over it. */
+  .fui-fx--behind {
+    z-index: -1;
+  }
+
+  /* Cover the viewport rather than a host element. */
+  .fui-fx--viewport {
+    position: fixed;
+  }
+
+  /* Only the top, or only the bottom, part of the host. */
+  .fui-fx--top {
+    inset-block-end: auto;
+    block-size: var(--fui-fx-extent, 40%);
+  }
+
+  .fui-fx--bottom {
+    inset-block-start: auto;
+    block-size: var(--fui-fx-extent, 40%);
+  }
+}

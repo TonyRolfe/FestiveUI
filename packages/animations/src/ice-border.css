@@ -1,0 +1,63 @@
+/*
+ * Ice crystal border.
+ *
+ * Faceted icy border with crystal shards at opposite corners.
+ *
+ *   <div class="fui-card fui-fx-ice-border">…</div>
+ */
+@layer festive.effects {
+  .fui-fx-ice-border {
+    --fui-ice-a: color-mix(in oklab, var(--festive-snow) 70%, #7eb8d8);
+    --fui-ice-b: color-mix(in oklab, var(--festive-snow-shade) 60%, #9fd8ef);
+    --fui-ice-width: 0.4rem;
+
+    position: relative;
+    isolation: isolate;
+    border: var(--fui-ice-width) solid transparent;
+    background:
+      linear-gradient(var(--festive-surface) 0 0) padding-box,
+      repeating-linear-gradient(
+        135deg,
+        var(--fui-ice-a) 0 0.55rem,
+        var(--fui-ice-b) 0.55rem 1.1rem
+      )
+      border-box;
+    color: var(--festive-text);
+  }
+
+  .fui-fx-ice-border::before,
+  .fui-fx-ice-border::after {
+    content: "";
+    position: absolute;
+    z-index: var(--festive-z-decoration);
+    pointer-events: none;
+    background: linear-gradient(135deg, var(--fui-ice-a), var(--fui-ice-b));
+    opacity: 0.9;
+    animation: 0s ease-in-out infinite alternate;
+    animation-name: var(--festive-if-motion, fui-fx-ice-glint);
+    animation-duration: calc(3.2s / var(--festive-speed));
+  }
+
+  .fui-fx-ice-border::before {
+    inset-block-start: -0.15rem;
+    inset-inline-start: -0.15rem;
+    inline-size: 1.1rem;
+    block-size: 1.1rem;
+    clip-path: polygon(0 0, 100% 0, 55% 45%, 100% 100%, 0 100%, 40% 50%);
+  }
+
+  .fui-fx-ice-border::after {
+    inset-block-end: -0.15rem;
+    inset-inline-end: -0.15rem;
+    inline-size: 1.1rem;
+    block-size: 1.1rem;
+    clip-path: polygon(0 0, 45% 55%, 0 100%, 100% 100%, 100% 0, 60% 50%);
+    animation-delay: calc(-1.4s / var(--festive-speed));
+  }
+
+  @keyframes fui-fx-ice-glint {
+    to {
+      opacity: 0.45;
+    }
+  }
+}

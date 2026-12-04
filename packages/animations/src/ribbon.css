@@ -1,0 +1,78 @@
+/*
+ * Gift ribbon.
+ *
+ * Vertical and horizontal satin bands behind the content, with a bow.
+ *
+ *   <div class="fui-card fui-fx-ribbon">…</div>
+ */
+@layer festive.effects {
+  .fui-fx-ribbon {
+    --fui-ribbon-color: var(--festive-accent);
+    --fui-ribbon-shine: color-mix(in oklab, var(--fui-ribbon-color) 70%, #fff);
+
+    position: relative;
+    isolation: isolate;
+  }
+
+  .fui-fx-ribbon::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      linear-gradient(
+        90deg,
+        var(--fui-ribbon-color) 0,
+        var(--fui-ribbon-shine) 42%,
+        var(--fui-ribbon-color) 58%,
+        var(--fui-ribbon-color) 100%
+      )
+      62% 0 / 0.7rem 100% no-repeat,
+      linear-gradient(
+        180deg,
+        var(--fui-ribbon-color) 0,
+        var(--fui-ribbon-shine) 42%,
+        var(--fui-ribbon-color) 58%,
+        var(--fui-ribbon-color) 100%
+      )
+      0 28% / 100% 0.7rem no-repeat;
+    transform-origin: 62% 28%;
+    animation: 0s var(--festive-ease-entrance) 1 both;
+    animation-name: var(--festive-if-motion, fui-fx-ribbon-draw);
+    animation-duration: calc(1.2s / var(--festive-speed));
+  }
+
+  .fui-fx-ribbon::after {
+    content: "";
+    position: absolute;
+    inset-inline-start: calc(62% - 0.85rem);
+    inset-block-start: calc(28% - 0.85rem);
+    z-index: -1;
+    inline-size: 1.7rem;
+    block-size: 1.7rem;
+    pointer-events: none;
+    background:
+      radial-gradient(circle at 30% 50%, var(--fui-ribbon-color) 0 0.35rem, transparent 0.38rem),
+      radial-gradient(circle at 70% 50%, var(--fui-ribbon-color) 0 0.35rem, transparent 0.38rem),
+      radial-gradient(circle at 50% 50%, var(--fui-ribbon-shine) 0 0.22rem, transparent 0.25rem);
+    animation: 0s var(--festive-ease-entrance) 1 both;
+    animation-name: var(--festive-if-motion, fui-fx-ribbon-bow);
+    animation-duration: calc(1s / var(--festive-speed));
+    animation-delay: calc(0.35s / var(--festive-speed));
+  }
+
+  @keyframes fui-fx-ribbon-draw {
+    from {
+      transform: scale(0.01);
+      opacity: 0;
+    }
+  }
+
+  @keyframes fui-fx-ribbon-bow {
+    from {
+      transform: scale(0);
+      opacity: 0;
+    }
+  }
+}

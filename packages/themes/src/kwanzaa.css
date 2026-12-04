@@ -1,0 +1,52 @@
+/*
+ * Kwanzaa
+ * Red, black and green on the warm straw of the mkeka.
+ */
+@layer festive.themes {
+  [data-festive-theme="kwanzaa"] {
+    --festive-primary: light-dark(#1b6b34, #68d38a);
+    --festive-on-primary: light-dark(#ffffff, #052611);
+    --festive-secondary: light-dark(#b3161b, #ff958c);
+    --festive-on-secondary: light-dark(#ffffff, #3a0606);
+    --festive-accent: light-dark(#141210, #f7f2e6);
+    --festive-on-accent: light-dark(#ffffff, #141210);
+
+    --festive-bg: light-dark(#fbf7ef, #121110);
+    --festive-bg-subtle: light-dark(#f4eee0, #171614);
+    --festive-surface: light-dark(#fffdf8, #1e1c19);
+    --festive-surface-raised: light-dark(#ffffff, #292622);
+    --festive-surface-sunken: light-dark(#f1e9d8, #0a0908);
+    --festive-text: light-dark(#141210, #f7f2e6);
+    --festive-text-muted: light-dark(#534c43, #c4bcab);
+    --festive-link: light-dark(#1b6b34, #68d38a);
+    --festive-border: light-dark(#e0d6bf, #3a362f);
+    --festive-border-strong: light-dark(#7e7461, #8a8271);
+    --festive-focus-color: light-dark(#1b6b34, #f7f2e6);
+    --festive-shadow-color: light-dark(rgb(20 18 16 / 0.16), rgb(0 0 0 / 0.6));
+
+    --festive-deco-1: light-dark(#c8102e, #e23a50);
+    --festive-deco-2: light-dark(#1a1a1a, #3a3632);
+    --festive-deco-3: light-dark(#1b8a3f, #2fa858);
+    --festive-deco-4: light-dark(#c8102e, #e23a50);
+    --festive-deco-5: light-dark(#1b8a3f, #2fa858);
+    --festive-glow: light-dark(#ffd98a, #ffc857);
+    --festive-metal: light-dark(#7a5a2b, #c9a063);
+
+    /* A woven mat: a two-by-two check crossed with fine weft lines */
+    --festive-pattern:
+      linear-gradient(0deg, transparent calc(50% - 0.5px), var(--festive-text) calc(50% - 0.5px) calc(50% + 0.5px), transparent calc(50% + 0.5px)),
+      linear-gradient(90deg, transparent calc(50% - 0.5px), var(--festive-text) calc(50% - 0.5px) calc(50% + 0.5px), transparent calc(50% + 0.5px)),
+      conic-gradient(var(--festive-border-strong) 25%, transparent 0 50%, var(--festive-border-strong) 0 75%, transparent 0);
+    --festive-pattern-size: 1.5rem 1.5rem;
+    --festive-pattern-opacity: 0.14;
+    --festive-stripe-a: var(--festive-secondary);
+    --festive-stripe-b: var(--festive-primary);
+    --festive-hero-from: var(--festive-secondary);
+    --festive-hero-to: var(--festive-primary);
+
+    --festive-font-weight-display: 800;
+    --festive-letter-spacing-display: -0.01em;
+    --festive-radius-control: var(--festive-radius-sm);
+    --festive-radius-surface: var(--festive-radius-md);
+  }
+}

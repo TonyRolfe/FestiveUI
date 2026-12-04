@@ -1,0 +1,53 @@
+/*
+ * Animated garland.
+ *
+ * An evergreen swag across the top edge with berries at the joins.
+ *
+ *   <div class="fui-fx fui-fx-garland" aria-hidden="true" data-festive-decor="moderate"></div>
+ */
+@layer festive.effects {
+  .fui-fx-garland {
+    --fui-garland-leaf: var(--festive-evergreen);
+    --fui-garland-shade: var(--festive-evergreen-shade);
+    --fui-garland-berry: var(--festive-deco-1);
+    --fui-garland-size: 1rem;
+
+    font-size: var(--fui-garland-size);
+    transform-origin: 50% 0;
+    animation: 0s var(--festive-ease-standard) infinite alternate;
+    animation-name: var(--festive-if-motion, fui-fx-garland-sway);
+    animation-duration: calc(4.5s / var(--festive-speed));
+  }
+
+  .fui-fx-garland::before,
+  .fui-fx-garland::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    inset-block-start: 0;
+    block-size: 2.8em;
+    pointer-events: none;
+  }
+
+  .fui-fx-garland::before {
+    background:
+      radial-gradient(ellipse 38% 100% at 16% 0, var(--fui-garland-leaf) 0 55%, transparent 58%),
+      radial-gradient(ellipse 38% 100% at 50% 0, var(--fui-garland-shade) 0 55%, transparent 58%),
+      radial-gradient(ellipse 38% 100% at 84% 0, var(--fui-garland-leaf) 0 55%, transparent 58%);
+  }
+
+  .fui-fx-garland::after {
+    background:
+      radial-gradient(circle at 16% 1.6em, var(--fui-garland-berry) 0 0.22em, transparent 0.26em),
+      radial-gradient(circle at 50% 1.6em, var(--fui-garland-berry) 0 0.22em, transparent 0.26em),
+      radial-gradient(circle at 84% 1.6em, var(--fui-garland-berry) 0 0.22em, transparent 0.26em),
+      radial-gradient(circle at 33% 1.1em, var(--fui-garland-berry) 0 0.14em, transparent 0.18em),
+      radial-gradient(circle at 67% 1.1em, var(--fui-garland-berry) 0 0.14em, transparent 0.18em);
+  }
+
+  @keyframes fui-fx-garland-sway {
+    to {
+      transform: rotate(1.2deg);
+    }
+  }
+}

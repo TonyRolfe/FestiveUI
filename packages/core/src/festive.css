@@ -1,0 +1,13 @@
+/*
+ * FestiveUI core: tokens, scope plumbing, every component and the utilities.
+ *
+ * Add a theme from @festive-ui/themes, and optionally effects from
+ * @festive-ui/animations and illustrations from @festive-ui/css-art.
+ */
+@import "./layers.css";
+@import "./tokens.css";
+@import "./base.css";
+@import "./components.css";
+@import "./holiday.css";
+@import "./utilities.css";
+@import "./overrides.css";

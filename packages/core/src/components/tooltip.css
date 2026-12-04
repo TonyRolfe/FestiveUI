@@ -1,0 +1,106 @@
+@layer festive.components {
+  /*
+   * Tooltip. Shown on hover and on keyboard focus with CSS alone. The bubble
+   * stays open while the pointer is over it (WCAG 1.4.13 "hoverable"), and
+   * the React component adds Escape-to-dismiss ("dismissible").
+   */
+  .fui-tooltip {
+    position: relative;
+    display: inline-flex;
+  }
+
+  .fui-tooltip__bubble {
+    position: absolute;
+    inset-block-end: calc(100% + 0.5rem);
+    inset-inline-start: 50%;
+    z-index: var(--festive-z-tooltip);
+    inline-size: max-content;
+    max-inline-size: min(16rem, 80vw);
+    padding: var(--festive-space-1) var(--festive-space-2);
+    border-radius: var(--festive-radius-sm);
+    background: var(--festive-text);
+    color: var(--festive-bg);
+    font-family: var(--festive-font-body);
+    font-size: var(--festive-font-size-xs);
+    font-weight: var(--festive-font-weight-regular);
+    line-height: var(--festive-line-height-snug);
+    text-align: center;
+    white-space: normal;
+    box-shadow: var(--festive-shadow-md);
+    opacity: 0;
+    visibility: hidden;
+    transform: translate(-50%, 0.25rem);
+    transition:
+      opacity var(--festive-duration-fast) var(--festive-ease-standard),
+      transform var(--festive-duration-fast) var(--festive-ease-standard),
+      visibility 0s linear var(--festive-duration-fast);
+  }
+
+  /* Arrow, plus an invisible bridge so the pointer can travel to the bubble. */
+  .fui-tooltip__bubble::after {
+    content: "";
+    position: absolute;
+    inset-block-start: 100%;
+    inset-inline-start: 50%;
+    inline-size: 0.6rem;
+    block-size: 0.35rem;
+    background: inherit;
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+    transform: translateX(-50%);
+  }
+
+  .fui-tooltip__bubble::before {
+    content: "";
+    position: absolute;
+    inset-block-start: 100%;
+    inset-inline: 0;
+    block-size: 0.6rem;
+  }
+
+  .fui-tooltip:is(:hover, :focus-within):not([data-dismissed="true"]) > .fui-tooltip__bubble,
+  .fui-tooltip[data-open="true"] > .fui-tooltip__bubble {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, 0);
+    transition-delay: calc(120ms * var(--festive-motion-ui)), calc(120ms * var(--festive-motion-ui)), 0s;
+  }
+
+  .fui-tooltip--bottom > .fui-tooltip__bubble {
+    inset-block: calc(100% + 0.5rem) auto;
+  }
+
+  .fui-tooltip--bottom > .fui-tooltip__bubble::after {
+    inset-block: auto 100%;
+    clip-path: polygon(50% 0, 0 100%, 100% 100%);
+  }
+
+  .fui-tooltip--bottom > .fui-tooltip__bubble::before {
+    inset-block: auto 100%;
+  }
+
+  .fui-tooltip--start > .fui-tooltip__bubble {
+    inset-inline-start: 0;
+    transform: translate(0, 0.25rem);
+  }
+
+  .fui-tooltip--start:is(:hover, :focus-within):not([data-dismissed="true"]) > .fui-tooltip__bubble {
+    transform: translate(0, 0);
+  }
+
+  .fui-tooltip--start > .fui-tooltip__bubble::after {
+    inset-inline-start: 1rem;
+  }
+
+  .fui-tooltip--end > .fui-tooltip__bubble {
+    inset-inline: auto 0;
+    transform: translate(0, 0.25rem);
+  }
+
+  .fui-tooltip--end:is(:hover, :focus-within):not([data-dismissed="true"]) > .fui-tooltip__bubble {
+    transform: translate(0, 0);
+  }
+
+  .fui-tooltip--end > .fui-tooltip__bubble::after {
+    inset-inline-start: calc(100% - 1rem);
+  }
+}

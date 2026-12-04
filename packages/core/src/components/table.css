@@ -1,0 +1,189 @@
+@layer festive.components {
+  /*
+   * Table. The wrapper scrolls horizontally when the table is too wide and
+   * is a named container, so the stacked layout below responds to the space
+   * the table actually has.
+   */
+  .fui-table-wrap {
+    inline-size: 100%;
+    overflow-x: auto;
+    border: var(--festive-border-width) solid var(--festive-border);
+    border-radius: var(--festive-radius-surface);
+    background: var(--festive-surface);
+    container-type: inline-size;
+    container-name: fui-table;
+  }
+
+  .fui-table-wrap:focus-visible {
+    outline: var(--festive-focus-ring);
+    outline-offset: var(--festive-focus-offset);
+  }
+
+  .fui-table {
+    inline-size: 100%;
+    border-collapse: collapse;
+    border-spacing: 0;
+    color: var(--festive-text);
+    font-family: var(--festive-font-body);
+    font-size: var(--festive-font-size-sm);
+    line-height: var(--festive-line-height-snug);
+    text-align: start;
+  }
+
+  .fui-table caption {
+    padding: var(--festive-space-3) var(--festive-space-4);
+    font-family: var(--festive-font-display);
+    font-size: var(--festive-font-size-md);
+    font-weight: var(--festive-font-weight-bold);
+    text-align: start;
+    caption-side: top;
+  }
+
+  .fui-table th,
+  .fui-table td {
+    padding: var(--festive-space-3) var(--festive-space-4);
+    border-block-end: var(--festive-border-width) solid var(--festive-border);
+    text-align: start;
+    vertical-align: middle;
+  }
+
+  .fui-table thead th {
+    background: var(--festive-surface-sunken);
+    color: var(--festive-text);
+    font-size: var(--festive-font-size-xs);
+    font-weight: var(--festive-font-weight-bold);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .fui-table tbody th {
+    font-weight: var(--festive-font-weight-medium);
+  }
+
+  .fui-table tbody tr:last-child > * {
+    border-block-end: 0;
+  }
+
+  .fui-table--striped tbody tr:nth-child(even) {
+    background: color-mix(in oklab, var(--festive-surface-sunken) 60%, transparent);
+  }
+
+  .fui-table--hover tbody tr:hover {
+    background: var(--festive-surface-hover);
+  }
+
+  .fui-table--compact th,
+  .fui-table--compact td {
+    padding: var(--festive-space-2) var(--festive-space-3);
+  }
+
+  .fui-table [aria-selected="true"] {
+    background: var(--festive-surface-selected);
+  }
+
+  .fui-table__numeric {
+    font-variant-numeric: tabular-nums;
+    text-align: end;
+  }
+
+  .fui-table th.fui-table__numeric,
+  .fui-table td.fui-table__numeric {
+    text-align: end;
+  }
+
+  /* Sortable header button */
+  .fui-table__sort {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--festive-space-1);
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 2px;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    letter-spacing: inherit;
+    text-transform: inherit;
+    cursor: pointer;
+    appearance: none;
+  }
+
+  .fui-table__sort:focus-visible {
+    outline: var(--festive-focus-ring);
+    outline-offset: var(--festive-focus-offset);
+  }
+
+  .fui-table__sort::after {
+    content: "";
+    inline-size: 0.5rem;
+    block-size: 0.7rem;
+    background: currentColor;
+    clip-path: polygon(50% 0, 100% 40%, 0 40%, 0 60%, 100% 60%, 50% 100%);
+    opacity: 0.45;
+  }
+
+  [aria-sort="ascending"] > .fui-table__sort::after {
+    clip-path: polygon(50% 0, 100% 40%, 0 40%);
+    opacity: 1;
+  }
+
+  [aria-sort="descending"] > .fui-table__sort::after {
+    clip-path: polygon(0 60%, 100% 60%, 50% 100%);
+    opacity: 1;
+  }
+
+  /*
+   * Stacked layout: below 34rem of available width each row becomes a
+   * labelled block. Cells announce their column through data-label.
+   */
+  @container fui-table (max-width: 34rem) {
+    .fui-table--stack thead {
+      position: absolute;
+      inline-size: 1px;
+      block-size: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+
+    .fui-table--stack,
+    .fui-table--stack tbody,
+    .fui-table--stack tr,
+    .fui-table--stack th,
+    .fui-table--stack td {
+      display: block;
+    }
+
+    .fui-table--stack tr {
+      padding: var(--festive-space-2) 0;
+      border-block-end: var(--festive-border-width) solid var(--festive-border);
+    }
+
+    .fui-table--stack tbody tr:last-child {
+      border-block-end: 0;
+    }
+
+    .fui-table--stack tbody th,
+    .fui-table--stack tbody td {
+      display: flex;
+      justify-content: space-between;
+      gap: var(--festive-space-4);
+      padding: var(--festive-space-1) var(--festive-space-4);
+      border: 0;
+      text-align: end;
+    }
+
+    .fui-table--stack tbody [data-label]::before {
+      content: attr(data-label);
+      flex: none;
+      color: var(--festive-text-muted);
+      font-size: var(--festive-font-size-xs);
+      font-weight: var(--festive-font-weight-medium);
+      letter-spacing: 0.04em;
+      text-align: start;
+      text-transform: uppercase;
+    }
+  }
+}

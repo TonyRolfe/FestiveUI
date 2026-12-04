@@ -1,0 +1,76 @@
+/*
+ * Candle flame.
+ *
+ * A standalone teardrop flame with a bright core. Flickers by small
+ * transform changes from its base. Sized by --fui-flame-size.
+ *
+ *   <span class="fui-fx-flame" aria-hidden="true"></span>
+ */
+@layer festive.effects {
+  .fui-fx-flame {
+    --fui-flame-size: 1.25rem;
+    --fui-flame-outer: var(--festive-flame);
+    --fui-flame-inner: var(--festive-flame-core);
+
+    position: relative;
+    display: inline-block;
+    flex: none;
+    inline-size: 0.7em;
+    block-size: 1em;
+    font-size: var(--fui-flame-size);
+    vertical-align: middle;
+    pointer-events: none;
+    user-select: none;
+    transform-origin: 50% 100%;
+    animation: 0s var(--festive-ease-standard) infinite;
+    animation-name: var(--festive-if-motion, fui-fx-flame-flicker);
+    animation-duration: calc(1.4s / var(--festive-speed));
+  }
+
+  .fui-fx-flame::before,
+  .fui-fx-flame::after {
+    content: "";
+    position: absolute;
+    inset-inline-start: 50%;
+    translate: -50% 0;
+  }
+
+  /* Outer flame */
+  .fui-fx-flame::before {
+    inset-block-end: 0;
+    inline-size: 0.7em;
+    block-size: 1em;
+    border-radius: 50% 50% 45% 45% / 60% 60% 35% 35%;
+    background: radial-gradient(ellipse at 50% 80%, var(--fui-flame-inner) 0 18%, var(--fui-flame-outer) 45%, transparent 70%);
+    filter: var(--festive-if-heavy-fx, blur(0.02em));
+  }
+
+  /* Inner core */
+  .fui-fx-flame::after {
+    inset-block-end: 0.08em;
+    inline-size: 0.28em;
+    block-size: 0.55em;
+    border-radius: 50% 50% 45% 45% / 60% 60% 40% 40%;
+    background: var(--fui-flame-inner);
+    opacity: 0.95;
+  }
+
+  @keyframes fui-fx-flame-flicker {
+    0%,
+    100% {
+      transform: scaleY(1) scaleX(1) rotate(0deg);
+    }
+
+    20% {
+      transform: scaleY(1.04) scaleX(0.94) rotate(-2deg);
+    }
+
+    45% {
+      transform: scaleY(0.96) scaleX(1.05) rotate(1.5deg);
+    }
+
+    70% {
+      transform: scaleY(1.03) scaleX(0.97) rotate(-1deg);
+    }
+  }
+}

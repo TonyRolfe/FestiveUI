@@ -1,0 +1,146 @@
+/*
+ * Nativity silhouette. Night sky, Star of Bethlehem, stable, manger glow,
+ * two abstract figures. No faces. Dignified and plain.
+ */
+@layer festive.art {
+  .fui-art-nativity {
+    --fui-sky: light-dark(#1a2744, #0b1224);
+    --fui-sky-deep: light-dark(#0f1a30, #050810);
+    --fui-star: #f2c462;
+    --fui-silhouette: light-dark(#121820, #02040a);
+    --fui-glow: var(--festive-glow);
+  }
+
+  .fui-art-nativity__sky {
+    left: 0.05em;
+    top: 0.05em;
+    width: 0.9em;
+    height: 0.9em;
+    border-radius: 50% 50% 0.08em 0.08em / 55% 55% 0.08em 0.08em;
+    background: radial-gradient(ellipse at 50% 30%, var(--fui-sky), var(--fui-sky-deep));
+  }
+
+  .fui-art-nativity__star {
+    left: 0.42em;
+    top: 0.1em;
+    width: 0.16em;
+    height: 0.16em;
+    background: var(--fui-star);
+    clip-path: polygon(50% 0, 61% 35%, 100% 50%, 61% 65%, 50% 100%, 39% 65%, 0 50%, 39% 35%);
+    animation: calc(3.5s / var(--festive-speed)) ease-in-out infinite alternate;
+    animation-name: var(--festive-if-motion, fui-art-nativity-breathe);
+  }
+
+  .fui-art-nativity__star::after {
+    content: "";
+    left: 50%;
+    top: 0.14em;
+    width: 0.02em;
+    height: 0.42em;
+    margin-left: -0.01em;
+    background: linear-gradient(var(--fui-star), transparent);
+    opacity: 0.7;
+  }
+
+  .fui-art-nativity__ground {
+    left: 0.08em;
+    top: 0.78em;
+    width: 0.84em;
+    height: 0.14em;
+    border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+    background: var(--fui-silhouette);
+  }
+
+  .fui-art-nativity__stable {
+    left: 0.22em;
+    top: 0.42em;
+    width: 0.56em;
+    height: 0.36em;
+    background: transparent;
+  }
+
+  .fui-art-nativity__stable::before {
+    content: "";
+    left: 0;
+    top: 0.12em;
+    width: 0.04em;
+    height: 0.24em;
+    background: var(--fui-silhouette);
+    box-shadow: 0.52em 0 0 var(--fui-silhouette);
+  }
+
+  .fui-art-nativity__stable::after {
+    content: "";
+    left: -0.04em;
+    top: 0;
+    width: 0.64em;
+    height: 0.16em;
+    background: var(--fui-silhouette);
+    clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  }
+
+  .fui-art-nativity__figure {
+    top: 0.55em;
+    width: 0.14em;
+    height: 0.24em;
+    background: var(--fui-silhouette);
+    border-radius: 0.07em 0.07em 0.02em 0.02em / 0.1em 0.1em 0.02em 0.02em;
+  }
+
+  .fui-art-nativity__figure::before {
+    content: "";
+    left: 0.03em;
+    top: -0.07em;
+    width: 0.08em;
+    height: 0.08em;
+    border-radius: 50%;
+    background: var(--fui-silhouette);
+  }
+
+  .fui-art-nativity__figure--left {
+    left: 0.24em;
+    transform: rotate(-8deg);
+  }
+
+  .fui-art-nativity__figure--right {
+    left: 0.62em;
+    transform: rotate(8deg);
+  }
+
+  .fui-art-nativity__manger {
+    left: 0.4em;
+    top: 0.66em;
+    width: 0.2em;
+    height: 0.1em;
+    background: var(--fui-silhouette);
+    border-radius: 0.02em;
+  }
+
+  .fui-art-nativity__manger::before {
+    content: "";
+    left: 0.03em;
+    top: -0.04em;
+    width: 0.14em;
+    height: 0.05em;
+    border-radius: 0.025em;
+    background: var(--fui-silhouette);
+  }
+
+  .fui-art-nativity__glow {
+    left: -0.08em;
+    top: -0.1em;
+    width: 0.36em;
+    height: 0.28em;
+    border-radius: 50%;
+    background: radial-gradient(circle, var(--fui-glow), transparent 70%);
+    opacity: 0.75;
+    animation: calc(4s / var(--festive-speed)) ease-in-out infinite alternate;
+    animation-name: var(--festive-if-motion, fui-art-nativity-breathe);
+  }
+
+  @keyframes fui-art-nativity-breathe {
+    to {
+      opacity: 0.45;
+    }
+  }
+}

@@ -1,0 +1,18 @@
+/*
+ * Atmosphere: fills its host with one or more ambient effects.
+ * The React Atmosphere component picks effects from the active theme.
+ */
+@layer festive.components {
+  .fui-atmosphere {
+    position: absolute;
+    inset: 0;
+    z-index: var(--festive-z-decoration);
+    overflow: hidden;
+    pointer-events: none;
+    border-radius: inherit;
+  }
+
+  .fui-atmosphere--viewport {
+    position: fixed;
+  }
+}

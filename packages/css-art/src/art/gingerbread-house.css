@@ -1,0 +1,170 @@
+/*
+ * Gingerbread house with icing, candy canes and a puff of smoke.
+ */
+@layer festive.art {
+  .fui-art-gingerbread-house {
+    --fui-dough: #b5733c;
+    --fui-dough-shade: #8a552c;
+    --fui-icing: #ffffff;
+    --fui-door: #c81e3a;
+    --fui-snow: var(--festive-snow);
+    --fui-candy: var(--festive-deco-4);
+  }
+
+  .fui-art-gingerbread-house__ground {
+    left: 0.08em;
+    top: 0.86em;
+    width: 0.84em;
+    height: 0.1em;
+    border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+    background: var(--fui-snow);
+  }
+
+  .fui-art-gingerbread-house__wall {
+    left: 0.22em;
+    top: 0.48em;
+    width: 0.56em;
+    height: 0.4em;
+    background: linear-gradient(var(--fui-dough), var(--fui-dough-shade));
+    border-radius: 0.02em;
+  }
+
+  .fui-art-gingerbread-house__roof {
+    left: 0.14em;
+    top: 0.28em;
+    width: 0.72em;
+    height: 0.28em;
+    background: var(--fui-icing);
+    clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  }
+
+  .fui-art-gingerbread-house__roof::after {
+    content: "";
+    left: 0.04em;
+    top: 0.18em;
+    width: 0.64em;
+    height: 0.1em;
+    background: radial-gradient(circle at 0.1em 0, var(--fui-icing) 0 0.08em, transparent 0.09em) 0 0 / 0.2em 0.1em
+      repeat-x;
+  }
+
+  .fui-art-gingerbread-house__chimney {
+    left: 0.58em;
+    top: 0.22em;
+    width: 0.1em;
+    height: 0.16em;
+    background: var(--fui-dough-shade);
+  }
+
+  .fui-art-gingerbread-house__smoke {
+    left: 0.58em;
+    top: 0.08em;
+    width: 0.12em;
+    height: 0.14em;
+    border-radius: 50%;
+    background: color-mix(in oklab, var(--festive-text-muted) 35%, transparent);
+    opacity: 0.7;
+    animation: calc(3s / var(--festive-speed)) ease-out infinite;
+    animation-name: var(--festive-if-motion, fui-art-house-smoke);
+  }
+
+  .fui-art-gingerbread-house__door {
+    left: 0.42em;
+    top: 0.62em;
+    width: 0.16em;
+    height: 0.26em;
+    border-radius: 0.08em 0.08em 0 0;
+    background: var(--fui-door);
+  }
+
+  .fui-art-gingerbread-house__window {
+    left: 0.28em;
+    top: 0.56em;
+    width: 0.12em;
+    height: 0.12em;
+    border-radius: 50%;
+    background: var(--festive-glow);
+    box-shadow: inset 0 0 0 0.015em var(--fui-icing);
+  }
+
+  .fui-art-gingerbread-house__window::before {
+    content: "";
+    left: 50%;
+    top: 0;
+    width: 0.015em;
+    height: 100%;
+    background: var(--fui-icing);
+    box-shadow: -0.06em 0.06em 0 -0.02em transparent;
+  }
+
+  .fui-art-gingerbread-house__window::after {
+    content: "";
+    left: 0;
+    top: 50%;
+    width: 100%;
+    height: 0.015em;
+    background: var(--fui-icing);
+  }
+
+  .fui-art-gingerbread-house__cane {
+    top: 0.55em;
+    width: 0.05em;
+    height: 0.32em;
+    border-radius: 0.025em;
+    background: repeating-linear-gradient(
+      -45deg,
+      #fff 0 0.04em,
+      #c81e3a 0.04em 0.08em
+    );
+  }
+
+  .fui-art-gingerbread-house__cane--left {
+    left: 0.18em;
+  }
+
+  .fui-art-gingerbread-house__cane--right {
+    left: 0.77em;
+  }
+
+  .fui-art-gingerbread-house__cane::before {
+    content: "";
+    left: 0;
+    top: -0.06em;
+    width: 0.1em;
+    height: 0.08em;
+    border: 0.04em solid transparent;
+    border-top-color: #c81e3a;
+    border-right-color: #c81e3a;
+    border-radius: 50%;
+  }
+
+  .fui-art-gingerbread-house__candy {
+    width: 0.07em;
+    height: 0.07em;
+    border-radius: 50%;
+    background: var(--fui-candy);
+  }
+
+  .fui-art-gingerbread-house__candy--a {
+    left: 0.3em;
+    top: 0.5em;
+  }
+
+  .fui-art-gingerbread-house__candy--b {
+    left: 0.62em;
+    top: 0.52em;
+    background: var(--festive-deco-3);
+  }
+
+  @keyframes fui-art-house-smoke {
+    0% {
+      transform: translate(0, 0) scale(0.7);
+      opacity: 0.7;
+    }
+
+    100% {
+      transform: translate(0.06em, -0.12em) scale(1.2);
+      opacity: 0;
+    }
+  }
+}

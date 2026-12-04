@@ -1,0 +1,49 @@
+/*
+ * Classic Christmas
+ * Red, green, white and gold.
+ */
+@layer festive.themes {
+  [data-festive-theme="christmas-classic"] {
+    --festive-primary: light-dark(#165b33, #6fd195);
+    --festive-on-primary: light-dark(#ffffff, #06200f);
+    --festive-secondary: light-dark(#bb2528, #ff9a94);
+    --festive-on-secondary: light-dark(#ffffff, #3a0606);
+    --festive-accent: light-dark(#f8b229, #ffc94d);
+    --festive-on-accent: light-dark(#2a1c00, #2a1c00);
+
+    --festive-bg: light-dark(#fffaf0, #0f1a14);
+    --festive-bg-subtle: light-dark(#f8f1e1, #13211a);
+    --festive-surface: light-dark(#ffffff, #17261d);
+    --festive-surface-raised: light-dark(#ffffff, #1f3226);
+    --festive-surface-sunken: light-dark(#f6efe0, #0a120d);
+    --festive-text: light-dark(#1c2a20, #f4f1e6);
+    --festive-text-muted: light-dark(#4f5d53, #b9c4ba);
+    --festive-link: light-dark(#165b33, #6fd195);
+    --festive-border: light-dark(#e3dccb, #2c4234);
+    --festive-border-strong: light-dark(#7d8a7f, #6f8a78);
+    --festive-focus-color: light-dark(#165b33, #ffc94d);
+    --festive-shadow-color: light-dark(rgb(28 42 32 / 0.15), rgb(0 0 0 / 0.55));
+
+    --festive-deco-1: light-dark(#d42a2e, #ef4b4f);
+    --festive-deco-2: light-dark(#1f7a45, #35a862);
+    --festive-deco-3: #f8b229;
+    --festive-deco-4: light-dark(#ffffff, #fbf7ee);
+    --festive-deco-5: light-dark(#2f6fd6, #5c94ee);
+    --festive-glow: light-dark(#ffe19a, #ffd166);
+
+    /* Wrapping paper: a diagonal stripe with alternating dots */
+    --festive-pattern:
+      radial-gradient(circle at 25% 25%, var(--festive-accent) 0 2.5px, transparent 3px),
+      radial-gradient(circle at 75% 75%, var(--festive-primary) 0 2.5px, transparent 3px),
+      linear-gradient(135deg, transparent calc(50% - 1.5px), var(--festive-secondary) calc(50% - 1.5px) calc(50% + 1.5px), transparent calc(50% + 1.5px));
+    --festive-pattern-size: 2.75rem 2.75rem;
+    --festive-pattern-opacity: 0.2;
+    --festive-stripe-a: var(--festive-secondary);
+    --festive-stripe-b: light-dark(#ffffff, #f4f1e6);
+    --festive-hero-from: var(--festive-secondary);
+    --festive-hero-to: var(--festive-primary);
+
+    --festive-font-display: var(--festive-font-serif);
+    --festive-font-weight-display: 700;
+  }
+}

@@ -1,0 +1,16 @@
+/*
+ * FestiveUI cascade layer order.
+ *
+ * Everything FestiveUI ships lives inside these layers. Layered rules always
+ * lose to unlayered rules, so an application's own CSS is never overridden.
+ *
+ *   tokens      default design tokens
+ *   themes      holiday themes (override tokens)
+ *   base        scope modifiers: mode, enterprise, contrast (override themes)
+ *   components  component styles
+ *   effects     visual effects from @festive-ui/animations
+ *   art         CSS illustrations from @festive-ui/css-art
+ *   utilities   single-purpose helper classes
+ *   overrides   accessibility and filtering guarantees; always last
+ */
+@layer festive.tokens, festive.themes, festive.base, festive.components, festive.effects, festive.art, festive.utilities, festive.overrides;
