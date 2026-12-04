@@ -1,0 +1,11 @@
+# Normalise line endings so CSS and snapshots are byte-identical across platforms.
+* text=auto eol=lf
+
+*.png binary
+*.jpg binary
+*.gif binary
+*.ico binary
+*.woff2 binary
+
+# Keep generated lockfile diffs out of review noise.
+package-lock.json linguist-generated=true -diff
