@@ -1,4 +1,14 @@
+import { COLOR_TOKENS, assertSafeCssValue, isFestiveProperty } from '@festive-ui/core';
 import type { ColorToken, FestiveProperty } from '@festive-ui/core';
+
+const colorTokens = new Set<string>(COLOR_TOKENS);
+const COLOR_VALUE = /^(?:#[\da-f]{3,8}|[a-z][a-z-]*|(?:rgba?|hsla?|hwb|lab|lch|oklab|oklch|color|color-mix|light-dark|var|(?:repeating-)?(?:linear|radial|conic)-gradient)\(.+\))$/is;
+
+function assertColorValue(value: unknown, context: string): asserts value is string {
+  if (typeof value !== 'string') throw new Error(`FestiveUI: ${context} must be a string.`);
+  assertSafeCssValue(value, context);
+  if (!COLOR_VALUE.test(value.trim())) throw new Error(`FestiveUI: invalid ${context}.`);
+}
 
 /** A colour for one mode, or a `[light, dark]` pair. */
 export type ThemeColor = string | readonly [light: string, dark: string];
@@ -15,7 +25,14 @@ export interface ThemeCssInput {
 }
 
 function colorValue(value: ThemeColor): string {
-  return typeof value === 'string' ? value : `light-dark(${value[0]}, ${value[1]})`;
+  if (typeof value === 'string') {
+    assertColorValue(value, 'theme color');
+    return value;
+  }
+  if (!Array.isArray(value) || value.length !== 2) throw new Error('FestiveUI: a theme color pair must contain exactly light and dark values.');
+  assertColorValue(value[0], 'light theme color');
+  assertColorValue(value[1], 'dark theme color');
+  return `light-dark(${value[0]}, ${value[1]})`;
 }
 
 /**
@@ -35,10 +52,15 @@ export function createThemeCss(input: ThemeCssInput): string {
   }
   const lines: string[] = [];
   for (const [name, value] of Object.entries(colors)) {
+    if (!colorTokens.has(name)) throw new Error(`FestiveUI: unknown color token "${name}".`);
     if (value !== undefined) lines.push(`--festive-${name}: ${colorValue(value as ThemeColor)};`);
   }
   for (const [name, value] of Object.entries(tokens)) {
-    if (value !== undefined) lines.push(`${name}: ${value};`);
+    if (!isFestiveProperty(name)) throw new Error(`FestiveUI: invalid custom property "${name}".`);
+    if (value !== undefined) {
+      assertSafeCssValue(value, `theme token "${name}"`);
+      lines.push(`${name}: ${value};`);
+    }
   }
   const indent = layer ? '    ' : '  ';
   const rule = `${layer ? '  ' : ''}[data-festive-theme="${id}"] {\n${lines.map((l) => indent + l).join('\n')}\n${layer ? '  ' : ''}}`;
