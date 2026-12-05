@@ -1,7 +1,7 @@
 import { createElement } from 'react';
 import type { CSSProperties, HTMLAttributes, JSX, ReactNode } from 'react';
 import type { ArtDefinition, ArtNode } from './types';
-import { artNodeChildren, artNodeName, artPartClass } from './render';
+import { artNodeChildren, artNodeName, artPartClass, artSizeValue, assertArtName } from './render';
 import { getArt } from './registry';
 import { santa } from './art/santa';
 import { snowman } from './art/snowman';
@@ -36,11 +36,12 @@ function renderNode(artName: string, node: ArtNode, key: number): ReactNode {
 }
 
 function renderArt(definition: ArtDefinition, props: ArtProps): JSX.Element {
+  assertArtName(definition.name);
   const { size, label = definition.label, decorative = false, className, style, ...rest } = props;
   const sized: CSSProperties | undefined =
     size === undefined
       ? style
-      : ({ ...style, '--fui-art-size': typeof size === 'number' ? `${size}px` : size } as CSSProperties);
+      : ({ ...style, '--fui-art-size': artSizeValue(size) } as CSSProperties);
   return createElement(
     'span',
     {

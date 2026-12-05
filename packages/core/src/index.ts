@@ -67,6 +67,82 @@ export type ColorToken = (typeof COLOR_TOKENS)[number];
 /** A FestiveUI custom property name, for example `--festive-primary`. */
 export type FestiveProperty = `--festive-${string}`;
 
+const FESTIVE_PROPERTY = /^--festive-[a-z0-9][a-z0-9-]*$/;
+
+/** True for a lower-case custom property in FestiveUI's reserved namespace. */
+export function isFestiveProperty(value: string): value is FestiveProperty {
+  return FESTIVE_PROPERTY.test(value);
+}
+
+const safeCssFunctions = new Set([
+  'var', 'calc', 'min', 'max', 'clamp', 'round', 'mod', 'rem', 'abs', 'sign',
+  'sin', 'cos', 'tan', 'asin', 'acos', 'atan', 'atan2', 'pow', 'sqrt', 'hypot', 'log', 'exp',
+  'rgb', 'rgba', 'hsl', 'hsla', 'hwb', 'lab', 'lch', 'oklab', 'oklch',
+  'color', 'color-mix', 'light-dark',
+  'linear-gradient', 'radial-gradient', 'conic-gradient',
+  'repeating-linear-gradient', 'repeating-radial-gradient', 'repeating-conic-gradient',
+  'cubic-bezier', 'steps', 'linear',
+  'translate', 'translatex', 'translatey', 'translatez', 'translate3d',
+  'scale', 'scalex', 'scaley', 'scalez', 'scale3d',
+  'rotate', 'rotatex', 'rotatey', 'rotatez', 'rotate3d',
+  'skew', 'skewx', 'skewy', 'matrix', 'matrix3d', 'perspective',
+]);
+
+/**
+ * Validate an untrusted CSS custom-property value as one declaration value.
+ * This deliberately rejects resource-loading functions; trusted, hand-written
+ * stylesheets remain the escape hatch for assets and advanced CSS.
+ */
+export function assertSafeCssValue(value: string, context = 'CSS value'): void {
+  if (typeof value !== 'string') throw new Error(`FestiveUI: ${context} must be a string.`);
+  if (value.length > 4096 || value.trim().length === 0) throw new Error(`FestiveUI: ${context} must not be empty or exceed 4096 characters.`);
+  if ([...value].some((char) => {
+    const code = char.charCodeAt(0);
+    return (code < 32 && char !== '\t' && char !== '\n' && char !== '\r') || code === 127;
+  })) throw new Error(`FestiveUI: ${context} contains a control character.`);
+  if (/<\/style/i.test(value)) throw new Error(`FestiveUI: ${context} cannot contain an HTML style end tag.`);
+  if (value.includes('/*') || value.includes('*/')) throw new Error(`FestiveUI: ${context} cannot contain CSS comments.`);
+
+  let quote = '';
+  let escaped = false;
+  const closingDelimiters: string[] = [];
+  let identifier = '';
+  for (let index = 0; index < value.length; index += 1) {
+    const char = value[index]!;
+    if (quote) {
+      if (char === '\r' || char === '\n') throw new Error(`FestiveUI: ${context} cannot contain a line break in a string.`);
+      if (escaped) escaped = false;
+      else if (char === '\\') escaped = true;
+      else if (char === quote) quote = '';
+      continue;
+    }
+    if (char === '"' || char === "'") {
+      quote = char;
+      identifier = '';
+      continue;
+    }
+    if (char === ';' || char === '{' || char === '}') throw new Error(`FestiveUI: ${context} must be a single declaration value.`);
+    if (char === '@') throw new Error(`FestiveUI: ${context} cannot contain an at-rule.`);
+    if (/[\w\u0080-\uffff-]/.test(char)) {
+      identifier += char.toLowerCase();
+      continue;
+    }
+    if (char === '\\') throw new Error(`FestiveUI: ${context} cannot contain escaped identifiers.`);
+    if (char === '(') {
+      if (identifier && !safeCssFunctions.has(identifier)) {
+        throw new Error(`FestiveUI: ${context} contains an unsupported CSS function.`);
+      }
+      closingDelimiters.push(')');
+    } else if (char === '[') {
+      closingDelimiters.push(']');
+    } else if ((char === ')' || char === ']') && closingDelimiters.pop() !== char) {
+      throw new Error(`FestiveUI: ${context} has unbalanced delimiters.`);
+    }
+    identifier = '';
+  }
+  if (quote || closingDelimiters.length !== 0) throw new Error(`FestiveUI: ${context} has an unterminated string or group.`);
+}
+
 export interface AccessibilityPreferences {
   /**
    * `system` follows the operating system (default). `reduce` always turns
@@ -161,7 +237,9 @@ export function tokenOverrides(
   const style: Record<FestiveProperty, string> = {};
   for (const [key, value] of Object.entries(overrides)) {
     if (value === undefined || value === '') continue;
-    const name = (key.startsWith('--festive-') ? key : `--festive-${key}`) as FestiveProperty;
+    const name = key.startsWith('--') ? key : `--festive-${key}`;
+    if (!isFestiveProperty(name)) throw new Error(`FestiveUI: invalid token name "${key}".`);
+    assertSafeCssValue(value, `token "${name}"`);
     style[name] = value;
   }
   return style;
@@ -169,7 +247,10 @@ export function tokenOverrides(
 
 /** `var(--festive-<name>)`, optionally with a fallback. */
 export function tokenVar(name: string, fallback?: string): string {
-  return fallback === undefined ? `var(--festive-${name})` : `var(--festive-${name}, ${fallback})`;
+  const property = name.startsWith('--') ? name : `--festive-${name}`;
+  if (!isFestiveProperty(property)) throw new Error(`FestiveUI: invalid token name "${name}".`);
+  if (fallback !== undefined) assertSafeCssValue(fallback, `fallback for "${property}"`);
+  return fallback === undefined ? `var(${property})` : `var(${property}, ${fallback})`;
 }
 
 type ClassValue = string | false | null | undefined | 0;
