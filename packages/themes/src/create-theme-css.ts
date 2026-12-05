@@ -2,7 +2,7 @@ import { COLOR_TOKENS, assertSafeCssValue, isFestiveProperty } from '@festive-ui
 import type { ColorToken, FestiveProperty } from '@festive-ui/core';
 
 const colorTokens = new Set<string>(COLOR_TOKENS);
-const COLOR_VALUE = /^(?:#[\da-f]{3,8}|[a-z][a-z-]*|(?:rgba?|hsla?|hwb|lab|lch|oklab|oklch|color|color-mix|light-dark|var|(?:repeating-)?(?:linear|radial|conic)-gradient)\(.+\))$/is;
+const COLOR_VALUE = /^(?:#(?:[\da-f]{3,4}|[\da-f]{6}|[\da-f]{8})|[a-z][a-z-]*|(?:rgba?|hsla?|hwb|lab|lch|oklab|oklch|color|color-mix|light-dark|var|(?:repeating-)?(?:linear|radial|conic)-gradient)\(.+\))$/is;
 
 function assertColorValue(value: unknown, context: string): asserts value is string {
   if (typeof value !== 'string') throw new Error(`FestiveUI: ${context} must be a string.`);
@@ -47,9 +47,11 @@ function colorValue(value: ThemeColor): string {
  */
 export function createThemeCss(input: ThemeCssInput): string {
   const { id, colors = {}, tokens = {}, layer = true } = input;
+  if (typeof id !== 'string') throw new Error('FestiveUI: theme id must be a string.');
   if (!/^[a-z0-9][a-z0-9-]*$/.test(id)) {
     throw new Error(`FestiveUI: theme id "${id}" must be lower-case letters, digits and hyphens.`);
   }
+  if (typeof layer !== 'boolean') throw new Error('FestiveUI: theme layer must be a boolean.');
   const lines: string[] = [];
   for (const [name, value] of Object.entries(colors)) {
     if (!colorTokens.has(name)) throw new Error(`FestiveUI: unknown color token "${name}".`);

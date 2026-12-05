@@ -1,6 +1,6 @@
 # Secure release process
 
-1. Require the CI, secret scan, CodeQL, and Pages validation checks through a protected `main` ruleset. Require review and disallow force pushes.
+1. Require the PR validation, secret scan, and CodeQL checks through a protected `main` ruleset. Require review and disallow force pushes. The Pages deployment runs its own validation after merge.
 2. Review dependency audit results and security regression tests. Resolve critical/high findings or record a narrow, time-bounded exception.
 3. Run `npm pack --dry-run --workspace <package>` for each publishable package and inspect the file list. Only `dist`, package metadata, and intended documentation should ship.
 4. Generate development and runtime CycloneDX SBOMs and retain them with the release evidence.
