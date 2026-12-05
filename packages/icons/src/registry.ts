@@ -21,7 +21,7 @@ function isIcon(value: unknown): value is IconComponent {
 }
 
 function buildRegistry(modules: readonly object[]): Record<string, IconComponent> {
-  const registry: Record<string, IconComponent> = {};
+  const registry = Object.create(null) as Record<string, IconComponent>;
   for (const module of modules) {
     for (const value of Object.values(module)) {
       if (isIcon(value)) registry[value.meta.name] = value;
@@ -49,7 +49,7 @@ export const iconNames: readonly string[] = /*#__PURE__*/ Object.keys(iconRegist
 export const iconCatalog: readonly IconMeta[] = /*#__PURE__*/ Object.values(iconRegistry).map((icon) => icon.meta);
 
 export function getIcon(name: string): IconComponent | undefined {
-  return iconRegistry[name];
+  return Object.hasOwn(iconRegistry, name) ? iconRegistry[name] : undefined;
 }
 
 export function getIconsByCategory(category: IconCategory): IconMeta[] {
