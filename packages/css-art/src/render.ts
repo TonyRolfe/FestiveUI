@@ -1,11 +1,24 @@
 import type { ArtDefinition, ArtNode } from './types';
 
+const IDENTIFIER = /^[a-z0-9][a-z0-9-]*$/;
+const PART_IDENTIFIER = /^[a-z0-9][a-z0-9-]*(?:--[a-z0-9][a-z0-9-]*)?$/;
+
+function assertIdentifier(value: string, kind: string, pattern = IDENTIFIER): void {
+  if (typeof value !== 'string' || !pattern.test(value)) {
+    throw new Error(`FestiveUI: invalid CSS art ${kind} "${value}".`);
+  }
+}
+
 /** The class list for one part: `'arm arm--left'` becomes two namespaced classes. */
 export function artPartClass(artName: string, part: string): string {
+  assertIdentifier(artName, 'name');
   return part
     .split(/\s+/)
     .filter(Boolean)
-    .map((token) => `fui-art-${artName}__${token}`)
+    .map((token) => {
+      assertIdentifier(token, 'part name', PART_IDENTIFIER);
+      return `fui-art-${artName}__${token}`;
+    })
     .join(' ');
 }
 
@@ -28,8 +41,35 @@ export interface RenderArtOptions {
   className?: string;
 }
 
-const escapeAttribute = (value: string): string =>
-  value.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const escapeAttribute = (value: string): string => {
+  if (typeof value !== 'string') throw new Error('FestiveUI: HTML attribute values must be strings.');
+  return value
+    .replace(/&/g, '&amp;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
+};
+
+/** Validate a CSS length without depending on a browser CSS parser. */
+export function artSizeValue(size: number | string): string {
+  if (typeof size === 'number') {
+    if (!Number.isFinite(size) || size < 0) throw new Error('FestiveUI: CSS art size must be a finite, non-negative number.');
+    return `${size}px`;
+  }
+  if (typeof size !== 'string') throw new Error('FestiveUI: CSS art size must be a number or string.');
+  const value = size.trim();
+  if (
+    value.length === 0 ||
+    value.length > 256 ||
+    /[;{}<>]/.test(value) ||
+    /(?:url|src|image-set)\s*\(/i.test(value) ||
+    !/^(?:0|(?:\d*\.)?\d+(?:px|rem|em|%|vw|vh|vmin|vmax|ch|ex|cm|mm|q|in|pt|pc)|(?:calc|min|max|clamp|var)\([^{};<>]+\))$/i.test(value)
+  ) {
+    throw new Error(`FestiveUI: invalid CSS art size "${size}".`);
+  }
+  return value;
+}
 
 function renderNode(artName: string, node: ArtNode): string {
   const children = artNodeChildren(node)
@@ -45,10 +85,11 @@ function renderNode(artName: string, node: ArtNode): string {
  */
 export function renderArtHtml(definition: ArtDefinition, options: RenderArtOptions = {}): string {
   const { size, label = definition.label, decorative = false, className } = options;
+  assertIdentifier(definition.name, 'name');
   const classes = ['fui-art', `fui-art-${definition.name}`, className].filter(Boolean).join(' ');
-  const length = typeof size === 'number' ? `${size}px` : size;
+  const length = size === undefined ? undefined : artSizeValue(size);
   const style = length ? ` style="--fui-art-size: ${escapeAttribute(length)}"` : '';
   const a11y = decorative ? ' aria-hidden="true"' : ` role="img" aria-label="${escapeAttribute(label)}"`;
   const parts = definition.parts.map((part) => renderNode(definition.name, part)).join('');
-  return `<span class="${classes}" data-festive-art="${definition.name}" data-festive-symbol="${definition.symbol}"${a11y}${style}>${parts}</span>`;
+  return `<span class="${escapeAttribute(classes)}" data-festive-art="${escapeAttribute(definition.name)}" data-festive-symbol="${escapeAttribute(definition.symbol)}"${a11y}${style}>${parts}</span>`;
 }
