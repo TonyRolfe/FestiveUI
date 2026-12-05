@@ -1,11 +1,18 @@
 import type { ArtDefinition, ArtNode } from './types';
 
 const IDENTIFIER = /^[a-z0-9][a-z0-9-]*$/;
-const PART_IDENTIFIER = /^[a-z0-9][a-z0-9-]*(?:--[a-z0-9][a-z0-9-]*)?$/;
 
 function assertIdentifier(value: string, kind: string, pattern = IDENTIFIER): void {
   if (typeof value !== 'string' || !pattern.test(value)) {
     throw new Error(`FestiveUI: invalid CSS art ${kind} "${value}".`);
+  }
+}
+
+function assertPartIdentifier(value: string): void {
+  if (typeof value !== 'string') throw new Error(`FestiveUI: invalid CSS art part name "${value}".`);
+  const segments = value.split('--');
+  if (segments.length > 2 || segments.some((segment) => !IDENTIFIER.test(segment))) {
+    throw new Error(`FestiveUI: invalid CSS art part name "${value}".`);
   }
 }
 
@@ -16,7 +23,7 @@ export function artPartClass(artName: string, part: string): string {
     .split(/\s+/)
     .filter(Boolean)
     .map((token) => {
-      assertIdentifier(token, 'part name', PART_IDENTIFIER);
+      assertPartIdentifier(token);
       return `fui-art-${artName}__${token}`;
     })
     .join(' ');

@@ -22,6 +22,9 @@ describe('CSS art HTML security', () => {
 
     const nested = { ...snowman, parts: [['head', 'eye" onclick="alert(1)']] } as unknown as ArtDefinition;
     expect(() => renderArtHtml(nested)).toThrow(/invalid CSS art part name/);
+
+    const longAmbiguousPart = { ...snowman, parts: [`0--0${'--0'.repeat(10_000)}`] } as unknown as ArtDefinition;
+    expect(() => renderArtHtml(longAmbiguousPart)).toThrow(/invalid CSS art part name/);
   });
 
   it('preserves legitimate nested illustrations, accessibility, and lengths', () => {
