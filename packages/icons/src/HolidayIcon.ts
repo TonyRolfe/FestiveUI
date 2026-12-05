@@ -2,6 +2,8 @@ import { createElement, type JSX } from 'react';
 import { getIcon } from './registry';
 import type { IconProps } from './types';
 
+declare const process: { env: { NODE_ENV?: string } };
+
 export interface HolidayIconProps extends IconProps {
   /** Icon name, for example `star-of-bethlehem`. See the icon catalogue. */
   name: string;
@@ -11,8 +13,12 @@ const MAX_UNKNOWN_ICON_WARNINGS = 100;
 const warned = new Set<string>();
 
 function shouldWarn(): boolean {
-  const runtime = globalThis as { process?: { env?: { NODE_ENV?: string } } };
-  return runtime.process?.env?.NODE_ENV !== 'production';
+  try {
+    // Bundlers can replace this expression. Native browsers have no process global.
+    return process.env.NODE_ENV === 'development';
+  } catch {
+    return false;
+  }
 }
 
 /**

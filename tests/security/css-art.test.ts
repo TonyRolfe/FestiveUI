@@ -1,5 +1,8 @@
 import { describe, expect, it } from 'vitest';
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
 import { renderArtHtml, snowman, type ArtDefinition } from '@festive-ui/css-art';
+import { CssArt } from '@festive-ui/css-art/react';
 
 describe('CSS art HTML security', () => {
   it('attribute-encodes caller-controlled root values', () => {
@@ -33,5 +36,16 @@ describe('CSS art HTML security', () => {
     expect(html).toContain('fui-art-snowman__hat-crown');
     expect(html).toContain('--fui-art-size: clamp(8rem, 20vw, 14rem)');
     expect(() => renderArtHtml(snowman, { size: '1rem; color: red' })).toThrow(/invalid CSS art size/);
+  });
+
+  it.each(['calc(1px))', 'calc((1px)'])('rejects unbalanced size %s in both renderers', (size) => {
+    expect(() => renderArtHtml(snowman, { size })).toThrow(/invalid CSS art size/);
+    expect(() => renderToStaticMarkup(createElement(CssArt, { art: snowman, size }))).toThrow(/invalid CSS art size/);
+  });
+
+  it('validates the art name even when a definition has no parts', () => {
+    const art = { ...snowman, name: 'invalid name', parts: [] };
+    expect(() => renderArtHtml(art)).toThrow(/invalid CSS art name/);
+    expect(() => renderToStaticMarkup(createElement(CssArt, { art }))).toThrow(/invalid CSS art name/);
   });
 });

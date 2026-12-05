@@ -74,6 +74,20 @@ export function isFestiveProperty(value: string): value is FestiveProperty {
   return FESTIVE_PROPERTY.test(value);
 }
 
+const safeCssFunctions = new Set([
+  'var', 'calc', 'min', 'max', 'clamp', 'round', 'mod', 'rem', 'abs', 'sign',
+  'sin', 'cos', 'tan', 'asin', 'acos', 'atan', 'atan2', 'pow', 'sqrt', 'hypot', 'log', 'exp',
+  'rgb', 'rgba', 'hsl', 'hsla', 'hwb', 'lab', 'lch', 'oklab', 'oklch',
+  'color', 'color-mix', 'light-dark',
+  'linear-gradient', 'radial-gradient', 'conic-gradient',
+  'repeating-linear-gradient', 'repeating-radial-gradient', 'repeating-conic-gradient',
+  'cubic-bezier', 'steps', 'linear',
+  'translate', 'translatex', 'translatey', 'translatez', 'translate3d',
+  'scale', 'scalex', 'scaley', 'scalez', 'scale3d',
+  'rotate', 'rotatex', 'rotatey', 'rotatez', 'rotate3d',
+  'skew', 'skewx', 'skewy', 'matrix', 'matrix3d', 'perspective',
+]);
+
 /**
  * Validate an untrusted CSS custom-property value as one declaration value.
  * This deliberately rejects resource-loading functions; trusted, hand-written
@@ -81,7 +95,7 @@ export function isFestiveProperty(value: string): value is FestiveProperty {
  */
 export function assertSafeCssValue(value: string, context = 'CSS value'): void {
   if (typeof value !== 'string') throw new Error(`FestiveUI: ${context} must be a string.`);
-  if (value.length === 0 || value.length > 4096) throw new Error(`FestiveUI: ${context} must not be empty or exceed 4096 characters.`);
+  if (value.length > 4096 || value.trim().length === 0) throw new Error(`FestiveUI: ${context} must not be empty or exceed 4096 characters.`);
   if ([...value].some((char) => {
     const code = char.charCodeAt(0);
     return (code < 32 && char !== '\t' && char !== '\n' && char !== '\r') || code === 127;
@@ -91,12 +105,12 @@ export function assertSafeCssValue(value: string, context = 'CSS value'): void {
 
   let quote = '';
   let escaped = false;
-  let depth = 0;
+  const closingDelimiters: string[] = [];
   let identifier = '';
-  const resourceFunctions = new Set(['url', 'src', 'image-set', '-webkit-image-set']);
   for (let index = 0; index < value.length; index += 1) {
     const char = value[index]!;
     if (quote) {
+      if (char === '\r' || char === '\n') throw new Error(`FestiveUI: ${context} cannot contain a line break in a string.`);
       if (escaped) escaped = false;
       else if (char === '\\') escaped = true;
       else if (char === quote) quote = '';
@@ -108,22 +122,25 @@ export function assertSafeCssValue(value: string, context = 'CSS value'): void {
       continue;
     }
     if (char === ';' || char === '{' || char === '}') throw new Error(`FestiveUI: ${context} must be a single declaration value.`);
-    if (char === '@' && depth === 0) throw new Error(`FestiveUI: ${context} cannot contain an at-rule.`);
-    if (/[a-z-]/i.test(char)) {
+    if (char === '@') throw new Error(`FestiveUI: ${context} cannot contain an at-rule.`);
+    if (/[\w\u0080-\uffff-]/.test(char)) {
       identifier += char.toLowerCase();
       continue;
     }
     if (char === '\\') throw new Error(`FestiveUI: ${context} cannot contain escaped identifiers.`);
     if (char === '(') {
-      if (resourceFunctions.has(identifier)) throw new Error(`FestiveUI: ${context} cannot load external resources.`);
-      depth += 1;
-    } else if (char === ')') {
-      depth -= 1;
-      if (depth < 0) throw new Error(`FestiveUI: ${context} has unbalanced parentheses.`);
+      if (identifier && !safeCssFunctions.has(identifier)) {
+        throw new Error(`FestiveUI: ${context} contains an unsupported CSS function.`);
+      }
+      closingDelimiters.push(')');
+    } else if (char === '[') {
+      closingDelimiters.push(']');
+    } else if ((char === ')' || char === ']') && closingDelimiters.pop() !== char) {
+      throw new Error(`FestiveUI: ${context} has unbalanced delimiters.`);
     }
     identifier = '';
   }
-  if (quote || depth !== 0) throw new Error(`FestiveUI: ${context} has an unterminated string or function.`);
+  if (quote || closingDelimiters.length !== 0) throw new Error(`FestiveUI: ${context} has an unterminated string or group.`);
 }
 
 export interface AccessibilityPreferences {

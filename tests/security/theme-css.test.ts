@@ -34,6 +34,10 @@ describe('custom theme CSS security', () => {
 
   it('rejects malformed values independently of browser availability', () => {
     expect(() => assertSafeCssValue('rgb(1 2 3')).toThrow(/unterminated/);
-    expect(() => assertSafeCssValue('image-set("https://evil.example/a.png" 1x)')).toThrow(/external resources/);
+    expect(() => assertSafeCssValue('image-set("https://evil.example/a.png" 1x)')).toThrow(/unsupported CSS function/);
+    expect(() => tokenOverrides({ '--festive-x': 'image(none)' })).toThrow(/unsupported CSS function/);
+    expect(() => tokenVar('primary', 'var(--festive-x, @example)')).toThrow(/at-rule/);
+    expect(() => assertSafeCssValue('var(--festive-x, [red)')).toThrow(/unbalanced/);
+    expect(() => assertSafeCssValue('"name@example.invalid"')).not.toThrow();
   });
 });

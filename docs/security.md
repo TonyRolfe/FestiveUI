@@ -4,7 +4,7 @@
 
 Built-in themes, package CSS, and developer-authored stylesheets are trusted source code. Values received from users, APIs, databases, CMS records, or URL parameters are untrusted even when TypeScript describes them as strings.
 
-`createThemeCss()`, `tokenOverrides()`, and `tokenVar()` validate their runtime inputs. Custom theme generation accepts known color tokens and lower-case custom properties in the `--festive-` namespace. Values must be one CSS declaration value, may use safe functions such as `var()`, `calc()`, `color-mix()`, and gradients, and may not contain rules, at-rules, comments, resource-loading functions, or an HTML `</style` end tag. Put trusted asset URLs and advanced CSS in a reviewed stylesheet instead of passing them through untrusted configuration.
+`createThemeCss()`, `tokenOverrides()`, and `tokenVar()` validate their runtime inputs. Custom theme generation accepts known color tokens and lower-case custom properties in the `--festive-` namespace. Values must be one CSS declaration value. Function calls must be on the allowlist, which includes `var()`, `calc()`, `color-mix()`, and gradients. The validator rejects rules, at-rules, comments, resource-loading functions, and HTML `</style` end tags. Put trusted asset URLs and advanced CSS in a reviewed stylesheet.
 
 `renderArtHtml()` returns an HTML string for non-React consumers. It attribute-encodes dynamic values and validates art and part identifiers. Insert only the complete returned string; do not concatenate untrusted HTML around it. Prefer the React renderer when using React.
 

@@ -2,9 +2,9 @@ import type { ArtDefinition, ArtNode } from './types';
 
 const IDENTIFIER = /^[a-z0-9][a-z0-9-]*$/;
 
-function assertIdentifier(value: string, kind: string, pattern = IDENTIFIER): void {
-  if (typeof value !== 'string' || !pattern.test(value)) {
-    throw new Error(`FestiveUI: invalid CSS art ${kind} "${value}".`);
+export function assertArtName(value: string): void {
+  if (typeof value !== 'string' || !IDENTIFIER.test(value)) {
+    throw new Error(`FestiveUI: invalid CSS art name "${value}".`);
   }
 }
 
@@ -18,7 +18,7 @@ function assertPartIdentifier(value: string): void {
 
 /** The class list for one part: `'arm arm--left'` becomes two namespaced classes. */
 export function artPartClass(artName: string, part: string): string {
-  assertIdentifier(artName, 'name');
+  assertArtName(artName);
   return part
     .split(/\s+/)
     .filter(Boolean)
@@ -58,6 +58,19 @@ const escapeAttribute = (value: string): string => {
     .replace(/>/g, '&gt;');
 };
 
+function hasBalancedParentheses(value: string): boolean {
+  let depth = 0;
+  for (let index = 0; index < value.length; index += 1) {
+    const char = value[index];
+    if (char === '(') depth += 1;
+    if (char === ')') {
+      depth -= 1;
+      if (depth === 0 && index !== value.length - 1) return false;
+    }
+  }
+  return depth === 0;
+}
+
 /** Validate a CSS length without depending on a browser CSS parser. */
 export function artSizeValue(size: number | string): string {
   if (typeof size === 'number') {
@@ -69,9 +82,11 @@ export function artSizeValue(size: number | string): string {
   if (
     value.length === 0 ||
     value.length > 256 ||
-    /[;{}<>]/.test(value) ||
+    /[;{}<>"'\\]/.test(value) ||
+    value.includes('/*') ||
     /(?:url|src|image-set)\s*\(/i.test(value) ||
-    !/^(?:0|(?:\d*\.)?\d+(?:px|rem|em|%|vw|vh|vmin|vmax|ch|ex|cm|mm|q|in|pt|pc)|(?:calc|min|max|clamp|var)\([^{};<>]+\))$/i.test(value)
+    !/^(?:0|(?:\d*\.)?\d+(?:px|rem|em|%|vw|vh|vmin|vmax|ch|ex|cm|mm|q|in|pt|pc)|(?:calc|min|max|clamp|var)\(.+\))$/is.test(value) ||
+    !hasBalancedParentheses(value)
   ) {
     throw new Error(`FestiveUI: invalid CSS art size "${size}".`);
   }
@@ -92,7 +107,7 @@ function renderNode(artName: string, node: ArtNode): string {
  */
 export function renderArtHtml(definition: ArtDefinition, options: RenderArtOptions = {}): string {
   const { size, label = definition.label, decorative = false, className } = options;
-  assertIdentifier(definition.name, 'name');
+  assertArtName(definition.name);
   const classes = ['fui-art', `fui-art-${definition.name}`, className].filter(Boolean).join(' ');
   const length = size === undefined ? undefined : artSizeValue(size);
   const style = length ? ` style="--fui-art-size: ${escapeAttribute(length)}"` : '';
