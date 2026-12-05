@@ -41,7 +41,7 @@ export function InstallChip({ command }: { command: string }) {
     }
   };
   return (
-    <button type="button" className="fui-install-chip" onClick={onCopy} aria-label={`Copy ${command}`}>
+    <button type="button" className="fui-install-chip" onClick={onCopy}>
       <code>{command}</code>
       <span>{copied ? 'Copied' : 'Copy'}</span>
     </button>
