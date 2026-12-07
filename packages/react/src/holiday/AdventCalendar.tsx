@@ -64,7 +64,7 @@ export function AdventCalendar({
               data-today={today === day || undefined}
               disabled={locked}
               aria-expanded={isOpen}
-              aria-label={isOpen ? `Day ${day}, open` : `Open day ${day}`}
+              aria-label={label}
               onClick={() => toggle(day)}
             >
               <span className="fui-calendar__door-number">{label}</span>

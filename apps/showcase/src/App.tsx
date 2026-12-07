@@ -579,16 +579,18 @@ function SiteFooter() {
 function Showcase() {
   return (
     <div className="fui-showcase">
-      <ThemeToolbar />
-      <Hero />
-      <Stats />
-      <Install />
-      <LiveGreeting />
-      <ComponentGallery />
-      <ThemesSection />
-      <IconsSection />
-      <ArtSection />
-      <LayersNote />
+      <main>
+        <ThemeToolbar />
+        <Hero />
+        <Stats />
+        <Install />
+        <LiveGreeting />
+        <ComponentGallery />
+        <ThemesSection />
+        <IconsSection />
+        <ArtSection />
+        <LayersNote />
+      </main>
       <SiteFooter />
     </div>
   );

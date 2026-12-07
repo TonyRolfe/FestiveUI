@@ -65,6 +65,8 @@ Each theme ships light + dark tokens, emblem icons, ambient effects, optional ca
 
 See [docs/architecture.md](./docs/architecture.md) and [docs/css-conventions.md](./docs/css-conventions.md). Cascade layers keep host CSS in charge; decoration and motion are gated by tokens and `prefers-reduced-motion`.
 
+Security boundaries, CSP guidance, and safe custom-theme/HTML generation are documented in [docs/security.md](./docs/security.md). Report vulnerabilities privately as described in [SECURITY.md](./SECURITY.md).
+
 ## Known gaps (beta)
 
 - Storybook app scaffolded but not fully authored

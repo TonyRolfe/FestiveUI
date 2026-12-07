@@ -1,0 +1,63 @@
+name: CI and security gates
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions: {}
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          persist-credentials: false
+      - name: Setup Node
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Use attestation-aware npm
+        run: npm install --global npm@12.2.3
+      - run: npm ci
+      - name: Audit production dependencies
+        run: npm audit --audit-level=high && npm audit --omit=dev --audit-level=high && npm audit signatures
+      - name: Typecheck, lint, and test
+        run: npm run typecheck && npm run lint && npm run test
+      - name: Build and verify package exports
+        run: npm run build && npm run test:build
+      - name: Install Playwright browser
+        run: npx playwright install --with-deps chromium
+      - name: End-to-end accessibility and reduced-motion tests
+        run: npm run test:e2e
+      - name: Generate development SBOM
+        run: npm sbom --sbom-format cyclonedx > sbom-development.cdx.json
+      - name: Generate runtime SBOM
+        run: npm sbom --omit=dev --sbom-format cyclonedx > sbom-runtime.cdx.json
+      - name: Upload SBOMs
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: sbom-cyclonedx
+          path: sbom-*.cdx.json
+          if-no-files-found: error
+
+  secrets:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout full history
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Scan for secrets
+        uses: gitleaks/gitleaks-action@ff98106e4c7b2bc287b24eaf42907196329070c7 # v2.3.9
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
