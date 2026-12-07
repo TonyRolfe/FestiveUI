@@ -44,5 +44,10 @@
   },
   "dependencies": {
     "@festive-ui/core": "0.1.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tonyrolfe/FestiveUI.git",
+    "directory": "packages/themes"
   }
 }
