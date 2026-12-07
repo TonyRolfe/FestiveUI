@@ -45,5 +45,10 @@
   "peerDependencies": {
     "react": ">=18.0.0",
     "react-dom": ">=18.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tonyrolfe/FestiveUI.git",
+    "directory": "packages/icons"
   }
 }

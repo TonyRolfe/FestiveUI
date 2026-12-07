@@ -38,14 +38,19 @@
     "./package.json": "./package.json"
   },
   "dependencies": {
-    "@festive-ui/core": "0.1.0",
-    "@festive-ui/icons": "0.1.0",
-    "@festive-ui/themes": "0.1.0",
     "@festive-ui/animations": "0.1.0",
-    "@festive-ui/css-art": "0.1.0"
+    "@festive-ui/core": "0.1.0",
+    "@festive-ui/css-art": "0.1.0",
+    "@festive-ui/icons": "0.1.0",
+    "@festive-ui/themes": "0.1.0"
   },
   "peerDependencies": {
     "react": ">=18.0.0",
     "react-dom": ">=18.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tonyrolfe/FestiveUI.git",
+    "directory": "packages/react"
   }
 }

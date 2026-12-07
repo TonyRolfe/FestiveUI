@@ -36,5 +36,10 @@
     },
     "./*.css": "./dist/*.css",
     "./package.json": "./package.json"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tonyrolfe/FestiveUI.git",
+    "directory": "packages/core"
   }
 }

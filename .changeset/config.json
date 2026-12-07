@@ -1,0 +1,27 @@
+{
+  "$schema": "https://unpkg.com/@changesets/config@4.1.0/schema.json",
+  "baseBranch": "main",
+  "access": "public",
+  "format": "auto",
+  "changelog": [
+    "@changesets/changelog-github",
+    {
+      "repo": "tonyrolfe/FestiveUI"
+    }
+  ],
+  "commit": false,
+  "ignore": [],
+  "fixed": [
+    [
+      "@festive-ui/core",
+      "@festive-ui/themes",
+      "@festive-ui/icons",
+      "@festive-ui/animations",
+      "@festive-ui/css-art",
+      "@festive-ui/react"
+    ]
+  ],
+  "linked": [],
+  "updateInternalDependencies": "patch",
+  "stagedPublishing": false
+}
