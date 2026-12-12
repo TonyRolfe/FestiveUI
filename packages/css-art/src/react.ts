@@ -16,7 +16,7 @@ import { snowGlobe } from './art/snow-globe';
 import { lantern } from './art/lantern';
 
 export interface ArtProps extends Omit<HTMLAttributes<HTMLSpanElement>, 'children'> {
-  /** Any CSS length. Numbers are pixels. Defaults to 12rem. */
+  /** A CSS length, percentage, or calc/min/max/clamp/var expression. Numbers are pixels. */
   size?: number | string;
   /** Accessible description. Defaults to the illustration's own label. */
   label?: string;

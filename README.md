@@ -70,7 +70,7 @@ Security boundaries, CSP guidance, and safe custom-theme/HTML generation are doc
 ## Known gaps (beta)
 
 - Storybook app scaffolded but not fully authored
-- Vitest / Playwright suites not yet filled out
+- Broader component, schedule and visual regression coverage is planned
 - Examples under `examples/` are stubs
 - Contrast automation and visual regression still planned
 

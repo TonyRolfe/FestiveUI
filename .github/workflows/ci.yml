@@ -5,11 +5,15 @@ on:
     branches: [main]
   push:
     branches: [main]
+  schedule:
+    - cron: '41 8 * * 3'
+  workflow_dispatch:
 
 permissions: {}
 
 jobs:
   validate:
+    if: github.event_name != 'schedule'
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -58,6 +62,37 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
       - name: Scan for secrets
-        uses: gitleaks/gitleaks-action@ff98106e4c7b2bc287b24eaf42907196329070c7 # v2.3.9
+        shell: bash
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
+          PR_HEAD: ${{ github.event.pull_request.head.sha }}
+          PUSH_BEFORE: ${{ github.event.before }}
+          SCANNER_SHA256: 9991e0b2903da4c8f6122b5c3186448b927a5da4deef1fe45271c3793f4ee29c
+        run: |
+          scanner_dir=$(mktemp -d)
+          archive="$scanner_dir/gitleaks.tar.gz"
+          curl --fail --silent --show-error --location --retry 3 \
+            https://github.com/gitleaks/gitleaks/releases/download/v8.24.3/gitleaks_8.24.3_linux_x64.tar.gz \
+            --output "$archive"
+          printf '%s  %s\n' "$SCANNER_SHA256" "$archive" | sha256sum --check
+          tar --extract --gzip --file "$archive" --directory "$scanner_dir" gitleaks
+
+          case "$GITHUB_EVENT_NAME" in
+            pull_request)
+              git cat-file -e "${PR_BASE}^{commit}"
+              git cat-file -e "${PR_HEAD}^{commit}"
+              range="$PR_BASE..$PR_HEAD"
+              ;;
+            push)
+              git cat-file -e "${GITHUB_SHA}^{commit}"
+              if [[ "$PUSH_BEFORE" == 0000000000000000000000000000000000000000 ]]; then
+                range="$GITHUB_SHA"
+              else
+                git cat-file -e "${PUSH_BEFORE}^{commit}"
+                range="$PUSH_BEFORE..$GITHUB_SHA"
+              fi
+              ;;
+            schedule|workflow_dispatch) range="--all --full-history" ;;
+            *) exit 1 ;;
+          esac
+          "$scanner_dir/gitleaks" git --redact=100 --no-banner --log-opts="--diff-merges=first-parent $range" .

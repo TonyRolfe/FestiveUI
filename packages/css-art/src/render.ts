@@ -1,4 +1,5 @@
 import type { ArtDefinition, ArtNode } from './types';
+import { isArtSize } from './size';
 
 const IDENTIFIER = /^[a-z0-9][a-z0-9-]*$/;
 
@@ -38,7 +39,7 @@ export function artNodeChildren(node: ArtNode): readonly ArtNode[] {
 }
 
 export interface RenderArtOptions {
-  /** Any CSS length. Numbers are pixels. Defaults to the stylesheet's size. */
+  /** A CSS length, percentage, or calc/min/max/clamp/var expression. Numbers are pixels. */
   size?: number | string;
   /** Accessible description. Defaults to the illustration's own label. */
   label?: string;
@@ -58,19 +59,6 @@ const escapeAttribute = (value: string): string => {
     .replace(/>/g, '&gt;');
 };
 
-function hasBalancedParentheses(value: string): boolean {
-  let depth = 0;
-  for (let index = 0; index < value.length; index += 1) {
-    const char = value[index];
-    if (char === '(') depth += 1;
-    if (char === ')') {
-      depth -= 1;
-      if (depth === 0 && index !== value.length - 1) return false;
-    }
-  }
-  return depth === 0;
-}
-
 /** Validate a CSS length without depending on a browser CSS parser. */
 export function artSizeValue(size: number | string): string {
   if (typeof size === 'number') {
@@ -79,15 +67,7 @@ export function artSizeValue(size: number | string): string {
   }
   if (typeof size !== 'string') throw new Error('FestiveUI: CSS art size must be a number or string.');
   const value = size.trim();
-  if (
-    value.length === 0 ||
-    value.length > 256 ||
-    /[;{}<>"'\\]/.test(value) ||
-    value.includes('/*') ||
-    /(?:url|src|image-set)\s*\(/i.test(value) ||
-    !/^(?:0|(?:\d*\.)?\d+(?:px|rem|em|%|vw|vh|vmin|vmax|ch|ex|cm|mm|q|in|pt|pc)|(?:calc|min|max|clamp|var)\(.+\))$/is.test(value) ||
-    !hasBalancedParentheses(value)
-  ) {
+  if (!isArtSize(value)) {
     throw new Error(`FestiveUI: invalid CSS art size "${size}".`);
   }
   return value;
@@ -97,7 +77,7 @@ function renderNode(artName: string, node: ArtNode): string {
   const children = artNodeChildren(node)
     .map((child) => renderNode(artName, child))
     .join('');
-  return `<span class="${artPartClass(artName, artNodeName(node))}">${children}</span>`;
+  return `<span class="${escapeAttribute(artPartClass(artName, artNodeName(node)))}">${children}</span>`;
 }
 
 /**

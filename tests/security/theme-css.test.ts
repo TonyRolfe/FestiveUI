@@ -39,5 +39,17 @@ describe('custom theme CSS security', () => {
     expect(() => tokenVar('primary', 'var(--festive-x, @example)')).toThrow(/at-rule/);
     expect(() => assertSafeCssValue('var(--festive-x, [red)')).toThrow(/unbalanced/);
     expect(() => assertSafeCssValue('"name@example.invalid"')).not.toThrow();
+    expect(() => assertSafeCssValue('red !important')).toThrow(/priority/);
+  });
+
+  it('preserves safe CSS filter functions and empty var fallbacks', () => {
+    expect(tokenOverrides({ '--festive-blur': 'blur(4px)' })).toEqual({ '--festive-blur': 'blur(4px)' });
+    expect(tokenVar('primary', '')).toBe('var(--festive-primary, )');
+  });
+
+  it('rejects non-string IDs, non-boolean layer flags, and invalid hex lengths', () => {
+    expect(() => createThemeCss({ id: 123 as never })).toThrow(/must be a string/);
+    expect(() => createThemeCss({ id: 'safe', layer: 'false' as never })).toThrow(/must be a boolean/);
+    expect(() => createThemeCss({ id: 'safe', colors: { primary: '#12345' } })).toThrow(/invalid theme color/);
   });
 });

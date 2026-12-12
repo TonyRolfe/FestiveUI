@@ -24,13 +24,15 @@ Living status for the FestiveUI build. Update this as work lands.
 - [x] Package build / lint / verify scripts (`scripts/build.mjs`, `lint-css.mjs`, `verify-build.mjs`)
 - [x] CyberCore-style showcase app (`apps/showcase`)
 - [x] README for v0.1 beta
+- [x] Vitest security regressions for theme CSS, HTML art rendering and icon lookup
+- [x] Playwright showcase theme switching, reduced-motion and Axe checks in light and dark
 
 ## Deferred (post-beta)
 
 - [ ] Storybook stories + theme toolbar
 - [ ] Plain HTML/CSS and React Vite examples (beyond stubs)
-- [ ] Vitest unit tests
-- [ ] Playwright e2e / a11y / visual regression
+- [ ] Broader component, schedule and interaction coverage
+- [ ] Playwright visual regression
 - [ ] Full documentation set
 - [ ] npm publish + GitHub Pages deploy of the showcase
 
@@ -38,6 +40,6 @@ Living status for the FestiveUI build. Update this as work lands.
 
 - Commit and push intentionally deferred until v0.1 beta feels publish-ready.
 - Playwright Chromium may need a fresh download before e2e runs.
-- Theme contrast is not yet verified by an automated test (Happy Holidays uses OKLCH).
+- Showcase contrast is checked with Axe. Exhaustive token-pair contrast testing remains open.
 - CSS art and effects should get a visual pass in light/dark across themes before release.
 - Hanukkiah icon flames stroke in their own colour in multicolour (role `c` special-case in `createIcon`).

@@ -38,9 +38,18 @@ describe('CSS art HTML security', () => {
     expect(() => renderArtHtml(snowman, { size: '1rem; color: red' })).toThrow(/invalid CSS art size/);
   });
 
-  it.each(['calc(1px))', 'calc((1px)'])('rejects unbalanced size %s in both renderers', (size) => {
+  it.each(['calc(1px))', 'calc((1px)', 'calc(red)', 'calc(2px + )', 'calc(2px + 3)', 'clamp(1rem, 2rem)'])('rejects invalid size %s in both renderers', (size) => {
     expect(() => renderArtHtml(snowman, { size })).toThrow(/invalid CSS art size/);
     expect(() => renderToStaticMarkup(createElement(CssArt, { art: snowman, size }))).toThrow(/invalid CSS art size/);
+  });
+
+  it.each([
+    '10dvh', '2lh', '4cqi', '12PX', 'calc(2 * (2rem + 1px))',
+    'var(--art-size, 8rem)', 'calc(var(--art-size, 2 * 1rem) + 1px)',
+    'calc(12px * pi)', 'calc(1rem * var(--art-scale, pi))', 'calc(1rem * pow(1.5, 2))',
+  ])('preserves valid size %s in both renderers', (size) => {
+    expect(renderArtHtml(snowman, { size })).toContain(`--fui-art-size: ${size}`);
+    expect(renderToStaticMarkup(createElement(CssArt, { art: snowman, size }))).toContain(`--fui-art-size:${size}`);
   });
 
   it('validates the art name even when a definition has no parts', () => {

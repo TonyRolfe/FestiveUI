@@ -71,7 +71,7 @@ const FESTIVE_PROPERTY = /^--festive-[a-z0-9][a-z0-9-]*$/;
 
 /** True for a lower-case custom property in FestiveUI's reserved namespace. */
 export function isFestiveProperty(value: string): value is FestiveProperty {
-  return FESTIVE_PROPERTY.test(value);
+  return typeof value === 'string' && FESTIVE_PROPERTY.test(value);
 }
 
 const safeCssFunctions = new Set([
@@ -86,6 +86,9 @@ const safeCssFunctions = new Set([
   'scale', 'scalex', 'scaley', 'scalez', 'scale3d',
   'rotate', 'rotatex', 'rotatey', 'rotatez', 'rotate3d',
   'skew', 'skewx', 'skewy', 'matrix', 'matrix3d', 'perspective',
+  'blur', 'brightness', 'contrast', 'drop-shadow', 'grayscale', 'hue-rotate',
+  'invert', 'opacity', 'saturate', 'sepia',
+  'repeat', 'minmax', 'fit-content', 'inset', 'circle', 'ellipse', 'polygon',
 ]);
 
 /**
@@ -123,6 +126,7 @@ export function assertSafeCssValue(value: string, context = 'CSS value'): void {
     }
     if (char === ';' || char === '{' || char === '}') throw new Error(`FestiveUI: ${context} must be a single declaration value.`);
     if (char === '@') throw new Error(`FestiveUI: ${context} cannot contain an at-rule.`);
+    if (char === '!') throw new Error(`FestiveUI: ${context} cannot set declaration priority.`);
     if (/[\w\u0080-\uffff-]/.test(char)) {
       identifier += char.toLowerCase();
       continue;
@@ -226,6 +230,13 @@ export function scopeAttributes(config: FestiveScopeConfig): FestiveScopeAttribu
   return attrs;
 }
 
+function normalizeTokenName(name: string): FestiveProperty {
+  if (typeof name !== 'string') throw new Error('FestiveUI: invalid token name.');
+  const property = name.startsWith('--') ? name : `--festive-${name}`;
+  if (!isFestiveProperty(property)) throw new Error(`FestiveUI: invalid token name "${name}".`);
+  return property;
+}
+
 /**
  * Turn colour overrides into custom property declarations for a `style`
  * attribute: `{ primary: '#603' }` becomes `{ '--festive-primary': '#603' }`.
@@ -237,8 +248,7 @@ export function tokenOverrides(
   const style: Record<FestiveProperty, string> = {};
   for (const [key, value] of Object.entries(overrides)) {
     if (value === undefined || value === '') continue;
-    const name = key.startsWith('--') ? key : `--festive-${key}`;
-    if (!isFestiveProperty(name)) throw new Error(`FestiveUI: invalid token name "${key}".`);
+    const name = normalizeTokenName(key);
     assertSafeCssValue(value, `token "${name}"`);
     style[name] = value;
   }
@@ -247,10 +257,12 @@ export function tokenOverrides(
 
 /** `var(--festive-<name>)`, optionally with a fallback. */
 export function tokenVar(name: string, fallback?: string): string {
-  const property = name.startsWith('--') ? name : `--festive-${name}`;
-  if (!isFestiveProperty(property)) throw new Error(`FestiveUI: invalid token name "${name}".`);
-  if (fallback !== undefined) assertSafeCssValue(fallback, `fallback for "${property}"`);
-  return fallback === undefined ? `var(${property})` : `var(${property}, ${fallback})`;
+  const property = normalizeTokenName(name);
+  if (fallback === undefined) return `var(${property})`;
+  if (typeof fallback !== 'string' || !/^[\t\n\r ]*$/.test(fallback)) {
+    assertSafeCssValue(fallback, `fallback for "${property}"`);
+  }
+  return `var(${property}, ${fallback})`;
 }
 
 type ClassValue = string | false | null | undefined | 0;
