@@ -1,8 +1,13 @@
 {
   "name": "@festive-ui/core",
   "description": "FestiveUI design tokens, cascade layers, component CSS and utilities. Framework-agnostic.",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/TonyRolfe/FestiveUI.git",
+    "directory": "packages/core"
+  },
   "type": "module",
   "keywords": [
     "css",

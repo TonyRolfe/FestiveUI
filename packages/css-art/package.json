@@ -1,8 +1,13 @@
 {
   "name": "@festive-ui/css-art",
   "description": "FestiveUI illustrations built entirely from CSS, with React and HTML markup helpers.",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/TonyRolfe/FestiveUI.git",
+    "directory": "packages/css-art"
+  },
   "type": "module",
   "keywords": [
     "css",
@@ -43,7 +48,7 @@
     "./package.json": "./package.json"
   },
   "dependencies": {
-    "@festive-ui/core": "0.1.0"
+    "@festive-ui/core": "0.1.1"
   },
   "peerDependencies": {
     "react": ">=18.0.0"

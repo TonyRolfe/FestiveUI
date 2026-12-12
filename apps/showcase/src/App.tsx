@@ -568,7 +568,7 @@ function SiteFooter() {
   return (
     <footer className="fui-site-footer">
       <p>
-        <strong>FestiveUI</strong> · MIT · v0.1.0 beta
+        <strong>FestiveUI</strong> · MIT · v0.1 beta
         {theme ? ` · ${theme.name}` : null}
       </p>
       <p>Built for the IBM Austin Holiday CSS Challenge. Commit and publish when you are ready.</p>

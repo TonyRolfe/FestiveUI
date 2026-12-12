@@ -1,6 +1,6 @@
 {
   "name": "@festive-ui/storybook",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "type": "module",
   "scripts": {
@@ -8,12 +8,12 @@
     "build": "storybook build -o storybook-static"
   },
   "dependencies": {
-    "@festive-ui/core": "0.1.0",
-    "@festive-ui/themes": "0.1.0",
-    "@festive-ui/icons": "0.1.0",
-    "@festive-ui/animations": "0.1.0",
-    "@festive-ui/css-art": "0.1.0",
-    "@festive-ui/react": "0.1.0",
+    "@festive-ui/core": "0.1.1",
+    "@festive-ui/themes": "0.1.1",
+    "@festive-ui/icons": "0.1.1",
+    "@festive-ui/animations": "0.1.1",
+    "@festive-ui/css-art": "0.1.1",
+    "@festive-ui/react": "0.1.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },
