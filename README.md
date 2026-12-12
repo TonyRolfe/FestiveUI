@@ -4,7 +4,7 @@
 
 FestiveUI is an open-source holiday CSS framework for React: design tokens, 11 holiday themes, accessible components, 100+ original SVG icons, CSS visual effects and pure-CSS illustrations. Native CSS only — no Tailwind, Bootstrap or Material UI.
 
-> Status: **v0.1.0 beta** — packages build and the live showcase runs. Publish to npm / GitHub Pages when you are ready.
+> Status: **v0.1 beta** — packages are available on npm and the live showcase runs on GitHub Pages.
 
 ## Packages
 

@@ -1,8 +1,13 @@
 {
   "name": "@festive-ui/react",
   "description": "FestiveUI React components, HolidayProvider and hooks.",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/TonyRolfe/FestiveUI.git",
+    "directory": "packages/react"
+  },
   "type": "module",
   "keywords": [
     "css",
@@ -38,11 +43,11 @@
     "./package.json": "./package.json"
   },
   "dependencies": {
-    "@festive-ui/core": "0.1.0",
-    "@festive-ui/icons": "0.1.0",
-    "@festive-ui/themes": "0.1.0",
-    "@festive-ui/animations": "0.1.0",
-    "@festive-ui/css-art": "0.1.0"
+    "@festive-ui/core": "0.1.1",
+    "@festive-ui/icons": "0.1.1",
+    "@festive-ui/themes": "0.1.1",
+    "@festive-ui/animations": "0.1.1",
+    "@festive-ui/css-art": "0.1.1"
   },
   "peerDependencies": {
     "react": ">=18.0.0",

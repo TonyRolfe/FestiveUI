@@ -1,8 +1,13 @@
 {
   "name": "@festive-ui/themes",
   "description": "FestiveUI holiday themes: one stylesheet and one metadata module per holiday, plus schedule resolvers.",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/TonyRolfe/FestiveUI.git",
+    "directory": "packages/themes"
+  },
   "type": "module",
   "keywords": [
     "css",
@@ -43,6 +48,6 @@
     "./package.json": "./package.json"
   },
   "dependencies": {
-    "@festive-ui/core": "0.1.0"
+    "@festive-ui/core": "0.1.1"
   }
 }

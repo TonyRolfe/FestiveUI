@@ -1,8 +1,13 @@
 {
   "name": "@festive-ui/animations",
   "description": "FestiveUI reusable CSS visual effects: snow, lights, flames, fireworks, confetti and more.",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/TonyRolfe/FestiveUI.git",
+    "directory": "packages/animations"
+  },
   "type": "module",
   "keywords": [
     "css",
@@ -38,6 +43,6 @@
     "./package.json": "./package.json"
   },
   "dependencies": {
-    "@festive-ui/core": "0.1.0"
+    "@festive-ui/core": "0.1.1"
   }
 }
