@@ -43,7 +43,10 @@ describe('CSS art HTML security', () => {
     expect(() => renderToStaticMarkup(createElement(CssArt, { art: snowman, size }))).toThrow(/invalid CSS art size/);
   });
 
-  it.each(['10dvh', '2lh', '4cqi', '12PX', 'calc(2 * (2rem + 1px))', 'var(--art-size, 8rem)'])('preserves valid size %s in both renderers', (size) => {
+  it.each([
+    '10dvh', '2lh', '4cqi', '12PX', 'calc(2 * (2rem + 1px))',
+    'var(--art-size, 8rem)', 'calc(var(--art-size, 2 * 1rem) + 1px)',
+  ])('preserves valid size %s in both renderers', (size) => {
     expect(renderArtHtml(snowman, { size })).toContain(`--fui-art-size: ${size}`);
     expect(renderToStaticMarkup(createElement(CssArt, { art: snowman, size }))).toContain(`--fui-art-size:${size}`);
   });

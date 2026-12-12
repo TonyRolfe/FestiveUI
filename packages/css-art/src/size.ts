@@ -55,7 +55,10 @@ export function isArtSize(value: string): boolean {
       skipWhitespace();
       if (consume(',')) {
         skipWhitespace();
-        if (tokens[index] !== ')' && !atom(inMath)) return undefined;
+        if (tokens[index] !== ')') {
+          const fallback = inMath ? sum() : atom(false);
+          if (!fallback || (!inMath && fallback === 'number')) return undefined;
+        }
         skipWhitespace();
       }
       return consume(')') ? 'variable' : undefined;
