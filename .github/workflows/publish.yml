@@ -70,7 +70,7 @@ jobs:
             if published=$(npm view "$spec" dist.integrity --prefer-online); then
               [[ "$published" == "$integrity" ]]
             else
-              npm publish "$tarball" --access public --provenance
+            npm publish "./$tarball" --access public --provenance
               [[ "$(npm view "$spec" dist.integrity --prefer-online)" == "$integrity" ]]
             fi
             [[ -n "$(npm view "$spec" dist.attestations.url --prefer-online)" ]]
